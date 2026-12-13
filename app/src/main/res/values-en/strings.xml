@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Daftar-e Hesab</string>
+    <string name="app_tagline">A simple ledger for customers and debts</string>
+
+    <string name="section_preview">Preview</string>
+    <string name="section_preview_hint">Sample colors only, not real data.</string>
+    <string name="sample_customer_debtor">Ali Rezaei</string>
+    <string name="sample_customer_creditor">Maryam Ahmadi</string>
+    <string name="sample_amount_debt">1,250,000 Toman</string>
+    <string name="sample_amount_credit">300,000 Toman</string>
+    <string name="label_debtor">Owes you</string>
+    <string name="label_creditor">In credit</string>
+    <string name="sample_action_purchase">Record purchase</string>
+    <string name="sample_action_payment">Record payment</string>
+
+    <string name="section_theme">Appearance</string>
+    <string name="section_theme_hint">Pick a theme; your choice is saved.</string>
+    <string name="theme_paper">Paper</string>
+    <string name="theme_turquoise">Turquoise</string>
+    <string name="theme_saffron">Saffron</string>
+    <string name="theme_graphite">Graphite (dark)</string>
+    <string name="theme_contrast">High contrast</string>
+
+    <string name="section_language">Language</string>
+    <string name="section_language_hint">Changing the language also flips the layout direction automatically.</string>
+
+    <string name="stage_note">This version contains only the app foundation (themes, language, look). Ledger features arrive in later versions.</string>
+    <string name="version_format">Version %1$s</string>
+</resources>

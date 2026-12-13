@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Ledger page -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M36,30 H72 A4,4 0 0 1 76,34 V74 A4,4 0 0 1 72,78 H36 A4,4 0 0 1 32,74 V34 A4,4 0 0 1 36,30 Z" />
+    <!-- Spine -->
+    <path
+        android:fillColor="#FF0E5C63"
+        android:pathData="M40,30 H42.5 V78 H40 Z" />
+    <!-- Text lines -->
+    <path
+        android:fillColor="#FF0E5C63"
+        android:pathData="M48,40 H68 V43 H48 Z M48,51 H68 V54 H48 Z M48,62 H59 V65 H48 Z" />
+    <!-- Debt (red) and credit (green) dots -->
+    <path
+        android:fillColor="#FFC0392B"
+        android:pathData="M62,63.5 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0 Z" />
+    <path
+        android:fillColor="#FF1E8449"
+        android:pathData="M69,63.5 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0 Z" />
+</vector>

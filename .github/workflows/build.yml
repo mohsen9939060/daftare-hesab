@@ -1,0 +1,123 @@
+# Build the Android app on GitHub's servers. No local Android SDK is ever needed.
+# Outputs (see the run page -> Artifacts): installable APKs, unit-test report, R8 mapping file.
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least privilege: this workflow only reads the repository.
+permissions:
+  contents: read
+
+# A newer push cancels an older unfinished build of the same branch.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # Caches ~/.gradle (dependencies, wrapper, build cache) between runs.
+      - name: Set up Gradle (with cache)
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Read app version
+        run: echo "APP_VERSION=$(grep '^APP_VERSION_NAME=' gradle.properties | cut -d= -f2)" >> "$GITHUB_ENV"
+
+      # Accept SDK licenses so Gradle may auto-download missing SDK parts; failures here are harmless.
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Run unit tests
+        run: ./gradlew --no-daemon testDebugUnitTest
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            app/build/reports/tests/testDebugUnitTest/
+            app/build/test-results/testDebugUnitTest/
+          if-no-files-found: warn
+
+      # The keystore (base64) comes from a GitHub Secret and is written outside the repository.
+      - name: Prepare signing key
+        id: signing
+        env:
+          KEYSTORE_B64: ${{ secrets.DAFTAR_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "DAFTAR_KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "mode=release-key" >> "$GITHUB_OUTPUT"
+            echo "release key found"
+          else
+            echo "mode=debug-key" >> "$GITHUB_OUTPUT"
+            echo "::warning::No DAFTAR_KEYSTORE_B64 secret found. The release APK is signed with the DEBUG key (fine for testing, not for publishing)."
+          fi
+
+      - name: Build release APKs
+        env:
+          DAFTAR_KEYSTORE_PASSWORD: ${{ secrets.DAFTAR_KEYSTORE_PASSWORD }}
+          DAFTAR_KEY_ALIAS: ${{ secrets.DAFTAR_KEY_ALIAS }}
+          DAFTAR_KEY_PASSWORD: ${{ secrets.DAFTAR_KEY_PASSWORD }}
+        run: ./gradlew --no-daemon assembleRelease
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### Build summary"
+            echo "- Version: \`${APP_VERSION}\`"
+            echo "- Signing: \`${{ steps.signing.outputs.mode }}\`"
+            echo ""
+            echo "| APK | Size |"
+            echo "|---|---|"
+            for f in app/build/outputs/apk/release/*.apk; do
+              [ -e "$f" ] && echo "| \`$(basename "$f")\` | $(du -h "$f" | cut -f1) |"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # The universal APK installs on every phone: use this one first.
+      - name: Upload universal APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: DaftareHesab-v${{ env.APP_VERSION }}-universal
+          path: app/build/outputs/apk/release/*universal*.apk
+          if-no-files-found: error
+
+      # One APK per CPU architecture (only useful once native libraries exist).
+      - name: Upload per-ABI APKs
+        uses: actions/upload-artifact@v4
+        with:
+          name: DaftareHesab-v${{ env.APP_VERSION }}-per-abi
+          path: |
+            app/build/outputs/apk/release/*.apk
+            !app/build/outputs/apk/release/*universal*.apk
+          if-no-files-found: warn
+
+      # Needed later to decode obfuscated crash logs from release builds.
+      - name: Upload R8 mapping
+        uses: actions/upload-artifact@v4
+        with:
+          name: r8-mapping-v${{ env.APP_VERSION }}
+          path: app/build/outputs/mapping/release/mapping.txt
+          if-no-files-found: warn

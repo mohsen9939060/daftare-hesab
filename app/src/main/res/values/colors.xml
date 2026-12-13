@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only launcher/window colors live here. All in-app colors come from ui/theme/Palettes.kt. -->
+<resources>
+    <color name="ic_launcher_background">#0E5C63</color>
+    <color name="window_background_default">#F7F3EA</color>
+</resources>

@@ -1,0 +1,28 @@
+# Build outputs and tooling
+build/
+.gradle/
+.idea/
+*.iml
+local.properties
+captures/
+.kotlin/
+
+# Secrets: NEVER commit these (the repository is PUBLIC)
+*.jks
+*.keystore
+*.pem
+*.p12
+keystore.b64.txt
+*.b64
+.env
+.env.*
+secrets/
+license/**/private*
+license/**/*secret*
+license/**/*.pem
+license/**/*.key
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp

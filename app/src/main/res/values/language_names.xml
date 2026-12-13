@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Each language is always shown in its own name, so these are never translated. -->
+<resources>
+    <string name="lang_fa" translatable="false">فارسی</string>
+    <string name="lang_en" translatable="false">English</string>
+    <string name="lang_ckb" translatable="false">کوردی (سۆرانی)</string>
+</resources>

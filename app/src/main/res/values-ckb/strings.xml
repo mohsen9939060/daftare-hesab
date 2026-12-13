@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">دەفتەری حیساب</string>
+    <string name="app_tagline">دەفتەرێکی ئاسان بۆ کڕیارەکان و قەرزەکان</string>
+
+    <string name="section_preview">پێشبینین</string>
+    <string name="section_preview_hint">تەنها نموونەی ڕەنگەکانە، زانیاری ڕاستەقینە نییە.</string>
+    <string name="sample_customer_debtor">عەلی ڕەزایی</string>
+    <string name="sample_customer_creditor">مەریەم ئەحمەدی</string>
+    <string name="sample_amount_debt">١٬٢٥٠٬٠٠٠ تمەن</string>
+    <string name="sample_amount_credit">٣٠٠٬٠٠٠ تمەن</string>
+    <string name="label_debtor">قەرزدار</string>
+    <string name="label_creditor">داواکار</string>
+    <string name="sample_action_purchase">تۆمارکردنی کڕین</string>
+    <string name="sample_action_payment">تۆمارکردنی پارەدان</string>
+
+    <string name="section_theme">ڕووکاری بەرنامە</string>
+    <string name="section_theme_hint">یەکێک لە ڕەنگەکان هەڵبژێرە؛ هەڵبژاردنەکەت پاشەکەوت دەکرێت.</string>
+    <string name="theme_paper">کاغەز</string>
+    <string name="theme_turquoise">فیرۆزە</string>
+    <string name="theme_saffron">زەعفەران</string>
+    <string name="theme_graphite">گرافیت (تاریک)</string>
+    <string name="theme_contrast">کۆنتراستی بەرز</string>
+
+    <string name="section_language">زمان</string>
+    <string name="section_language_hint">کاتێک زمان دەگۆڕیت، ئاراستەی لاپەڕەش خۆکارانە دەگۆڕێت.</string>
+
+    <string name="stage_note">ئەم وەشانە تەنها بنەمای بەرنامەکەیە (ڕەنگ، زمان و ڕووکار). تایبەتمەندییەکانی دەفتەر لە وەشانەکانی داهاتوودا زیاد دەکرێن.</string>
+    <string name="version_format">وەشان %1$s</string>
+</resources>

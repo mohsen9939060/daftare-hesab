@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Default resources = Persian (fa). Keep keys identical in values-en and values-ckb. -->
+<resources>
+    <string name="app_name">دفتر حساب</string>
+    <string name="app_tagline">دفترچه‌ی ساده‌ی مشتریان و بدهی‌ها</string>
+
+    <string name="section_preview">پیش‌نمایش</string>
+    <string name="section_preview_hint">فقط نمونه‌ی رنگ‌هاست؛ داده‌ی واقعی نیست.</string>
+    <string name="sample_customer_debtor">علی رضایی</string>
+    <string name="sample_customer_creditor">مریم احمدی</string>
+    <string name="sample_amount_debt">۱٬۲۵۰٬۰۰۰ تومان</string>
+    <string name="sample_amount_credit">۳۰۰٬۰۰۰ تومان</string>
+    <string name="label_debtor">بدهکار</string>
+    <string name="label_creditor">بستانکار</string>
+    <string name="sample_action_purchase">ثبت خرید</string>
+    <string name="sample_action_payment">ثبت پرداخت</string>
+
+    <string name="section_theme">ظاهر برنامه</string>
+    <string name="section_theme_hint">یک تم را انتخاب کن؛ انتخابت ذخیره می‌شود.</string>
+    <string name="theme_paper">کاغذ</string>
+    <string name="theme_turquoise">فیروزه</string>
+    <string name="theme_saffron">زعفران</string>
+    <string name="theme_graphite">گرافیت (تیره)</string>
+    <string name="theme_contrast">کنتراست بالا</string>
+
+    <string name="section_language">زبان</string>
+    <string name="section_language_hint">با تغییر زبان، جهت صفحه هم خودکار عوض می‌شود.</string>
+
+    <string name="stage_note">این نسخه فقط زیرساخت برنامه است (تم، زبان و ظاهر). امکانات دفتر حساب در نسخه‌های بعدی اضافه می‌شود.</string>
+    <string name="version_format">نسخه %1$s</string>
+</resources>
