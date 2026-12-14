@@ -24,6 +24,19 @@ data class JalaliDate(val year: Int, val month: Int, val day: Int) : Comparable<
     /** The same day as a Gregorian [LocalDate]. */
     fun toLocalDate(): LocalDate = LocalDate.ofEpochDay(toEpochDay())
 
+    /** The date [days] days later (or earlier, if negative). */
+    fun plusDays(days: Long): JalaliDate = fromEpochDay(toEpochDay() + days)
+
+    /**
+     * A copy with the given fields, where the year and month are forced into range and the day is
+     * reduced to the last day of the month if needed (1404/12/30 does not exist, so it becomes 1404/12/29).
+     */
+    fun copyClamped(year: Int = this.year, month: Int = this.month, day: Int = this.day): JalaliDate {
+        val y = year.coerceIn(MIN_YEAR, MAX_YEAR)
+        val m = month.coerceIn(1, 12)
+        return JalaliDate(y, m, day.coerceIn(1, daysInMonth(y, m)))
+    }
+
     /** Day of week with Saturday = 0, Sunday = 1, ... Friday = 6. */
     val weekdayIndex: Int get() = weekdayIndexOf(toEpochDay())
 

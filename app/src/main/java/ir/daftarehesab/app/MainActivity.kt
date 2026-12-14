@@ -9,28 +9,20 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import ir.daftarehesab.app.core.locale.AppLanguage
 import ir.daftarehesab.app.core.locale.layoutDirection
 import ir.daftarehesab.app.core.settings.SettingsStore
 import ir.daftarehesab.app.data.LedgerRepository
 import ir.daftarehesab.app.data.db.AppDatabase
-import ir.daftarehesab.app.domain.SortOrder
-import ir.daftarehesab.app.ui.customers.CustomerFormScreen
-import ir.daftarehesab.app.ui.customers.CustomersScreen
-import ir.daftarehesab.app.ui.diagnostics.DiagnosticsScreen
-import ir.daftarehesab.app.ui.settings.SettingsScreen
+import ir.daftarehesab.app.ui.AppNavHost
 import ir.daftarehesab.app.ui.theme.DaftarTheme
 import ir.daftarehesab.app.ui.theme.Palettes
 import ir.daftarehesab.app.ui.theme.ThemeId
 
-/** The screens of the app. Back goes: form -> customers, settings -> customers, diagnostics -> settings. */
-private enum class Screen { CUSTOMERS, CUSTOMER_FORM, SETTINGS, DIAGNOSTICS }
-
 /**
  * Single activity of the app. It extends AppCompatActivity (not ComponentActivity) because
- * AppCompat provides per-app language switching on Android 8-12.
+ * AppCompat provides per-app language switching on Android 8-12. Screens live in [AppNavHost].
  */
 class MainActivity : AppCompatActivity() {
 
@@ -49,57 +41,21 @@ class MainActivity : AppCompatActivity() {
 
         setContent {
             var themeId by remember { mutableStateOf(initialTheme) }
-            var screen by rememberSaveable { mutableStateOf(Screen.CUSTOMERS) }
-            var editingId by rememberSaveable { mutableStateOf<Long?>(null) }
-            var query by rememberSaveable { mutableStateOf("") }
-            var sortOrder by rememberSaveable { mutableStateOf(SortOrder.HIGHEST_DEBT) }
             DaftarTheme(themeId = themeId, layoutDirection = language.layoutDirection) {
-                when (screen) {
-                    Screen.CUSTOMERS -> CustomersScreen(
-                        repository = repository,
-                        digitStyle = language.digitStyle,
-                        query = query,
-                        onQueryChange = { query = it },
-                        sortOrder = sortOrder,
-                        onSortChange = { sortOrder = it },
-                        onAddCustomer = {
-                            editingId = null
-                            screen = Screen.CUSTOMER_FORM
-                        },
-                        onOpenCustomer = { id ->
-                            editingId = id
-                            screen = Screen.CUSTOMER_FORM
-                        },
-                        onOpenSettings = { screen = Screen.SETTINGS },
-                    )
-                    Screen.CUSTOMER_FORM -> CustomerFormScreen(
-                        repository = repository,
-                        customerId = editingId,
-                        onDone = { screen = Screen.CUSTOMERS },
-                        onBack = { screen = Screen.CUSTOMERS },
-                    )
-                    Screen.SETTINGS -> SettingsScreen(
-                        selectedTheme = themeId,
-                        onThemeSelected = { picked ->
-                            themeId = picked
-                            settings.themeId = picked
-                            window.setBackgroundDrawable(
-                                ColorDrawable(Palettes.of(picked).background.toArgb()),
-                            )
-                        },
-                        selectedLanguage = language,
-                        onLanguageSelected = { picked ->
-                            if (picked != language) AppLanguage.apply(picked)
-                        },
-                        versionName = BuildConfig.VERSION_NAME,
-                        onOpenDiagnostics = { screen = Screen.DIAGNOSTICS },
-                        onBack = { screen = Screen.CUSTOMERS },
-                    )
-                    Screen.DIAGNOSTICS -> DiagnosticsScreen(
-                        digitStyle = language.digitStyle,
-                        onBack = { screen = Screen.SETTINGS },
-                    )
-                }
+                AppNavHost(
+                    repository = repository,
+                    selectedTheme = themeId,
+                    onThemeSelected = { picked ->
+                        themeId = picked
+                        settings.themeId = picked
+                        window.setBackgroundDrawable(ColorDrawable(Palettes.of(picked).background.toArgb()))
+                    },
+                    language = language,
+                    onLanguageSelected = { picked ->
+                        if (picked != language) AppLanguage.apply(picked)
+                    },
+                    versionName = BuildConfig.VERSION_NAME,
+                )
             }
         }
     }

@@ -2,6 +2,17 @@
 
 Format: [SemVer](https://semver.org/). Newest first.
 
+## 0.4.0 - 2026-12-13
+### Added
+- Customer page: current balance (red/green/neutral), two big buttons "Record purchase" and "Record payment", and the full statement (newest first) with the running balance after each transaction.
+- Record, edit and delete transactions: amount (any digits, live formatted preview), Persian date (today / yesterday / custom picker), optional description, payment method (cash, card, cheque) for payments.
+- Persian-calendar date picker dialog with large +/- buttons.
+- After adding a customer the app opens their page.
+- Internal check now tests editing/deleting a transaction (9 rows).
+
+### Fixed
+- Phone numbers picked from contacts are cleaned immediately ("+98 918 886 8486" -> "+989188868486").
+
 ## 0.3.0 - 2026-12-13
 ### Added
 - Customer list as the main screen: balance in red (owes) / green (in credit) / neutral (settled), last transaction date.

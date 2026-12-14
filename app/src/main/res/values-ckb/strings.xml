@@ -97,6 +97,42 @@
     <string name="error_save_failed">پاشەکەوت نەکرا. دووبارە هەوڵ بدەرەوە.</string>
     <string name="check_update">دەستکاریکردنی کڕیار</string>
 
+    <string name="action_record_purchase">تۆمارکردنی کڕین (قەرزار بوو)</string>
+    <string name="action_record_payment">تۆمارکردنی پارەدان (پارەی دا)</string>
+    <string name="action_edit_customer">دەستکاریکردنی کڕیار</string>
+    <string name="detail_balance_title">ماوەی حیساب</string>
+    <string name="statement_title">لیستی حیساب</string>
+    <string name="statement_empty">هێشتا هیچ مامەڵەیەک تۆمار نەکراوە.</string>
+    <string name="tx_type_purchase">کڕین</string>
+    <string name="tx_type_payment">پارەدان</string>
+    <string name="payment_cash">کاش</string>
+    <string name="payment_card">کارت</string>
+    <string name="payment_cheque">چێک</string>
+    <string name="statement_balance_after">ماوە: %1$s — %2$s</string>
+    <string name="statement_balance_settled">ماوە: سفر (حیساب پاک)</string>
+    <string name="tx_form_title_add_purchase">تۆمارکردنی کڕین</string>
+    <string name="tx_form_title_add_payment">تۆمارکردنی پارەدان</string>
+    <string name="tx_form_title_edit">دەستکاریکردنی مامەڵە</string>
+    <string name="field_amount">بڕ (تمەن)</string>
+    <string name="field_date">بەروار</string>
+    <string name="field_tx_note">وردەکاری (ئارەزوومەندانە)</string>
+    <string name="field_payment_method">جۆری پارەدان</string>
+    <string name="field_tx_type">جۆری مامەڵە</string>
+    <string name="date_today">ئەمڕۆ</string>
+    <string name="date_yesterday">دوێنێ</string>
+    <string name="date_change">گۆڕینی بەروار</string>
+    <string name="date_picker_title">هەڵبژاردنی بەروار</string>
+    <string name="date_picker_ok">پەسەندکردن</string>
+    <string name="date_picker_day">ڕۆژ</string>
+    <string name="date_picker_month">مانگ</string>
+    <string name="date_picker_year">ساڵ</string>
+    <string name="date_picker_increase">زیادکردنی %1$s</string>
+    <string name="date_picker_decrease">کەمکردنەوەی %1$s</string>
+    <string name="dialog_delete_tx_title">مامەڵەکە بسڕدرێتەوە؟</string>
+    <string name="dialog_delete_tx_message">ئەم مامەڵەیە دەسڕدرێتەوە و ماوەی حیسابی کڕیارەکە دووبارە دەژمێردرێتەوە.</string>
+    <string name="action_delete_tx">سڕینەوەی مامەڵە</string>
+    <string name="check_tx_edit_delete">دەستکاری و سڕینەوەی مامەڵە</string>
+
     <string-array name="jalali_months">
         <item>خاکەلێوە</item>
         <item>گوڵان</item>

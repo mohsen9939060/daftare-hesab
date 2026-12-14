@@ -75,6 +75,46 @@ class LedgerRepository(
         return Result.success(db.transactionDao().insert(entity))
     }
 
+    suspend fun getTransaction(id: Long): TransactionEntity? = db.transactionDao().getById(id)
+
+    /**
+     * Changes an existing transaction (type, amount, date, payment method, note). The customer it
+     * belongs to and its creation time are kept. A payment without a method becomes CASH.
+     */
+    suspend fun updateTransaction(
+        id: Long,
+        type: TransactionType,
+        amount: Long,
+        dateEpochDay: Long,
+        method: PaymentMethod? = null,
+        note: String? = null,
+    ): Result<Unit> {
+        LedgerValidator.validateTransaction(type, amount, method, dateEpochDay, note)?.let {
+            return Result.failure(ValidationException(it))
+        }
+        val existing = db.transactionDao().getById(id)
+            ?: return Result.failure(NoSuchElementException("transaction $id not found"))
+        db.transactionDao().update(
+            existing.copy(
+                type = type,
+                amount = amount,
+                dateEpochDay = dateEpochDay,
+                paymentMethod = if (type == TransactionType.PAYMENT) method ?: PaymentMethod.CASH else null,
+                note = LedgerValidator.normalizeNote(note),
+            ),
+        )
+        return Result.success(Unit)
+    }
+
+    suspend fun deleteTransaction(id: Long) {
+        db.transactionDao().getById(id)?.let { db.transactionDao().delete(it) }
+    }
+
+    fun observeCustomer(id: Long): Flow<CustomerWithBalance?> = db.customerDao().observeWithBalance(id)
+
+    fun observeTransactions(customerId: Long): Flow<List<TransactionEntity>> =
+        db.transactionDao().observeForCustomer(customerId)
+
     suspend fun customerWithBalance(id: Long): CustomerWithBalance? = db.customerDao().getWithBalance(id)
 
     fun observeCustomers(): Flow<List<CustomerWithBalance>> = db.customerDao().observeAllWithBalance()

@@ -58,7 +58,8 @@ import kotlinx.coroutines.launch
 fun CustomerFormScreen(
     repository: LedgerRepository,
     customerId: Long?,
-    onDone: () -> Unit,
+    onSaved: (Long) -> Unit,
+    onDeleted: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -100,7 +101,8 @@ fun CustomerFormScreen(
             } else {
                 contactFailed = false
                 if (picked.name.isNotEmpty()) name = picked.name
-                if (picked.phone.isNotEmpty()) phone = picked.phone
+                // Contacts store numbers with spaces ("+98 918 886 8486"); keep only digits and a leading "+".
+                if (picked.phone.isNotEmpty()) phone = LedgerValidator.normalizePhone(picked.phone).orEmpty()
                 error = null
             }
         }
@@ -113,12 +115,12 @@ fun CustomerFormScreen(
         error = null
         scope.launch {
             try {
-                val result = if (customerId == null) {
-                    repository.addCustomer(name, phone, note).map { }
+                val result: Result<Long> = if (customerId == null) {
+                    repository.addCustomer(name, phone, note)
                 } else {
-                    repository.updateCustomer(customerId, name, phone, note)
+                    repository.updateCustomer(customerId, name, phone, note).map { customerId }
                 }
-                result.onSuccess { onDone() }.onFailure { e ->
+                result.onSuccess { id -> onSaved(id) }.onFailure { e ->
                     error = (e as? ValidationException)?.error
                     saveFailed = error == null
                 }
@@ -267,7 +269,7 @@ fun CustomerFormScreen(
                         scope.launch {
                             try {
                                 repository.deleteCustomer(customerId)
-                                onDone()
+                                onDeleted()
                             } catch (e: CancellationException) {
                                 throw e
                             } catch (e: Exception) {

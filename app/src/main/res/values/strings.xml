@@ -98,6 +98,42 @@
     <string name="error_save_failed">ذخیره نشد. دوباره تلاش کن.</string>
     <string name="check_update">ویرایش مشتری</string>
 
+    <string name="action_record_purchase">ثبت خرید (بدهکار شد)</string>
+    <string name="action_record_payment">ثبت پرداخت (پرداخت کرد)</string>
+    <string name="action_edit_customer">ویرایش مشتری</string>
+    <string name="detail_balance_title">مانده‌ی حساب</string>
+    <string name="statement_title">صورت‌حساب</string>
+    <string name="statement_empty">هنوز تراکنشی ثبت نشده است.</string>
+    <string name="tx_type_purchase">خرید</string>
+    <string name="tx_type_payment">پرداخت</string>
+    <string name="payment_cash">نقد</string>
+    <string name="payment_card">کارت</string>
+    <string name="payment_cheque">چک</string>
+    <string name="statement_balance_after">مانده: %1$s — %2$s</string>
+    <string name="statement_balance_settled">مانده: صفر (تسویه‌شده)</string>
+    <string name="tx_form_title_add_purchase">ثبت خرید</string>
+    <string name="tx_form_title_add_payment">ثبت پرداخت</string>
+    <string name="tx_form_title_edit">ویرایش تراکنش</string>
+    <string name="field_amount">مبلغ (تومان)</string>
+    <string name="field_date">تاریخ</string>
+    <string name="field_tx_note">شرح (اختیاری)</string>
+    <string name="field_payment_method">نوع پرداخت</string>
+    <string name="field_tx_type">نوع تراکنش</string>
+    <string name="date_today">امروز</string>
+    <string name="date_yesterday">دیروز</string>
+    <string name="date_change">تغییر تاریخ</string>
+    <string name="date_picker_title">انتخاب تاریخ</string>
+    <string name="date_picker_ok">تأیید</string>
+    <string name="date_picker_day">روز</string>
+    <string name="date_picker_month">ماه</string>
+    <string name="date_picker_year">سال</string>
+    <string name="date_picker_increase">افزایش %1$s</string>
+    <string name="date_picker_decrease">کاهش %1$s</string>
+    <string name="dialog_delete_tx_title">حذف تراکنش؟</string>
+    <string name="dialog_delete_tx_message">این تراکنش حذف می‌شود و مانده‌ی مشتری دوباره حساب می‌شود.</string>
+    <string name="action_delete_tx">حذف تراکنش</string>
+    <string name="check_tx_edit_delete">ویرایش و حذف تراکنش</string>
+
     <string-array name="jalali_months">
         <item>فروردین</item>
         <item>اردیبهشت</item>

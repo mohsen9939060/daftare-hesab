@@ -77,6 +77,21 @@ object DatabaseSelfTest {
                 check(repo.updateCustomer(999_999, "X", null, null).isFailure) { "unknown id was not rejected" }
             }
 
+            results += step(R.string.check_tx_edit_delete) {
+                val id = repo.addCustomer("Customer E").getOrThrow()
+                val tx = repo.addTransaction(id, TransactionType.PURCHASE, 100_000, DAY).getOrThrow()
+                repo.updateTransaction(tx, TransactionType.PAYMENT, 40_000, DAY + 3, PaymentMethod.CHEQUE, " note ").getOrThrow()
+                val saved = repo.getTransaction(tx)
+                check(saved != null) { "transaction not found after update" }
+                check(saved.type == TransactionType.PAYMENT && saved.amount == 40_000L) { "type/amount not updated" }
+                check(saved.paymentMethod == PaymentMethod.CHEQUE && saved.dateEpochDay == DAY + 3) { "method/date not updated" }
+                check(saved.note == "note") { "note was '${saved.note}'" }
+                check(repo.customerWithBalance(id)?.balance == -40_000L) { "balance after edit was wrong" }
+                repo.deleteTransaction(tx)
+                check(repo.getTransaction(tx) == null) { "transaction was not deleted" }
+                check(repo.customerWithBalance(id)?.balance == 0L) { "balance after delete was not zero" }
+            }
+
             results += step(R.string.check_cascade) {
                 val id = repo.addCustomer("Customer C").getOrThrow()
                 repo.addTransaction(id, TransactionType.PURCHASE, 10_000, DAY).getOrThrow()

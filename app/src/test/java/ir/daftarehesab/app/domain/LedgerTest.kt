@@ -37,6 +37,8 @@ class LedgerTest {
         assertEquals("09123456789", LedgerValidator.normalizePhone("0912 345-6789"))
         assertEquals("09123456789", LedgerValidator.normalizePhone("\u06F0\u06F9\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9"))
         assertEquals("+989123456789", LedgerValidator.normalizePhone("+98 (912) 345 6789"))
+        assertEquals("+989188868486", LedgerValidator.normalizePhone("+98 918 886 8486"))
+        assertEquals("+989188868486", LedgerValidator.normalizePhone("+98\u00A0918\u00A0886\u00A08486"))
         assertNull(LedgerValidator.normalizePhone("   "))
         assertNull(LedgerValidator.normalizePhone(null))
     }

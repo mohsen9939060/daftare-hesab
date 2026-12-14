@@ -97,6 +97,42 @@
     <string name="error_save_failed">Could not save. Please try again.</string>
     <string name="check_update">Edit a customer</string>
 
+    <string name="action_record_purchase">Record purchase (owes)</string>
+    <string name="action_record_payment">Record payment (paid)</string>
+    <string name="action_edit_customer">Edit customer</string>
+    <string name="detail_balance_title">Account balance</string>
+    <string name="statement_title">Statement</string>
+    <string name="statement_empty">No transactions recorded yet.</string>
+    <string name="tx_type_purchase">Purchase</string>
+    <string name="tx_type_payment">Payment</string>
+    <string name="payment_cash">Cash</string>
+    <string name="payment_card">Card</string>
+    <string name="payment_cheque">Cheque</string>
+    <string name="statement_balance_after">Balance: %1$s — %2$s</string>
+    <string name="statement_balance_settled">Balance: zero (settled)</string>
+    <string name="tx_form_title_add_purchase">Record purchase</string>
+    <string name="tx_form_title_add_payment">Record payment</string>
+    <string name="tx_form_title_edit">Edit transaction</string>
+    <string name="field_amount">Amount (Toman)</string>
+    <string name="field_date">Date</string>
+    <string name="field_tx_note">Description (optional)</string>
+    <string name="field_payment_method">Payment method</string>
+    <string name="field_tx_type">Transaction type</string>
+    <string name="date_today">Today</string>
+    <string name="date_yesterday">Yesterday</string>
+    <string name="date_change">Change date</string>
+    <string name="date_picker_title">Choose a date</string>
+    <string name="date_picker_ok">OK</string>
+    <string name="date_picker_day">Day</string>
+    <string name="date_picker_month">Month</string>
+    <string name="date_picker_year">Year</string>
+    <string name="date_picker_increase">Increase %1$s</string>
+    <string name="date_picker_decrease">Decrease %1$s</string>
+    <string name="dialog_delete_tx_title">Delete transaction?</string>
+    <string name="dialog_delete_tx_message">This transaction will be deleted and the customer\'s balance will be recalculated.</string>
+    <string name="action_delete_tx">Delete transaction</string>
+    <string name="check_tx_edit_delete">Edit and delete a transaction</string>
+
     <string-array name="jalali_months">
         <item>Farvardin</item>
         <item>Ordibehesht</item>

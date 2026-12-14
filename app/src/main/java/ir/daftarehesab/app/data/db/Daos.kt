@@ -34,6 +34,10 @@ interface CustomerDao {
     @Query(CUSTOMER_WITH_BALANCE_SELECT + "WHERE c.id = :id GROUP BY c.id")
     suspend fun getWithBalance(id: Long): CustomerWithBalance?
 
+    /** Emits again whenever the customer or any of its transactions change; emits null if it was deleted. */
+    @Query(CUSTOMER_WITH_BALANCE_SELECT + "WHERE c.id = :id GROUP BY c.id")
+    fun observeWithBalance(id: Long): Flow<CustomerWithBalance?>
+
     @Query(CUSTOMER_WITH_BALANCE_SELECT + "GROUP BY c.id ORDER BY c.name COLLATE NOCASE")
     fun observeAllWithBalance(): Flow<List<CustomerWithBalance>>
 }

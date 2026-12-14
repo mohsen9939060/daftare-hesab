@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Symbols that look the same in every language, so they are never translated. -->
+<resources>
+    <string name="symbol_plus" translatable="false">+</string>
+    <string name="symbol_minus" translatable="false">-</string>
+</resources>
