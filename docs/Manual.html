@@ -264,7 +264,7 @@ footer.end{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);col
     <button type="button" data-theme-btn="graphite">گرافیت</button>
     <button type="button" data-theme-btn="contrast">کنتراست</button>
   </div>
-  <div class="sfoot">نسخه‌ی پروژه 0.1.0 · مستندات به‌روز با کد</div>
+  <div class="sfoot">نسخه‌ی پروژه 0.2.0 · مستندات به‌روز با کد</div>
 </aside>
 
 <main id="main"><div class="page">
@@ -281,34 +281,31 @@ footer.end{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);col
   <a class="cta" style="background:var(--surface-2);color:var(--text);border:1px solid var(--line);margin-inline-start:10px" href="#start">شروع سریع</a>
 </div>
 
-<section id="new" data-title="🆕 چه چیزی در این نسخه جدید است" data-group="جدید" data-k="new version 0.1.0 changelog جدید">
+<section id="new" data-title="🆕 چه چیزی در این نسخه جدید است" data-group="جدید" data-k="new version 0.2.0 changelog جدید">
 <h2>🆕 چه چیزی در این نسخه جدید است</h2>
-<p class="lead">نسخه‌ی 0.1.0 — پایه‌ی پروژه. هنوز هیچ قابلیت دفتر حساب در برنامه نیست؛ این مرحله فقط بستر ساخته شده است.</p>
-<div class="badges" style="margin:0 0 14px"><span class="badge">نسخه 0.1.0</span><span class="badge">مرحله ۱ از ۱۲: زیرساخت</span><span class="badge">۲۲ آذر ۱۴۰۵</span></div>
-<h3>چه چیزی ساخته شد؟</h3>
+<p class="lead">نسخه‌ی 0.2.0 — لایه‌ی داده. هنوز هیچ صفحه‌ی دفتر حساب برای کاربر نیست؛ ولی زیربنای مشتریان، تراکنش‌ها، تاریخ و مبلغ آماده و قابل بررسی است.</p>
+<div class="badges" style="margin:0 0 14px"><span class="badge">نسخه 0.2.0</span><span class="badge">مرحله ۲ از ۱۲: داده و تاریخ شمسی</span><span class="badge">۲۲ آذر ۱۴۰۵</span></div>
+<h3>چه ساخته شد؟</h3>
 <ul>
-  <li>اسکلت کامل پروژه: Gradle با کاتالوگ نسخه‌ها، Kotlin 2.0.21، Jetpack Compose، Material 3.</li>
-  <li>ساخت خودکار در GitHub Actions: اجرای تست‌ها ← ساخت APK ← امضا با Secrets ← آپلود Artifact ها.</li>
-  <li><b>پنج تم</b> (سه روشن، یک تیره، یک دلخواه من) با فایل مرکزی رنگ‌های HSL؛ انتخاب کاربر روی گوشی ذخیره می‌شود.</li>
-  <li><b>سه زبان</b>: فارسی (پیش‌فرض)، English و کوردی سۆرانی؛ جهت صفحه (راست‌به‌چپ / چپ‌به‌راست) خودکار عوض می‌شود.</li>
-  <li>فونت وزیرمتن داخل APK (آفلاین).</li>
-  <li>صفحه‌ی اصلی: پیش‌نمایش ظاهر (مشتری بدهکار قرمز، بستانکار سبز)، انتخاب تم، انتخاب زبان.</li>
-  <li>چهار گروه تست خودکار: تبدیل HSL، خوانایی (کنتراست) هر ۵ تم، یکسان بودن کلیدهای ترجمه، نبود متن ثابت در کد.</li>
-  <li>این راهنما و فایل <code>docs/PROJECT_STATE.md</code>.</li>
+  <li><b>پایگاه‌داده‌ی Room</b>: جدول مشتریان و تراکنش‌ها (خرید/پرداخت). مبلغ‌ها عدد صحیح تومان (<code>Long</code>) هستند، نه اعشاری. مانده را خود SQL حساب می‌کند: جمع خریدها منهای جمع پرداخت‌ها (مثبت = بدهکار، منفی = بستانکار).</li>
+  <li><b>تقویم شمسی</b> بدون هیچ کتابخانه‌ی اضافه: تبدیل، سال کبیسه، روز هفته (شنبه = ۰). با کتابخانه‌ی مرجع jdatetime روی بیش از ۲۱٬۰۰۰ روز مقایسه شد و هیچ اختلافی نداشت. نام ماه‌ها و روزها در سه زبان.</li>
+  <li><b>ارقام و مبلغ</b>: فارسی ۱۲۳، کوردی ١٢٣، انگلیسی 123 با جداکننده‌ی هزارگان؛ و تجزیه‌گر مبلغ که هر سه نوع رقم و جداکننده‌های رایج را می‌فهمد (۱٬۲۵۰٬۰۰۰ = 1,250,000 = ١٢٥٠٠٠٠).</li>
+  <li><b>قوانین ورودی</b> (نام، تلفن، مبلغ، تاریخ، نوع پرداخت) در یک‌جا؛ و <code>LedgerRepository</code> که فقط ورودی معتبر را به پایگاه‌داده می‌رساند.</li>
+  <li><b>صفحه‌ی «بررسی داخلی»</b> (دکمه‌ی پایین صفحه‌ی اصلی): تاریخ امروز، آزمایش زنده‌ی مبلغ، و ۷ بررسی پایگاه‌داده روی خود گوشی.</li>
+  <li>حدود ۲۸ تست خودکار جدید.</li>
 </ul>
-<div class="callout warn"><span class="ic">!</span><div><p><b>صادقانه:</b> من نمی‌توانم Gradle یا اندروید را در محیط خودم اجرا کنم، پس این کد <b>هنوز کامپایل و روی گوشی اجرا نشده</b>. کد را با دقت بازبینی و چند بررسی خودکار (فرمت XML، کلیدهای ترجمه، کنتراست رنگ‌ها با شبیه‌سازی پایتونی) انجام دادم، ولی ممکن است ساخت اول خطای کامپایل بدهد. اگر داد، ۵۰ خط آخر لاگ را بفرست؛ ریشه‌یابی می‌کنم.</p></div></div>
+<div class="callout ok"><span class="ic">✓</span><div><p><b>داده‌ی واقعی تو امن است:</b> «بررسی داخلی» همه‌چیز را در یک پایگاه‌داده‌ی موقتِ داخل حافظه اجرا می‌کند و فقط یک شمارش خواندنی از پایگاه‌داده‌ی اصلی می‌گیرد.</p></div></div>
+<div class="callout warn"><span class="ic">!</span><div><p><b>صادقانه:</b> این کد هم هنوز کامپایل نشده (Room و KSP کتابخانه‌های جدید این نسخه‌اند و محتمل‌ترین جای خطای ساخت‌اند). کوئری‌های SQL فقط با دکمه‌ی «بررسی داخلی» روی گوشی تست می‌شوند، چون تست آن‌ها در CI شبیه‌ساز می‌خواهد. اگر ساخت قرمز شد ۵۰ خط آخر لاگ را بفرست.</p></div></div>
 <h3>کارهایی که باید تو انجام دهی</h3>
-<p>تیک‌ها در مرورگرت ذخیره می‌شوند.</p>
-<div class="cl" data-cl="todo-0-1-0">
-  <div class="cl-head"><b>چک‌لیست نسخه‌ی 0.1.0</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset">پاک کردن</button></div>
-  <label class="chk"><input type="checkbox" data-id="c1"><span>یک ریپوی <b>عمومی</b> خالی در GitHub بساز (بدون README و بدون .gitignore).</span></label>
-  <label class="chk"><input type="checkbox" data-id="c2"><span>پروژه را با دستورهای بخش «شروع سریع» پوش کن؛ قبل از <code>git add .</code> با <code>git status</code> مطمئن شو چیزی محرمانه (کلید، keystore) در لیست نیست.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c3"><span>در تب Actions منتظر تیک سبز <b>Build APK</b> بمان (بار اول ۱۰ تا ۲۰ دقیقه).</span></label>
-  <label class="chk"><input type="checkbox" data-id="c4"><span>اگر قرمز شد، لاگ را برای من بفرست (بخش «عیب‌یابی»).</span></label>
-  <label class="chk"><input type="checkbox" data-id="c5"><span>Artifact با نام <code>DaftareHesab-v0.1.0-universal</code> را دانلود، از zip دربیاور و روی گوشی نصب کن.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c6"><span>تست دستی روی گوشی را انجام بده (چک‌لیست بخش «تست»).</span></label>
-  <label class="chk"><input type="checkbox" data-id="c7"><span>(می‌توانی همین حالا یا قبل از انتشار) کلید امضا بساز و ۴ Secret را اضافه کن (بخش «امضای APK»).</span></label>
-  <label class="chk"><input type="checkbox" data-id="c8"><span>به سؤال‌های باز در <code>PROJECT_STATE.md</code> بخش ۷ پاسخ بده، مخصوصاً <b>لایسنس</b> و ترجمه‌ی کوردی.</span></label>
+<div class="cl" data-cl="todo-0-2-0">
+  <div class="cl-head"><b>چک‌لیست نسخه‌ی 0.2.0</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset">پاک کردن</button></div>
+  <label class="chk"><input type="checkbox" data-id="c1"><span>ZIP را با بخش «گیت: پوش کردن نسخه‌ی جدید» روی ریپو اعمال و push کن (<code>.github/workflows</code> عوض نشده).</span></label>
+  <label class="chk"><input type="checkbox" data-id="c2"><span>در Actions منتظر تیک سبز <b>Build APK</b> بمان؛ بار اول چون KSP/Room دانلود می‌شود کمی طولانی‌تر است.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c3"><span>APK را نصب کن (روی نسخه‌ی قبلی هم نصب می‌شود چون امضا همان است؛ اگر «App not installed» دیدی بخش عیب‌یابی).</span></label>
+  <label class="chk"><input type="checkbox" data-id="c4"><span>صفحه‌ی اصلی ← «بررسی داخلی» ← <b>اجرای بررسی</b> را بزن؛ باید ۷ ردیف سبز «موفق» ببینی. اگر قرمز بود متن خطا را عیناً بفرست.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c5"><span>در همان صفحه مبلغ‌های مختلف بنویس (۱٬۲۵۰٬۰۰۰ — ١٢٥٠٠٠٠ — 1.250.000 — 12.5 — 0) و نتیجه را ببین.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c6"><span>زبان را عوض کن و دوباره «بررسی داخلی» را باز کن: نام ماه/روز و ارقام مطابق زبان است.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c7"><span>نام ماه‌ها و روزهای کوردی در <code>values-ckb/strings.xml</code> را بخوان و اگر اشتباه است بگو.</span></label>
 </div>
 </section>
 
@@ -344,14 +341,14 @@ git push -u origin main                              # ارسال به GitHub؛ 
 <div class="flow">
   <div class="box"><b>رابط (Compose)</b>صفحه‌ها، تم، زبان</div><div class="arr">←</div>
   <div class="box"><b>core</b>تنظیمات، زبان</div><div class="arr">←</div>
-  <div class="box"><b>داده (مرحله ۲)</b>Room، تقویم شمسی</div>
+  <div class="box"><b>داده</b>Room، تقویم شمسی، مبلغ</div>
 </div>
 <h3>برنامه‌ی ۱۲ مرحله‌ای</h3>
 <p>هر مرحله مستقل است، در پایان آن برنامه کار می‌کند، و ZIP کامل تحویل داده می‌شود.</p>
 <div class="tw"><table>
 <tr><th>#</th><th>مرحله</th><th>وضعیت</th></tr>
 <tr><td>۱</td><td>زیرساخت: Gradle، CI، ۵ تم، ۳ زبان، فونت، تست‌ها</td><td><span class="tag ok">انجام شد</span></td></tr>
-<tr><td>۲</td><td>دیتابیس Room، تقویم شمسی، قالب‌دهی مبلغ</td><td><span class="tag">بعدی</span></td></tr>
+<tr><td>۲</td><td>دیتابیس Room، تقویم شمسی، قالب‌دهی مبلغ</td><td><span class="tag ok">انجام شد</span></td></tr>
 <tr><td>۳</td><td>لیست مشتریان (افزودن، جستجو، مرتب‌سازی، مخاطبین)</td><td><span class="tag">بعدی</span></td></tr>
 <tr><td>۴</td><td>ثبت خرید/پرداخت و صورت‌حساب</td><td><span class="tag">بعدی</span></td></tr>
 <tr><td>۵</td><td>یادآوری بدهی (پیامک/واتساپ، اعلان تاریخ قول)</td><td><span class="tag">بعدی</span></td></tr>
@@ -466,6 +463,35 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 <div class="callout note"><span class="ic">i</span><div><p>نسخه‌ی debug با نام بسته‌ی <code>ir.daftarehesab.app.debug</code> ساخته می‌شود و کنار نسخه‌ی release نصب می‌شود (جدا از هم، داده‌های جدا).</p></div></div>
 </section>
 
+<section id="diagnostics" data-title="بررسی داخلی" data-group="استفاده و تنظیمات" data-k="diagnostics self test database check بررسی داخلی">
+<h2>بررسی داخلی</h2>
+<p class="lead">صفحه‌ای برای اطمینان از کار کردن پایگاه‌داده، تقویم شمسی و قالب‌دهی مبلغ.</p>
+<p>دکمه‌ی «بررسی داخلی» پایین صفحه‌ی اصلی. این صفحه برای این است که مطمئن شوی لایه‌ی داده روی گوشی تو درست کار می‌کند؛ بعداً که صفحه‌های واقعی ساخته شد هم برای عیب‌یابی می‌ماند.</p>
+<h3>تاریخ امروز</h3>
+<p>تاریخ شمسی با نام روز هفته، شکل عددی و تاریخ میلادی. اگر با تقویم گوشی نمی‌خواند، منطقه‌ی زمانی یا تاریخ گوشی را بررسی کن و بفرست.</p>
+<h3>آزمایش مبلغ</h3>
+<div class="tw"><table>
+<tr><th>ورودی</th><th>نتیجه</th></tr>
+<tr><td><code>1250000</code>، <code>1,250,000</code>، <code>۱٬۲۵۰٬۰۰۰</code>، <code>١٢٥٠٠٠٠</code></td><td>همه ۱٬۲۵۰٬۰۰۰ تومان (به ارقام زبان فعلی)</td></tr>
+<tr><td><code>1.250.000</code></td><td>قبول (نقطه فقط به‌عنوان جداکننده‌ی سه‌رقمی)</td></tr>
+<tr><td><code>12.5</code>، <code>12a</code>، <code>-5</code></td><td>رد: فقط رقم (اعشار و علامت منفی پذیرفته نمی‌شود)</td></tr>
+<tr><td><code>0</code></td><td>رد: مبلغ باید بیشتر از صفر باشد</td></tr>
+<tr><td>بیش از ۱۵ رقم</td><td>رد: بزرگ‌تر از حد مجاز</td></tr>
+</table></div>
+<h3>بررسی پایگاه‌داده (۷ ردیف)</h3>
+<div class="tw"><table>
+<tr><th>ردیف</th><th>چه چیزی را آزمایش می‌کند</th></tr>
+<tr><td>ذخیره و خواندن مشتری</td><td>نام با فاصله‌های اضافی تمیز می‌شود و تلفن «0912 345 6789» به <code>09123456789</code> تبدیل می‌شود.</td></tr>
+<tr><td>محاسبه‌ی مانده (بدهکار)</td><td>دو خرید ۱٬۰۰۰٬۰۰۰ و ۲۵۰٬۰۰۰ و یک پرداخت ۳۰۰٬۰۰۰ ← مانده ۹۵۰٬۰۰۰ و وضعیت بدهکار.</td></tr>
+<tr><td>پرداخت بیشتر از بدهی (بستانکار)</td><td>مانده‌ی منفی ۵۰٬۰۰۰ و وضعیت بستانکار.</td></tr>
+<tr><td>حذف مشتری و تراکنش‌هایش</td><td>با حذف مشتری، تراکنش‌هایش هم خودکار حذف می‌شود.</td></tr>
+<tr><td>متن فارسی، کوردی و انگلیسی</td><td>نام‌هایی با حروف ڕ ێ ە ئ و نیم‌فاصله درست ذخیره و برگردانده می‌شوند.</td></tr>
+<tr><td>رد شدن ورودی نامعتبر</td><td>مبلغ صفر، «روش پرداخت» روی خرید، و نام خالی رد می‌شوند.</td></tr>
+<tr><td>باز شدن پایگاه‌داده‌ی اصلی</td><td>فایل اصلی (<code>daftar.db</code>) باز و فقط شمارش مشتری‌ها خوانده می‌شود.</td></tr>
+</table></div>
+<div class="callout note"><span class="ic">i</span><div><p>هر ردیف با برچسب «موفق» (سبز) یا «ناموفق» (قرمز) نشان داده می‌شود؛ فقط به رنگ تکیه نکرده‌ایم تا برای کوررنگ‌ها هم خوانا باشد. ردیف ناموفق یک خط خطای فنی (انگلیسی) هم دارد؛ همان را برایم بفرست.</p></div></div>
+</section>
+
 <section id="settings" data-title="تم و زبان برنامه" data-group="استفاده و تنظیمات" data-k="theme language rtl تم زبان کوردی فارسی english ckb">
 <h2>تم و زبان برنامه</h2>
 <p class="lead">همه‌ی تنظیماتِ این نسخه: انتخاب تم و زبان. تنظیمات بیشتر (قفل، بکاپ، ...) در مرحله‌های بعد اضافه می‌شود.</p>
@@ -486,7 +512,7 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
   <li>اندروید ۱۳ به بالا: زبان برنامه در تنظیمات گوشی ← برنامه‌ها ← دفتر حساب ← زبان هم دیده می‌شود و با انتخاب داخل برنامه هماهنگ است.</li>
   <li>اندروید ۸ تا ۱۲: AppCompat انتخاب را خودش به خاطر می‌سپارد.</li>
   <li>اگر زبان گوشی یکی از این سه نباشد (مثلاً عربی)، برنامه به <b>فارسی</b> برمی‌گردد.</li>
-  <li>ارقام: متن‌های ثابت فعلی (مبلغ‌های نمونه) در فارسی ۱۲۳ فارسی، در کوردی ١٢٣ عربی-هندی و در انگلیسی 123 لاتین‌اند. قالب‌دهی واقعی مبلغ‌ها در مرحله‌ی ۲ ساخته می‌شود و ورودی کاربر هر دو نوع رقم را می‌پذیرد.</li>
+  <li>ارقام: فارسی با ۰۱۲۳ فارسی، کوردی با ٠١٢٣ عربی-هندی و انگلیسی با 0123 لاتین نوشته می‌شود؛ جداکننده‌ی هزارگان «٬» (در انگلیسی «,»). ورودی کاربر هر سه نوع رقم را می‌پذیرد.</li>
 </ul>
 <div class="callout warn"><span class="ic">!</span><div><p>ترجمه‌ی کوردی سۆرانی را من نوشته‌ام و بازبینی بومی نشده؛ لطفاً <code>app/src/main/res/values-ckb/strings.xml</code> را بخوان و اشتباه‌ها را بگو.</p></div></div>
 </section>
@@ -520,8 +546,11 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 <tr><th>تست</th><th>چه چیزی را نگه می‌دارد</th></tr>
 <tr><td><code>HslTest</code></td><td>تبدیل HSL به RGB درست است (رنگ‌های اصلی، خاکستری، چرخش رنگ‌مایه).</td></tr>
 <tr><td><code>PalettesTest</code></td><td>دقیقاً ۵ تم با ۱ تیره؛ کلیدها یکتا؛ کنتراست همه‌ی جفت‌رنگ‌های مهم؛ قرمز و سبز متفاوت‌اند.</td></tr>
-<tr><td><code>StringsParityTest</code></td><td>سه فایل ترجمه کلیدهای یکسان دارند، خالی نیستند و جاگذارها (%1$s) یکی‌اند.</td></tr>
+<tr><td><code>StringsParityTest</code></td><td>سه فایل ترجمه کلیدهای یکسان دارند، خالی نیستند، جاگذارها (%1$s) یکی‌اند، و فهرست ماه‌ها (۱۲) و روزهای هفته (۷) در هر سه زبان کامل است.</td></tr>
 <tr><td><code>NoHardcodedStringsTest</code></td><td>در کد Kotlin متن ثابت برای نمایش نیست.</td></tr>
+<tr><td><code>JalaliDateTest</code></td><td>تاریخ‌های مرجع (۱۳۴۸/۱۰/۱۱، ۱۴۰۳/۱۲/۳۰ کبیسه، ۱۴۰۵/۹/۲۲)، رفت‌وبرگشت همه‌ی روزهای ۱۳۸۰ تا ۱۴۵۰ (بیش از ۲۵٬۰۰۰ روز)، سال کبیسه، طول ماه، تاریخ نامعتبر، روز هفته.</td></tr>
+<tr><td><code>FormatTest</code></td><td>ارقام فارسی/عربی/لاتین، گروه‌بندی هزارگان، تجزیه‌ی مبلغ (جداکننده‌ها، حد بالا، ورودی بد)، رفت‌وبرگشت قالب‌دهی و تجزیه.</td></tr>
+<tr><td><code>LedgerTest</code></td><td>قوانین نام، تلفن، مبلغ، روش پرداخت، تاریخ؛ قاعده‌ی علامت مبلغ؛ وضعیت مانده.</td></tr>
 </table></div>
 <div class="callout note"><span class="ic">i</span><div><p>چون Android Studio و SDK محلی استفاده نمی‌کنیم، تست‌ها فقط در Actions اجرا می‌شوند. گزارش HTML در Artifact با نام <code>test-reports</code> است. اگر خواستی محلی هم بزنی (نیاز به JDK 17 و Android SDK): <code>./gradlew testDebugUnitTest</code>.</p></div></div>
 <h3>چک‌لیست تست دستی روی گوشی</h3>
@@ -565,6 +594,10 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 <tr><td>فقط Artifact «universal» هست و «per-abi» خالی است</td><td>طبیعی است: برنامه کد native ندارد، پس APK ها تفاوتی ندارند. universal را نصب کن.</td></tr>
 <tr><td>زبان بعد از بستن برنامه برنمی‌گردد (اندروید ۸–۱۲)</td><td>باید سرویس <code>AppLocalesMetadataHolderService</code> در Manifest باشد (هست). اگر باز هم بود، مدل گوشی و نسخه‌ی اندروید را بفرست.</td></tr>
 <tr><td><code>git push</code> رد شد: <code>non-fast-forward</code></td><td><code>git pull --rebase</code> سپس <code>git push</code>.</td></tr>
+<tr><td><code>Plugin [id: 'com.google.devtools.ksp'] was not found</code> یا <code>KSP ... is not compatible with Kotlin</code></td><td>نسخه‌ی KSP باید با Kotlin جفت باشد: Kotlin 2.0.21 ← KSP <code>2.0.21-1.0.28</code> (در <code>libs.versions.toml</code>). هنگام ارتقای Kotlin هر دو را با هم عوض کن.</td></tr>
+<tr><td>خطای Room: <code>There is a problem with the query</code> / <code>no such column</code></td><td>SQL در <code>Daos.kt</code> اشتباه یا ستونی با نام دیگر است. نام جدول‌ها: <code>customers</code> و <code>transactions</code>؛ نام ستون‌ها مثل فیلدهای <code>Entities.kt</code>. فایل و خطا را بفرست.</td></tr>
+<tr><td>در «بررسی داخلی» ردیفی قرمز است</td><td>متن فنی زیر ردیف را عیناً (با نام ردیف و نسخه‌ی اندروید گوشی) بفرست.</td></tr>
+<tr><td>برنامه بعد از آپدیت کرش می‌کند و پایگاه‌داده را باز نمی‌کند</td><td>یعنی ساختار جدول‌ها عوض شده و Migration نیست. در مرحله‌ی ۲ نباید پیش بیاید؛ اگر آمد، برنامه را حذف و دوباره نصب کن (داده‌ها پاک می‌شود) و لاگ را بفرست.</td></tr>
 </table></div>
 </section>
 
@@ -585,11 +618,17 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 │     │  │  ├─ MainActivity.kt            نقطه‌ی ورود
 │     │  │  ├─ core/settings/SettingsStore.kt
 │     │  │  ├─ core/locale/AppLanguage.kt, AppLanguageUi.kt
+│     │  │  ├─ core/date/JalaliDate.kt            تقویم شمسی
+│     │  │  ├─ core/format/                        ارقام و مبلغ (قالب‌دهی، تجزیه)
+│     │  │  ├─ domain/                             Ledger.kt, LedgerValidator.kt
+│     │  │  ├─ data/db/  Entities, Daos, AppDatabase;  data/LedgerRepository.kt
 │     │  │  └─ ui/
 │     │  │     ├─ theme/  Hsl, Contrast, ColorTokens, Palettes, ThemeId,
 │     │  │     │          ThemeLabels, AppTheme, AppTypography
 │     │  │     ├─ components/  SectionTitle, SelectableRow
-│     │  │     └─ home/        HomeScreen, PreviewCard, ThemePicker, LanguagePicker
+│     │  │     ├─ home/        HomeScreen, PreviewCard, ThemePicker, LanguagePicker
+│     │  │     ├─ diagnostics/ DiagnosticsScreen, DatabaseSelfTest
+│     │  │     └─ format/      DateText
 │     │  └─ res/
 │     │     ├─ values/ (فارسی)  values-en/  values-ckb/    ترجمه‌ها
 │     │     ├─ font/  vazirmatn_*.ttf   drawable/  mipmap-anydpi/  xml/locales_config.xml
@@ -600,24 +639,24 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 <div class="callout note"><span class="ic">i</span><div><p>قانون ساختار: هر فایل یک مسئولیت دارد؛ رنگ فقط در <code>Palettes.kt</code>، متن فقط در <code>strings.xml</code>، نسخه فقط در <code>gradle.properties</code>.</p></div></div>
 </section>
 
-<section id="license" data-title="لایسنس و قفل" data-group="مرجع" data-k="license lock activation hwid rsa hmac لایسنس قفل">
+<section id="license" data-title="لایسنس و قفل" data-group="مرجع" data-k="license lock activation hwid rsa bazaar myket لایسنس قفل اشتراک بازار مایکت">
 <h2>لایسنس و قفل</h2>
-<p class="lead">وضعیت اتصال لایسنس به برنامه و گزینه‌های پیش‌رو.</p>
-<div class="callout bad"><span class="ic">!</span><div><p><b>وضعیت: اتصال نشده.</b> بسته‌ی <code>license_core_v2_0_0.zip</code> که فرستادی را خواندم: کاملاً <b>Python</b> است و فقط برای <b>Windows/Linux</b> نوشته شده (شناسه‌ی سخت‌افزار از WMI و <code>/etc/machine-id</code>، ذخیره‌ی وضعیت با Fernet، کامپایل با Nuitka). این کد روی اندروید اجرا نمی‌شود، پس طبق دستور تو آن را به این پروژه وصل نکردم و بازنویسی هم نکردم.</p></div></div>
-<h3>گزینه‌ها برای اندروید (تصمیم در مرحله‌ی ۱۱)</h3>
-<div class="tw"><table>
-<tr><th>گزینه</th><th>توضیح</th><th>ارزیابی صادقانه</th></tr>
-<tr><td>الف) امضای RSA/ECDSA (مثل پروژه‌ی «پرواز»)</td><td>برنامه «کد دستگاه» می‌سازد؛ تو با کلید خصوصی (فقط پیش خودت) کد فعال‌سازی امضا می‌کنی؛ برنامه فقط کلید عمومی دارد.</td><td><span class="tag ok">پیشنهاد من</span> با استخراج کلید عمومی کسی نمی‌تواند کد جعل کند.</td></tr>
-<tr><td>ب) پورت Kotlin همان HMAC-SHA256</td><td>منطق <code>keys.py</code> عیناً.</td><td><span class="tag bad">ضعیف</span> راز HMAC باید داخل APK باشد و با مهندسی معکوس درمی‌آید؛ هر کس می‌تواند برای همه کلید بسازد.</td></tr>
-<tr><td>ج) فعلاً هیچ، مرحله‌ی ۱۱ را آخر</td><td>همه‌ی قابلیت‌ها بدون قفل ساخته شود.</td><td>ساده، ولی تا آن موقع هر APK کامل است.</td></tr>
-</table></div>
+<p class="lead">وضعیت اتصال لایسنس به برنامه و تصمیم‌ها.</p>
+<div class="callout ok"><span class="ic">✓</span><div><p><b>تصمیم تو (۲۲ آذر ۱۴۰۵):</b> پایه = امضای RSA مثل پروژه‌ی «پرواز». چون ممکن است در <b>کافه‌بازار و مایکت اشتراک</b> بفروشی، در مرحله‌ی ۱۱ مستندات رسمی پرداخت درون‌برنامه‌ای هر دو را بررسی می‌کنم و بهترین راه را پیشنهاد می‌دهم.</p></div></div>
+<div class="callout bad"><span class="ic">!</span><div><p><b>وضعیت: هنوز اتصال نشده.</b> بسته‌ی <code>license_core_v2_0_0.zip</code> فقط Python و فقط Windows/Linux است (شناسه‌ی سخت‌افزار از WMI و <code>/etc/machine-id</code>) و روی اندروید اجرا نمی‌شود؛ پس آن را به این پروژه وصل یا بازنویسی نکردم.</p></div></div>
+<h3>طرح اولیه (برای بحث در مرحله‌ی ۱۱)</h3>
+<ul>
+  <li><b>پایه‌ی همه‌ی فروش‌ها = لایسنس RSA:</b> برنامه «کد دستگاه» نشان می‌دهد؛ تو با کلید خصوصی (فقط پیش خودت) «کد فعال‌سازی» امضا می‌کنی؛ برنامه فقط کلید عمومی دارد و کار می‌کند بدون اینترنت. این برای فروش مستقیم، تلگرام، APK و هر جایی که فروشگاه نیست مناسب است.</li>
+  <li><b>اشتراک در بازار/مایکت:</b> هر دو SDK پرداخت درون‌برنامه‌ای دارند، ولی (۱) برنامه‌ی فروشگاه باید روی گوشی کاربر نصب باشد، (۲) برای خرید و تمدید به اینترنت نیاز است، (۳) نتیجه‌ی خرید باید به «حق استفاده‌ی محلی» تبدیل شود. پس بهتر است خرید فروشگاه یک <i>منبع دوم</i> حق استفاده باشد و برنامه بین دو منبع فرقی نگذارد. جزئیات و محدودیت‌ها را از مستندات رسمی آن‌ها در همان مرحله جست‌وجو و تأیید می‌کنم، نه از حافظه.</li>
+  <li>فروشگاه‌ها ممکن است قوانین خودشان را درباره‌ی «لایسنس بیرونی» و فروش جدا داشته باشند؛ قبل از انتشار باید بخوانی.</li>
+</ul>
 <h3>واقعیت‌هایی که از الان باید بدانی</h3>
 <ul>
   <li>اندروید شناسه‌ی سخت‌افزاری ثابت نمی‌دهد. <code>ANDROID_ID</code> با <b>ریست کارخانه</b> و با <b>عوض شدن کلید امضای APK</b> عوض می‌شود؛ پس کلید امضا را عوض نکن.</li>
   <li>مهلت آزمایشی آفلاین با برگرداندن ساعت گوشی تا حدی دور زده می‌شود؛ تشخیص برگشت ساعت می‌گذاریم ولی کامل نیست.</li>
   <li>هیچ قفل سمت-کاربر نفوذناپذیر نیست. R8 فقط سخت‌تر می‌کند؛ کسی که APK را پچ کند می‌تواند بررسی را بردارد. هدف: جلوگیری از کپی معمولی، نه مقابله با کرکر حرفه‌ای.</li>
-  <li>هر مقدار مخصوص تو (مثل کلید عمومی) در ZIP نمی‌آید؛ از GitHub Variables به برنامه تزریق می‌شود و ساخت release بدون آن شکست می‌خورد (درس حادثه‌ی «پرواز»: نسخه‌ای با قفل خاموش منتشر شد).</li>
-  <li>ریپو عمومی است: کلید خصوصی، راز HMAC و ابزار تولید کلید هرگز در ریپو نمی‌روند. اگر پوشه‌ی <code>license/</code> تو چنین فایل‌هایی دارد، آن‌ها را بیرون ریپو نگه دار.</li>
+  <li>هر مقدار مخصوص تو (مثل کلید عمومی) در ZIP نمی‌آید؛ از GitHub Variables به برنامه تزریق می‌شود و ساخت release بدون آن شکست می‌خورد (درس حادثه‌ی «پرواز»).</li>
+  <li>ریپو عمومی است: کلید خصوصی، راز HMAC و ابزار تولید کلید هرگز در ریپو نمی‌روند.</li>
 </ul>
 </section>
 
@@ -652,6 +691,12 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 
 <section id="changelog" data-title="تاریخچه‌ی نسخه‌ها" data-group="مرجع" data-k="changelog version history نسخه تغییرات">
 <h2>تاریخچه‌ی نسخه‌ها</h2>
+<h3>0.2.0 — ۲۲ آذر ۱۴۰۵</h3>
+<ul>
+  <li>Room (مشتری/تراکنش)، تاریخ شمسی، ارقام و مبلغ، قوانین ورودی، مخزن داده.</li>
+  <li>صفحه‌ی «بررسی داخلی».</li>
+  <li>حدود ۲۸ تست جدید.</li>
+</ul>
 <h3>0.1.0 — ۲۲ آذر ۱۴۰۵</h3>
 <ul>
   <li>زیرساخت پروژه (Gradle، Compose، CI، امضا).</li>

@@ -26,6 +26,62 @@
     <string name="section_language">زبان</string>
     <string name="section_language_hint">با تغییر زبان، جهت صفحه هم خودکار عوض می‌شود.</string>
 
-    <string name="stage_note">این نسخه فقط زیرساخت برنامه است (تم، زبان و ظاهر). امکانات دفتر حساب در نسخه‌های بعدی اضافه می‌شود.</string>
     <string name="version_format">نسخه %1$s</string>
+
+    <string name="stage_note">این نسخه شامل زیرساخت و لایه‌ی داده (پایگاه‌داده، تقویم شمسی، قالب مبلغ) است. امکانات دفتر حساب در نسخه‌های بعدی اضافه می‌شود.</string>
+    <string name="action_open_diagnostics">بررسی داخلی (پایگاه‌داده، تاریخ، مبلغ)</string>
+    <string name="action_back">بازگشت</string>
+    <string name="diag_title">بررسی داخلی</string>
+    <string name="diag_hint">این صفحه نشان می‌دهد پایگاه‌داده، تقویم شمسی و قالب‌دهی مبلغ روی گوشی تو درست کار می‌کنند. داده‌ی واقعی تو تغییر نمی‌کند.</string>
+    <string name="diag_section_date">تاریخ امروز</string>
+    <string name="diag_date_jalali">شمسی: %1$s</string>
+    <string name="diag_date_numeric">عددی: %1$s</string>
+    <string name="diag_date_gregorian">میلادی: %1$s</string>
+    <string name="diag_section_money">مبلغ</string>
+    <string name="diag_money_input_label">یک مبلغ بنویس (با هر نوع رقم)</string>
+    <string name="money_with_unit">%1$s تومان</string>
+    <string name="money_error_empty">مبلغ را بنویس.</string>
+    <string name="money_error_invalid">فقط رقم بنویس (اعشار پذیرفته نمی‌شود).</string>
+    <string name="money_error_not_positive">مبلغ باید بیشتر از صفر باشد.</string>
+    <string name="money_error_too_large">مبلغ از حد مجاز بزرگ‌تر است.</string>
+    <string name="diag_section_db">پایگاه‌داده</string>
+    <string name="diag_run_checks">اجرای بررسی</string>
+    <string name="diag_running">در حال اجرا…</string>
+    <string name="diag_all_passed">همه‌ی بررسی‌ها موفق بود.</string>
+    <string name="diag_some_failed">%1$s بررسی ناموفق بود.</string>
+    <string name="label_passed">موفق</string>
+    <string name="label_failed">ناموفق</string>
+    <string name="check_customer_roundtrip">ذخیره و خواندن مشتری</string>
+    <string name="check_balance">محاسبه‌ی مانده (بدهکار)</string>
+    <string name="check_credit">پرداخت بیشتر از بدهی (بستانکار)</string>
+    <string name="check_cascade">حذف مشتری و تراکنش‌هایش</string>
+    <string name="check_unicode">متن فارسی، کوردی و انگلیسی</string>
+    <string name="check_validation">رد شدن ورودی نامعتبر</string>
+    <string name="check_real_db">باز شدن پایگاه‌داده‌ی اصلی</string>
+    <string name="date_long_format">%1$s %2$s %3$s</string>
+    <string name="date_with_weekday_format">%1$s، %2$s</string>
+
+    <string-array name="jalali_months">
+        <item>فروردین</item>
+        <item>اردیبهشت</item>
+        <item>خرداد</item>
+        <item>تیر</item>
+        <item>مرداد</item>
+        <item>شهریور</item>
+        <item>مهر</item>
+        <item>آبان</item>
+        <item>آذر</item>
+        <item>دی</item>
+        <item>بهمن</item>
+        <item>اسفند</item>
+    </string-array>
+    <string-array name="weekday_names">
+        <item>شنبه</item>
+        <item>یکشنبه</item>
+        <item>دوشنبه</item>
+        <item>سه‌شنبه</item>
+        <item>چهارشنبه</item>
+        <item>پنجشنبه</item>
+        <item>جمعه</item>
+    </string-array>
 </resources>

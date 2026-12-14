@@ -1,0 +1,66 @@
+package ir.daftarehesab.app.data
+
+import ir.daftarehesab.app.data.db.AppDatabase
+import ir.daftarehesab.app.data.db.CustomerEntity
+import ir.daftarehesab.app.data.db.CustomerWithBalance
+import ir.daftarehesab.app.data.db.TransactionEntity
+import ir.daftarehesab.app.domain.LedgerValidator
+import ir.daftarehesab.app.domain.PaymentMethod
+import ir.daftarehesab.app.domain.TransactionType
+import ir.daftarehesab.app.domain.ValidationException
+import kotlinx.coroutines.flow.Flow
+
+/**
+ * The only entry point screens use to change ledger data. It validates input first, so an invalid
+ * value never reaches the database. Invalid input yields `Result.failure(ValidationException)`;
+ * unexpected database errors are thrown to the caller.
+ */
+class LedgerRepository(
+    private val db: AppDatabase,
+    private val nowMillis: () -> Long = System::currentTimeMillis,
+) {
+
+    suspend fun addCustomer(name: String, phone: String? = null, note: String? = null): Result<Long> {
+        LedgerValidator.validateCustomer(name, phone, note)?.let {
+            return Result.failure(ValidationException(it))
+        }
+        val entity = CustomerEntity(
+            name = LedgerValidator.normalizeName(name),
+            phone = LedgerValidator.normalizePhone(phone),
+            note = LedgerValidator.normalizeNote(note),
+            createdAt = nowMillis(),
+        )
+        return Result.success(db.customerDao().insert(entity))
+    }
+
+    suspend fun addTransaction(
+        customerId: Long,
+        type: TransactionType,
+        amount: Long,
+        dateEpochDay: Long,
+        method: PaymentMethod? = null,
+        note: String? = null,
+    ): Result<Long> {
+        LedgerValidator.validateTransaction(type, amount, method, dateEpochDay, note)?.let {
+            return Result.failure(ValidationException(it))
+        }
+        val entity = TransactionEntity(
+            customerId = customerId,
+            type = type,
+            amount = amount,
+            dateEpochDay = dateEpochDay,
+            paymentMethod = if (type == TransactionType.PAYMENT) method ?: PaymentMethod.CASH else null,
+            note = LedgerValidator.normalizeNote(note),
+            createdAt = nowMillis(),
+        )
+        return Result.success(db.transactionDao().insert(entity))
+    }
+
+    suspend fun customerWithBalance(id: Long): CustomerWithBalance? = db.customerDao().getWithBalance(id)
+
+    fun observeCustomers(): Flow<List<CustomerWithBalance>> = db.customerDao().observeAllWithBalance()
+
+    suspend fun deleteCustomer(id: Long) {
+        db.customerDao().getById(id)?.let { db.customerDao().delete(it) }
+    }
+}

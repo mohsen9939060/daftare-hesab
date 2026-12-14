@@ -25,6 +25,62 @@
     <string name="section_language">زمان</string>
     <string name="section_language_hint">کاتێک زمان دەگۆڕیت، ئاراستەی لاپەڕەش خۆکارانە دەگۆڕێت.</string>
 
-    <string name="stage_note">ئەم وەشانە تەنها بنەمای بەرنامەکەیە (ڕەنگ، زمان و ڕووکار). تایبەتمەندییەکانی دەفتەر لە وەشانەکانی داهاتوودا زیاد دەکرێن.</string>
     <string name="version_format">وەشان %1$s</string>
+
+    <string name="stage_note">ئەم وەشانە بنەمای بەرنامە و چینی زانیاری (بنکەی زانیاری، ڕۆژژمێری هەتاوی، شێوازی بڕی پارە) لەخۆ دەگرێت. تایبەتمەندییەکانی دەفتەر لە وەشانەکانی داهاتوودا زیاد دەکرێن.</string>
+    <string name="action_open_diagnostics">پشکنینی ناوخۆیی (بنکەی زانیاری، بەروار، بڕی پارە)</string>
+    <string name="action_back">گەڕانەوە</string>
+    <string name="diag_title">پشکنینی ناوخۆیی</string>
+    <string name="diag_hint">ئەم لاپەڕەیە پیشان دەدات بنکەی زانیاری، ڕۆژژمێری هەتاوی و شێوازی بڕی پارە لە مۆبایلەکەتدا دروست کار دەکەن. زانیارییە ڕاستەقینەکانت ناگۆڕدرێن.</string>
+    <string name="diag_section_date">بەرواری ئەمڕۆ</string>
+    <string name="diag_date_jalali">هەتاوی: %1$s</string>
+    <string name="diag_date_numeric">ژمارەیی: %1$s</string>
+    <string name="diag_date_gregorian">زایینی: %1$s</string>
+    <string name="diag_section_money">بڕی پارە</string>
+    <string name="diag_money_input_label">بڕێک بنووسە (بە هەر جۆرە ژمارەیەک)</string>
+    <string name="money_with_unit">%1$s تمەن</string>
+    <string name="money_error_empty">بڕی پارە بنووسە.</string>
+    <string name="money_error_invalid">تەنها ژمارە بنووسە (ژمارەی کەسری قبووڵ ناکرێت).</string>
+    <string name="money_error_not_positive">بڕەکە دەبێت لە سفر زیاتر بێت.</string>
+    <string name="money_error_too_large">بڕەکە لە سنووری ڕێگەپێدراو گەورەترە.</string>
+    <string name="diag_section_db">بنکەی زانیاری</string>
+    <string name="diag_run_checks">پشکنین بکە</string>
+    <string name="diag_running">کاردەکات…</string>
+    <string name="diag_all_passed">هەموو پشکنینەکان سەرکەوتوو بوون.</string>
+    <string name="diag_some_failed">%1$s پشکنین سەرکەوتوو نەبوون.</string>
+    <string name="label_passed">سەرکەوتوو</string>
+    <string name="label_failed">سەرنەکەوتوو</string>
+    <string name="check_customer_roundtrip">پاشەکەوتکردن و خوێندنەوەی کڕیار</string>
+    <string name="check_balance">ژماردنی ماوە (قەرزدار)</string>
+    <string name="check_credit">پارەدانی زیاتر لە قەرز (داواکار)</string>
+    <string name="check_cascade">سڕینەوەی کڕیار و مامەڵەکانی</string>
+    <string name="check_unicode">دەقی فارسی، کوردی و ئینگلیزی</string>
+    <string name="check_validation">ڕەتکردنەوەی زانیاری هەڵە</string>
+    <string name="check_real_db">کرانەوەی بنکەی زانیاری سەرەکی</string>
+    <string name="date_long_format">%1$s %2$s %3$s</string>
+    <string name="date_with_weekday_format">%1$s، %2$s</string>
+
+    <string-array name="jalali_months">
+        <item>خاکەلێوە</item>
+        <item>گوڵان</item>
+        <item>جۆزەردان</item>
+        <item>پووشپەڕ</item>
+        <item>گەلاوێژ</item>
+        <item>خەرمانان</item>
+        <item>ڕەزبەر</item>
+        <item>خەزەڵوەر</item>
+        <item>سەرماوەز</item>
+        <item>بەفرانبار</item>
+        <item>ڕێبەندان</item>
+        <item>ڕەشەمە</item>
+    </string-array>
+    <string-array name="weekday_names">
+        <item>شەممە</item>
+        <item>یەکشەممە</item>
+        <item>دووشەممە</item>
+        <item>سێشەممە</item>
+        <item>چوارشەممە</item>
+        <item>پێنجشەممە</item>
+        <item>هەینی</item>
+    </string-array>
 </resources>

@@ -25,6 +25,62 @@
     <string name="section_language">Language</string>
     <string name="section_language_hint">Changing the language also flips the layout direction automatically.</string>
 
-    <string name="stage_note">This version contains only the app foundation (themes, language, look). Ledger features arrive in later versions.</string>
     <string name="version_format">Version %1$s</string>
+
+    <string name="stage_note">This version contains the foundation and the data layer (database, Persian calendar, money format). Ledger features arrive in later versions.</string>
+    <string name="action_open_diagnostics">Internal check (database, date, amount)</string>
+    <string name="action_back">Back</string>
+    <string name="diag_title">Internal check</string>
+    <string name="diag_hint">This page shows that the database, the Persian calendar and the money format work on your phone. Your real data is not changed.</string>
+    <string name="diag_section_date">Today\'s date</string>
+    <string name="diag_date_jalali">Persian: %1$s</string>
+    <string name="diag_date_numeric">Numeric: %1$s</string>
+    <string name="diag_date_gregorian">Gregorian: %1$s</string>
+    <string name="diag_section_money">Amount</string>
+    <string name="diag_money_input_label">Type an amount (any kind of digits)</string>
+    <string name="money_with_unit">%1$s Toman</string>
+    <string name="money_error_empty">Type an amount.</string>
+    <string name="money_error_invalid">Digits only (decimals are not accepted).</string>
+    <string name="money_error_not_positive">The amount must be greater than zero.</string>
+    <string name="money_error_too_large">The amount is larger than allowed.</string>
+    <string name="diag_section_db">Database</string>
+    <string name="diag_run_checks">Run check</string>
+    <string name="diag_running">Running…</string>
+    <string name="diag_all_passed">All checks passed.</string>
+    <string name="diag_some_failed">%1$s checks failed.</string>
+    <string name="label_passed">Passed</string>
+    <string name="label_failed">Failed</string>
+    <string name="check_customer_roundtrip">Save and read a customer</string>
+    <string name="check_balance">Balance calculation (debtor)</string>
+    <string name="check_credit">Overpayment (creditor)</string>
+    <string name="check_cascade">Delete a customer and its transactions</string>
+    <string name="check_unicode">Persian, Kurdish and English text</string>
+    <string name="check_validation">Invalid input is rejected</string>
+    <string name="check_real_db">Main database opens</string>
+    <string name="date_long_format">%1$s %2$s %3$s</string>
+    <string name="date_with_weekday_format">%1$s, %2$s</string>
+
+    <string-array name="jalali_months">
+        <item>Farvardin</item>
+        <item>Ordibehesht</item>
+        <item>Khordad</item>
+        <item>Tir</item>
+        <item>Mordad</item>
+        <item>Shahrivar</item>
+        <item>Mehr</item>
+        <item>Aban</item>
+        <item>Azar</item>
+        <item>Dey</item>
+        <item>Bahman</item>
+        <item>Esfand</item>
+    </string-array>
+    <string-array name="weekday_names">
+        <item>Saturday</item>
+        <item>Sunday</item>
+        <item>Monday</item>
+        <item>Tuesday</item>
+        <item>Wednesday</item>
+        <item>Thursday</item>
+        <item>Friday</item>
+    </string-array>
 </resources>

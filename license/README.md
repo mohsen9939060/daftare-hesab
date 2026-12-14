@@ -7,4 +7,5 @@ IMPORTANT - this repository is PUBLIC:
 - The seller-side key generator must stay on your own computer, outside the repository.
 
 Status: the supplied `license_core` package is Python-only (Windows/Linux) and cannot run on Android.
-See docs/PROJECT_STATE.md, section 7, for the options.
+Decision (user): RSA signature scheme like the "Parvaz" project as the base; subscription via Bazaar/Myket to be researched in stage 11.
+See docs/PROJECT_STATE.md, section 7.

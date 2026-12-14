@@ -1,0 +1,117 @@
+package ir.daftarehesab.app.ui.diagnostics
+
+import android.content.Context
+import androidx.annotation.StringRes
+import ir.daftarehesab.app.R
+import ir.daftarehesab.app.core.date.JalaliDate
+import ir.daftarehesab.app.data.LedgerRepository
+import ir.daftarehesab.app.data.db.AppDatabase
+import ir.daftarehesab.app.domain.BalanceStatus
+import ir.daftarehesab.app.domain.PaymentMethod
+import ir.daftarehesab.app.domain.TransactionType
+import ir.daftarehesab.app.domain.ValidationError
+import ir.daftarehesab.app.domain.ValidationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+/** Outcome of one self-test step. [detail] holds a technical message when the step failed. */
+data class CheckResult(@StringRes val nameRes: Int, val passed: Boolean, val detail: String? = null)
+
+/**
+ * Exercises the database on the real phone: inserts, balance maths, cascade delete, Unicode text and
+ * validation. Everything runs in a throw-away in-memory database, so the user's real data is never
+ * touched; the only access to the real database is a read-only count.
+ */
+object DatabaseSelfTest {
+
+    private val DAY = JalaliDate(1405, 9, 22).toEpochDay()
+
+    suspend fun run(context: Context): List<CheckResult> = withContext(Dispatchers.IO) {
+        val results = mutableListOf<CheckResult>()
+        val db = AppDatabase.inMemory(context)
+        try {
+            val repo = LedgerRepository(db)
+
+            results += step(R.string.check_customer_roundtrip) {
+                val id = repo.addCustomer("  علی   رضایی ", "0912 345 6789", "note").getOrThrow()
+                val saved = db.customerDao().getById(id)
+                check(saved != null) { "customer not found" }
+                check(saved.name == "علی رضایی") { "name was '${saved.name}'" }
+                check(saved.phone == "09123456789") { "phone was '${saved.phone}'" }
+            }
+
+            results += step(R.string.check_balance) {
+                val id = repo.addCustomer("Customer A").getOrThrow()
+                repo.addTransaction(id, TransactionType.PURCHASE, 1_000_000, DAY).getOrThrow()
+                repo.addTransaction(id, TransactionType.PURCHASE, 250_000, DAY + 1).getOrThrow()
+                repo.addTransaction(id, TransactionType.PAYMENT, 300_000, DAY + 2, PaymentMethod.CASH).getOrThrow()
+                val row = repo.customerWithBalance(id)
+                check(row != null) { "balance row missing" }
+                check(row.balance == 950_000L) { "balance was ${row.balance}" }
+                check(BalanceStatus.of(row.balance) == BalanceStatus.DEBTOR) { "status is not DEBTOR" }
+                check(row.lastTransactionDay == DAY + 2) { "last day was ${row.lastTransactionDay}" }
+            }
+
+            results += step(R.string.check_credit) {
+                val id = repo.addCustomer("Customer B").getOrThrow()
+                repo.addTransaction(id, TransactionType.PURCHASE, 200_000, DAY).getOrThrow()
+                repo.addTransaction(id, TransactionType.PAYMENT, 250_000, DAY, PaymentMethod.CARD).getOrThrow()
+                val row = repo.customerWithBalance(id)
+                check(row != null) { "balance row missing" }
+                check(row.balance == -50_000L) { "balance was ${row.balance}" }
+                check(BalanceStatus.of(row.balance) == BalanceStatus.CREDITOR) { "status is not CREDITOR" }
+            }
+
+            results += step(R.string.check_cascade) {
+                val id = repo.addCustomer("Customer C").getOrThrow()
+                repo.addTransaction(id, TransactionType.PURCHASE, 10_000, DAY).getOrThrow()
+                check(db.transactionDao().countForCustomer(id) == 1) { "transaction not stored" }
+                repo.deleteCustomer(id)
+                check(db.transactionDao().countForCustomer(id) == 0) { "transactions were not deleted with the customer" }
+            }
+
+            results += step(R.string.check_unicode) {
+                val names = listOf("ڕێباز ئەحمەدی", "علی‌رضا کریمی", "Ali Rezaei")
+                for (name in names) {
+                    val id = repo.addCustomer(name).getOrThrow()
+                    val saved = db.customerDao().getById(id)
+                    check(saved?.name == name) { "'$name' came back as '${saved?.name}'" }
+                }
+            }
+
+            results += step(R.string.check_validation) {
+                val id = repo.addCustomer("Customer D").getOrThrow()
+                val zero = repo.addTransaction(id, TransactionType.PURCHASE, 0, DAY)
+                check((zero.exceptionOrNull() as? ValidationException)?.error == ValidationError.AMOUNT_NOT_POSITIVE) {
+                    "zero amount was not rejected"
+                }
+                val badMethod = repo.addTransaction(id, TransactionType.PURCHASE, 5_000, DAY, PaymentMethod.CASH)
+                check((badMethod.exceptionOrNull() as? ValidationException)?.error == ValidationError.PAYMENT_METHOD_NOT_ALLOWED) {
+                    "payment method on a purchase was not rejected"
+                }
+                val noName = repo.addCustomer("   ")
+                check((noName.exceptionOrNull() as? ValidationException)?.error == ValidationError.NAME_EMPTY) {
+                    "empty name was not rejected"
+                }
+            }
+        } finally {
+            db.close()
+        }
+
+        results += step(R.string.check_real_db) {
+            val count = AppDatabase.get(context).customerDao().count()
+            check(count >= 0) { "bad count $count" }
+        }
+        results
+    }
+
+    private suspend fun step(@StringRes nameRes: Int, block: suspend () -> Unit): CheckResult =
+        try {
+            block()
+            CheckResult(nameRes, passed = true)
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            CheckResult(nameRes, passed = false, detail = e.message ?: e.javaClass.simpleName)
+        }
+}

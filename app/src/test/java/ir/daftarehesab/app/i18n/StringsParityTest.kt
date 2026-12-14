@@ -40,6 +40,33 @@ class StringsParityTest {
         }
     }
 
+    private fun arrays(dir: String): Map<String, List<String>> {
+        val file = File(resDir, "$dir/strings.xml")
+        val doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file)
+        val nodes = doc.getElementsByTagName("string-array")
+        val result = linkedMapOf<String, List<String>>()
+        for (i in 0 until nodes.length) {
+            val node = nodes.item(i)
+            val items = node.childNodes
+            val values = (0 until items.length).map { items.item(it) }.filter { it.nodeName == "item" }.map { it.textContent }
+            result[node.attributes.getNamedItem("name").nodeValue] = values
+        }
+        return result
+    }
+
+    @Test
+    fun arraysHaveTheSameNamesAndLengths() {
+        val base = arrays("values")
+        assertEquals(setOf("jalali_months", "weekday_names"), base.keys)
+        assertEquals(12, base.getValue("jalali_months").size)
+        assertEquals(7, base.getValue("weekday_names").size)
+        languageDirs.drop(1).forEach { dir ->
+            val other = arrays(dir)
+            assertEquals("arrays in $dir", base.mapValues { it.value.size }, other.mapValues { it.value.size })
+            other.forEach { (name, items) -> items.forEach { assertTrue("$dir/$name has an empty item", it.isNotBlank()) } }
+        }
+    }
+
     @Test
     fun noEmptyValues() {
         languageDirs.forEach { dir ->

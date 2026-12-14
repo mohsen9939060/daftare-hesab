@@ -2,16 +2,18 @@ package ir.daftarehesab.app.core.locale
 
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
+import ir.daftarehesab.app.core.format.DigitStyle
 import java.util.Locale
 
 /**
  * Languages the app ships with. [tag] is the BCP-47 language tag.
  * Persian and Kurdish Sorani are right-to-left, English is left-to-right.
+ * [digitStyle] decides how numbers are written (Persian digits, Arabic-Indic digits, or Latin).
  */
-enum class AppLanguage(val tag: String, val isRtl: Boolean) {
-    FA("fa", isRtl = true),
-    EN("en", isRtl = false),
-    CKB("ckb", isRtl = true);
+enum class AppLanguage(val tag: String, val isRtl: Boolean, val digitStyle: DigitStyle) {
+    FA("fa", isRtl = true, digitStyle = DigitStyle.PERSIAN),
+    EN("en", isRtl = false, digitStyle = DigitStyle.LATIN),
+    CKB("ckb", isRtl = true, digitStyle = DigitStyle.ARABIC_INDIC);
 
     companion object {
         /** Resources in `values/` are Persian, so Persian is the fallback for unknown locales. */
