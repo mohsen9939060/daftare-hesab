@@ -1,4 +1,4 @@
-package ir.daftarehesab.app.ui.home
+package ir.daftarehesab.app.ui.settings
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border

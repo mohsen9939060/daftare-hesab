@@ -1,4 +1,4 @@
-package ir.daftarehesab.app.ui.home
+package ir.daftarehesab.app.ui.settings
 
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Column

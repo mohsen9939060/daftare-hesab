@@ -27,7 +27,6 @@
 
     <string name="version_format">وەشان %1$s</string>
 
-    <string name="stage_note">ئەم وەشانە بنەمای بەرنامە و چینی زانیاری (بنکەی زانیاری، ڕۆژژمێری هەتاوی، شێوازی بڕی پارە) لەخۆ دەگرێت. تایبەتمەندییەکانی دەفتەر لە وەشانەکانی داهاتوودا زیاد دەکرێن.</string>
     <string name="action_open_diagnostics">پشکنینی ناوخۆیی (بنکەی زانیاری، بەروار، بڕی پارە)</string>
     <string name="action_back">گەڕانەوە</string>
     <string name="diag_title">پشکنینی ناوخۆیی</string>
@@ -59,6 +58,44 @@
     <string name="check_real_db">کرانەوەی بنکەی زانیاری سەرەکی</string>
     <string name="date_long_format">%1$s %2$s %3$s</string>
     <string name="date_with_weekday_format">%1$s، %2$s</string>
+
+    <string name="settings_title">ڕێکخستنەکان</string>
+    <string name="customers_title">کڕیارەکان</string>
+    <string name="action_settings">ڕێکخستنەکان</string>
+    <string name="action_add_customer">کڕیاری نوێ</string>
+    <string name="action_add_first_customer">یەکەم کڕیار زیاد بکە</string>
+    <string name="search_hint">گەڕان بە ناو یان ژمارەی تەلەفۆن</string>
+    <string name="sort_debt">زۆرترین قەرز</string>
+    <string name="sort_recent">دوایین مامەڵە</string>
+    <string name="sort_name">ناو</string>
+    <string name="customers_loading">بارکردن…</string>
+    <string name="customers_error">خوێندنەوەی لیستی کڕیارەکان نەکرا.</string>
+    <string name="action_retry">دووبارە هەوڵ بدەرەوە</string>
+    <string name="customers_empty_title">هێشتا هیچ کڕیارێکت تۆمار نەکردووە</string>
+    <string name="customers_empty_hint">کڕیارەکانت زیاد بکە تاکو قەرز و پارەدانەکانیان تۆمار بکەیت.</string>
+    <string name="customers_no_results">هیچ کڕیارێک بەم تایبەتمەندییانە نەدۆزرایەوە.</string>
+    <string name="label_settled">حیساب پاک</string>
+    <string name="customer_last_transaction">دوایین مامەڵە: %1$s</string>
+    <string name="customer_no_transactions">هێشتا مامەڵەی نییە</string>
+    <string name="form_title_add">کڕیاری نوێ</string>
+    <string name="form_title_edit">دەستکاریکردنی کڕیار</string>
+    <string name="field_name">ناو</string>
+    <string name="field_phone">ژمارەی تەلەفۆن (ئارەزوومەندانە)</string>
+    <string name="field_note">تێبینی (ئارەزوومەندانە)</string>
+    <string name="action_save">پاشەکەوت</string>
+    <string name="action_cancel">پاشگەزبوونەوە</string>
+    <string name="action_delete">سڕینەوەی کڕیار</string>
+    <string name="action_delete_confirm">بیسڕەوە</string>
+    <string name="action_pick_contact">زیادکردن لە ژمارەکانی مۆبایل</string>
+    <string name="contact_pick_failed">هەڵبژاردنی ژمارە نەکرا.</string>
+    <string name="dialog_delete_title">کڕیارەکە بسڕدرێتەوە؟</string>
+    <string name="dialog_delete_message">بە سڕینەوەی «%1$s» هەموو مامەڵەکانیشی دەسڕدرێنەوە و ناگەڕێنرێنەوە.</string>
+    <string name="error_name_empty">ناو بنووسە.</string>
+    <string name="error_name_too_long">ناوەکە زۆر درێژە.</string>
+    <string name="error_phone_invalid">ژمارەی تەلەفۆن دروست نییە.</string>
+    <string name="error_note_too_long">تێبینییەکە زۆر درێژە.</string>
+    <string name="error_save_failed">پاشەکەوت نەکرا. دووبارە هەوڵ بدەرەوە.</string>
+    <string name="check_update">دەستکاریکردنی کڕیار</string>
 
     <string-array name="jalali_months">
         <item>خاکەلێوە</item>

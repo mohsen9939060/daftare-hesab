@@ -18,7 +18,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,6 +41,7 @@ import ir.daftarehesab.app.core.format.MoneyFormatter
 import ir.daftarehesab.app.core.format.MoneyParseError
 import ir.daftarehesab.app.core.format.MoneyParseResult
 import ir.daftarehesab.app.core.format.MoneyParser
+import ir.daftarehesab.app.ui.components.BackButton
 import ir.daftarehesab.app.ui.components.SectionTitle
 import ir.daftarehesab.app.ui.format.DateText
 import ir.daftarehesab.app.ui.theme.DaftarTheme
@@ -80,12 +80,7 @@ fun DiagnosticsScreen(
                 .padding(horizontal = 20.dp, vertical = 20.dp),
             verticalArrangement = spacedBy(24.dp),
         ) {
-            OutlinedButton(
-                onClick = onBack,
-                modifier = Modifier.heightIn(min = 48.dp),
-            ) {
-                Text(stringResource(R.string.action_back), style = MaterialTheme.typography.labelLarge)
-            }
+            BackButton(onClick = onBack)
 
             SectionTitle(
                 title = stringResource(R.string.diag_title),

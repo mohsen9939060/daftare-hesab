@@ -1,4 +1,4 @@
-package ir.daftarehesab.app.ui.home
+package ir.daftarehesab.app.ui.settings
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background

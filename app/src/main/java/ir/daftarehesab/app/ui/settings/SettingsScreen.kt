@@ -1,14 +1,15 @@
-package ir.daftarehesab.app.ui.home
+package ir.daftarehesab.app.ui.settings
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -22,24 +23,23 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ir.daftarehesab.app.R
 import ir.daftarehesab.app.core.locale.AppLanguage
+import ir.daftarehesab.app.ui.components.BackButton
 import ir.daftarehesab.app.ui.components.SectionTitle
-import ir.daftarehesab.app.ui.theme.DaftarTheme
 import ir.daftarehesab.app.ui.theme.ThemeId
 
-/**
- * Stage-1 home screen: shows the app identity, a live preview of the look, and the theme and
- * language pickers. Ledger features are added to this screen in later stages.
- */
+/** Settings: appearance (theme), language, and the internal check page. More settings arrive in later stages. */
 @Composable
-fun HomeScreen(
+fun SettingsScreen(
     selectedTheme: ThemeId,
     onThemeSelected: (ThemeId) -> Unit,
     selectedLanguage: AppLanguage,
     onLanguageSelected: (AppLanguage) -> Unit,
     versionName: String,
     onOpenDiagnostics: () -> Unit,
+    onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    BackHandler(onBack = onBack)
     Box(
         modifier = modifier
             .fillMaxSize()
@@ -55,18 +55,13 @@ fun HomeScreen(
                 .padding(horizontal = 20.dp, vertical = 20.dp),
             verticalArrangement = spacedBy(24.dp),
         ) {
-            Column(verticalArrangement = spacedBy(4.dp)) {
-                Text(
-                    text = stringResource(R.string.app_name),
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                )
-                Text(
-                    text = stringResource(R.string.app_tagline),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            BackButton(onClick = onBack)
+
+            Text(
+                text = stringResource(R.string.settings_title),
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.primary,
+            )
 
             Column(verticalArrangement = spacedBy(12.dp)) {
                 SectionTitle(
@@ -101,16 +96,6 @@ fun HomeScreen(
                     style = MaterialTheme.typography.labelLarge,
                 )
             }
-
-            Text(
-                text = stringResource(R.string.stage_note),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(DaftarTheme.extra.divider.copy(alpha = 0.35f), MaterialTheme.shapes.large)
-                    .padding(16.dp),
-            )
 
             Text(
                 text = stringResource(R.string.version_format, versionName),

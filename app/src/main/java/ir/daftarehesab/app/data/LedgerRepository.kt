@@ -33,6 +33,25 @@ class LedgerRepository(
         return Result.success(db.customerDao().insert(entity))
     }
 
+    suspend fun getCustomer(id: Long): CustomerEntity? = db.customerDao().getById(id)
+
+    /** Changes name, phone and note of a customer; the creation time is kept. */
+    suspend fun updateCustomer(id: Long, name: String, phone: String?, note: String?): Result<Unit> {
+        LedgerValidator.validateCustomer(name, phone, note)?.let {
+            return Result.failure(ValidationException(it))
+        }
+        val existing = db.customerDao().getById(id)
+            ?: return Result.failure(NoSuchElementException("customer $id not found"))
+        db.customerDao().update(
+            existing.copy(
+                name = LedgerValidator.normalizeName(name),
+                phone = LedgerValidator.normalizePhone(phone),
+                note = LedgerValidator.normalizeNote(note),
+            ),
+        )
+        return Result.success(Unit)
+    }
+
     suspend fun addTransaction(
         customerId: Long,
         type: TransactionType,

@@ -2,6 +2,18 @@
 
 Format: [SemVer](https://semver.org/). Newest first.
 
+## 0.3.0 - 2026-12-13
+### Added
+- Customer list as the main screen: balance in red (owes) / green (in credit) / neutral (settled), last transaction date.
+- Search by name or phone (tolerant of ZWNJ, Arabic/Persian letters, Kurdish letters, any digit style) and three sort orders (highest debt, latest transaction, name).
+- Add, edit and delete customers; delete asks for confirmation. Add from phone contacts without the READ_CONTACTS permission.
+- Loading, error (with retry), empty and "nothing found" states.
+- Settings screen (appearance, language, internal check) moved off the home screen.
+- `LedgerRepository.getCustomer/updateCustomer`; the internal check now also tests editing.
+
+### Changed
+- Navigation: customers -> form / settings -> internal check, with Back handling.
+
 ## 0.2.0 - 2026-12-13
 ### Added
 - Room database (customers, transactions) with money as whole-Toman `Long`; balance computed in SQL.

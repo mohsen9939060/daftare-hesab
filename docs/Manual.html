@@ -264,7 +264,7 @@ footer.end{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);col
     <button type="button" data-theme-btn="graphite">گرافیت</button>
     <button type="button" data-theme-btn="contrast">کنتراست</button>
   </div>
-  <div class="sfoot">نسخه‌ی پروژه 0.2.0 · مستندات به‌روز با کد</div>
+  <div class="sfoot">نسخه‌ی پروژه 0.3.0 · مستندات به‌روز با کد</div>
 </aside>
 
 <main id="main"><div class="page">
@@ -281,31 +281,36 @@ footer.end{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);col
   <a class="cta" style="background:var(--surface-2);color:var(--text);border:1px solid var(--line);margin-inline-start:10px" href="#start">شروع سریع</a>
 </div>
 
-<section id="new" data-title="🆕 چه چیزی در این نسخه جدید است" data-group="جدید" data-k="new version 0.2.0 changelog جدید">
+<section id="new" data-title="🆕 چه چیزی در این نسخه جدید است" data-group="جدید" data-k="new version 0.3.0 changelog جدید">
 <h2>🆕 چه چیزی در این نسخه جدید است</h2>
-<p class="lead">نسخه‌ی 0.2.0 — لایه‌ی داده. هنوز هیچ صفحه‌ی دفتر حساب برای کاربر نیست؛ ولی زیربنای مشتریان، تراکنش‌ها، تاریخ و مبلغ آماده و قابل بررسی است.</p>
-<div class="badges" style="margin:0 0 14px"><span class="badge">نسخه 0.2.0</span><span class="badge">مرحله ۲ از ۱۲: داده و تاریخ شمسی</span><span class="badge">۲۲ آذر ۱۴۰۵</span></div>
+<p class="lead">نسخه‌ی 0.3.0 — اولین صفحه‌ی واقعی دفتر حساب: لیست مشتریان.</p>
+<div class="badges" style="margin:0 0 14px"><span class="badge">نسخه 0.3.0</span><span class="badge">مرحله ۳ از ۱۲: لیست مشتریان</span><span class="badge">۲۲ آذر ۱۴۰۵</span></div>
 <h3>چه ساخته شد؟</h3>
 <ul>
-  <li><b>پایگاه‌داده‌ی Room</b>: جدول مشتریان و تراکنش‌ها (خرید/پرداخت). مبلغ‌ها عدد صحیح تومان (<code>Long</code>) هستند، نه اعشاری. مانده را خود SQL حساب می‌کند: جمع خریدها منهای جمع پرداخت‌ها (مثبت = بدهکار، منفی = بستانکار).</li>
-  <li><b>تقویم شمسی</b> بدون هیچ کتابخانه‌ی اضافه: تبدیل، سال کبیسه، روز هفته (شنبه = ۰). با کتابخانه‌ی مرجع jdatetime روی بیش از ۲۱٬۰۰۰ روز مقایسه شد و هیچ اختلافی نداشت. نام ماه‌ها و روزها در سه زبان.</li>
-  <li><b>ارقام و مبلغ</b>: فارسی ۱۲۳، کوردی ١٢٣، انگلیسی 123 با جداکننده‌ی هزارگان؛ و تجزیه‌گر مبلغ که هر سه نوع رقم و جداکننده‌های رایج را می‌فهمد (۱٬۲۵۰٬۰۰۰ = 1,250,000 = ١٢٥٠٠٠٠).</li>
-  <li><b>قوانین ورودی</b> (نام، تلفن، مبلغ، تاریخ، نوع پرداخت) در یک‌جا؛ و <code>LedgerRepository</code> که فقط ورودی معتبر را به پایگاه‌داده می‌رساند.</li>
-  <li><b>صفحه‌ی «بررسی داخلی»</b> (دکمه‌ی پایین صفحه‌ی اصلی): تاریخ امروز، آزمایش زنده‌ی مبلغ، و ۷ بررسی پایگاه‌داده روی خود گوشی.</li>
-  <li>حدود ۲۸ تست خودکار جدید.</li>
+  <li><b>لیست مشتریان</b> صفحه‌ی اصلی برنامه شد: نام، تاریخ آخرین تراکنش و مانده‌ی هر مشتری؛ <span style="color:var(--bad)">قرمز = بدهکار</span>، <span style="color:var(--ok)">سبز = بستانکار</span>، خاکستری = تسویه‌شده. وضعیت به‌صورت کلمه هم نوشته می‌شود تا فقط به رنگ وابسته نباشد.</li>
+  <li><b>جستجوی سریع</b> با نام یا شماره تلفن (با هر نوع رقم). «علیرضا» و «علی رضا» یکی حساب می‌شوند؛ ی/ي، ک/ك و حروف کوردی (ڕ ێ ە) را هم با کیبورد فارسی می‌توان پیدا کرد.</li>
+  <li><b>سه مرتب‌سازی:</b> بیشترین بدهی، آخرین تراکنش، نام.</li>
+  <li><b>افزودن، ویرایش و حذف مشتری</b> با فرم ساده (نام، تلفن اختیاری، توضیح اختیاری) و پیام خطای کنار هر فیلد؛ حذف با پنجره‌ی تأیید.</li>
+  <li><b>افزودن از مخاطبین</b> گوشی، <u>بدون</u> اینکه برنامه مجوز خواندن مخاطبین بخواهد.</li>
+  <li>حالت‌های <b>بارگذاری، خطا (با دکمه‌ی تلاش دوباره)، لیست خالی و «چیزی پیدا نشد»</b>.</li>
+  <li>صفحه‌ی <b>تنظیمات</b> جدا شد (تم، زبان، بررسی داخلی). از دکمه‌ی «تنظیمات» بالای لیست باز می‌شود.</li>
+  <li>تست‌های خودکار جستجو و مرتب‌سازی؛ و «بررسی داخلی» حالا ویرایش مشتری را هم می‌آزماید (۸ ردیف).</li>
 </ul>
-<div class="callout ok"><span class="ic">✓</span><div><p><b>داده‌ی واقعی تو امن است:</b> «بررسی داخلی» همه‌چیز را در یک پایگاه‌داده‌ی موقتِ داخل حافظه اجرا می‌کند و فقط یک شمارش خواندنی از پایگاه‌داده‌ی اصلی می‌گیرد.</p></div></div>
-<div class="callout warn"><span class="ic">!</span><div><p><b>صادقانه:</b> این کد هم هنوز کامپایل نشده (Room و KSP کتابخانه‌های جدید این نسخه‌اند و محتمل‌ترین جای خطای ساخت‌اند). کوئری‌های SQL فقط با دکمه‌ی «بررسی داخلی» روی گوشی تست می‌شوند، چون تست آن‌ها در CI شبیه‌ساز می‌خواهد. اگر ساخت قرمز شد ۵۰ خط آخر لاگ را بفرست.</p></div></div>
+<div class="callout note"><span class="ic">i</span><div><p>فعلاً لمس یک مشتری، فرم <b>ویرایش</b> او را باز می‌کند. در مرحله‌ی ۴ لمس، صفحه‌ی صورت‌حساب و دکمه‌های «ثبت خرید / ثبت پرداخت» را باز می‌کند و ویرایش به همان‌جا می‌رود.</p></div></div>
+<div class="callout warn"><span class="ic">!</span><div><p><b>صادقانه:</b> این نسخه هم هنوز کامپایل و روی گوشی اجرا نشده. جدی‌ترین ریسک‌ها: انتخاب مخاطب (روی گوشی‌های مختلف رفتار انتخابگر فرق دارد) و ظاهر چیدمان راست‌به‌چپ. هر مشکلی دیدی بنویس.</p></div></div>
 <h3>کارهایی که باید تو انجام دهی</h3>
-<div class="cl" data-cl="todo-0-2-0">
-  <div class="cl-head"><b>چک‌لیست نسخه‌ی 0.2.0</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset">پاک کردن</button></div>
-  <label class="chk"><input type="checkbox" data-id="c1"><span>ZIP را با بخش «گیت: پوش کردن نسخه‌ی جدید» روی ریپو اعمال و push کن (<code>.github/workflows</code> عوض نشده).</span></label>
-  <label class="chk"><input type="checkbox" data-id="c2"><span>در Actions منتظر تیک سبز <b>Build APK</b> بمان؛ بار اول چون KSP/Room دانلود می‌شود کمی طولانی‌تر است.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c3"><span>APK را نصب کن (روی نسخه‌ی قبلی هم نصب می‌شود چون امضا همان است؛ اگر «App not installed» دیدی بخش عیب‌یابی).</span></label>
-  <label class="chk"><input type="checkbox" data-id="c4"><span>صفحه‌ی اصلی ← «بررسی داخلی» ← <b>اجرای بررسی</b> را بزن؛ باید ۷ ردیف سبز «موفق» ببینی. اگر قرمز بود متن خطا را عیناً بفرست.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c5"><span>در همان صفحه مبلغ‌های مختلف بنویس (۱٬۲۵۰٬۰۰۰ — ١٢٥٠٠٠٠ — 1.250.000 — 12.5 — 0) و نتیجه را ببین.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c6"><span>زبان را عوض کن و دوباره «بررسی داخلی» را باز کن: نام ماه/روز و ارقام مطابق زبان است.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c7"><span>نام ماه‌ها و روزهای کوردی در <code>values-ckb/strings.xml</code> را بخوان و اگر اشتباه است بگو.</span></label>
+<div class="cl" data-cl="todo-0-3-0">
+  <div class="cl-head"><b>چک‌لیست نسخه‌ی 0.3.0</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset">پاک کردن</button></div>
+  <label class="chk"><input type="checkbox" data-id="c1"><span>ZIP را با بخش «گیت: پوش کردن نسخه‌ی جدید» اعمال و push کن؛ <b>این‌بار هر سه exclude را بزن</b>. فایل‌های <code>ui/home/*</code> حذف و به <code>ui/settings/</code> منتقل شده‌اند (rsync با <code>--delete</code> خودش پاکشان می‌کند).</span></label>
+  <label class="chk"><input type="checkbox" data-id="c2"><span>در Actions منتظر تیک سبز بمان و APK را نصب کن.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c3"><span>برنامه باید با «مشتریان» و حالت خالی باز شود. «افزودن اولین مشتری» را بزن و یک مشتری با نام فارسی و تلفن بساز.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c4"><span>یک مشتری هم با «افزودن از مخاطبین» بساز؛ نام و شماره باید خودکار پر شود. (اگر انتخابگر باز نشد یا شماره نیامد، مدل گوشی و نسخه‌ی اندروید را بفرست.)</span></label>
+  <label class="chk"><input type="checkbox" data-id="c5"><span>مشتری را لمس کن، نامش را عوض کن، ذخیره کن؛ بعد دوباره باز کن و «حذف مشتری» را امتحان کن (پنجره‌ی تأیید).</span></label>
+  <label class="chk"><input type="checkbox" data-id="c6"><span>جستجو: بخشی از نام، شماره (با ارقام فارسی و لاتین)، و نام کوردی با کیبورد فارسی را بنویس.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c7"><span>سه دکمه‌ی مرتب‌سازی را بزن. (چون هنوز تراکنشی ثبت نمی‌شود، همه «بدون تراکنش» و «تسویه‌شده» هستند؛ مرتب‌سازی بدهی از مرحله‌ی ۴ معنا پیدا می‌کند.)</span></label>
+  <label class="chk"><input type="checkbox" data-id="c8"><span>گوشی را بچرخان و زبان را عوض کن: متن جستجو و لیست حفظ شود و چیدمان درست باشد.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c9"><span>تنظیمات ← بررسی داخلی ← اجرا: باید ۸ ردیف «موفق» باشد.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c10"><span>متن کوردی رشته‌های جدید را بخوان، مخصوصاً «حیساب پاک».</span></label>
 </div>
 </section>
 
@@ -339,7 +344,7 @@ git push -u origin main                              # ارسال به GitHub؛ 
 <h2>نمای کلی پروژه</h2>
 <p class="lead">دفتر حساب نسخه‌ی دیجیتالِ «دفتر نسیه»ی سنتی است: همه‌چیز روی گوشی، بدون اینترنت، بدون سرور.</p>
 <div class="flow">
-  <div class="box"><b>رابط (Compose)</b>صفحه‌ها، تم، زبان</div><div class="arr">←</div>
+  <div class="box"><b>رابط (Compose)</b>لیست، فرم، تنظیمات</div><div class="arr">←</div>
   <div class="box"><b>core</b>تنظیمات، زبان</div><div class="arr">←</div>
   <div class="box"><b>داده</b>Room، تقویم شمسی، مبلغ</div>
 </div>
@@ -349,7 +354,7 @@ git push -u origin main                              # ارسال به GitHub؛ 
 <tr><th>#</th><th>مرحله</th><th>وضعیت</th></tr>
 <tr><td>۱</td><td>زیرساخت: Gradle، CI، ۵ تم، ۳ زبان، فونت، تست‌ها</td><td><span class="tag ok">انجام شد</span></td></tr>
 <tr><td>۲</td><td>دیتابیس Room، تقویم شمسی، قالب‌دهی مبلغ</td><td><span class="tag ok">انجام شد</span></td></tr>
-<tr><td>۳</td><td>لیست مشتریان (افزودن، جستجو، مرتب‌سازی، مخاطبین)</td><td><span class="tag">بعدی</span></td></tr>
+<tr><td>۳</td><td>لیست مشتریان (افزودن، جستجو، مرتب‌سازی، مخاطبین)</td><td><span class="tag ok">انجام شد</span></td></tr>
 <tr><td>۴</td><td>ثبت خرید/پرداخت و صورت‌حساب</td><td><span class="tag">بعدی</span></td></tr>
 <tr><td>۵</td><td>یادآوری بدهی (پیامک/واتساپ، اعلان تاریخ قول)</td><td><span class="tag">بعدی</span></td></tr>
 <tr><td>۶</td><td>ساخت فاکتور</td><td><span class="tag">بعدی</span></td></tr>
@@ -463,10 +468,40 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 <div class="callout note"><span class="ic">i</span><div><p>نسخه‌ی debug با نام بسته‌ی <code>ir.daftarehesab.app.debug</code> ساخته می‌شود و کنار نسخه‌ی release نصب می‌شود (جدا از هم، داده‌های جدا).</p></div></div>
 </section>
 
+<section id="customers" data-title="لیست مشتریان" data-group="استفاده و تنظیمات" data-k="customers list search sort contacts مشتری لیست جستجو مرتب مخاطبین">
+<h2>لیست مشتریان</h2>
+<p class="lead">صفحه‌ی اصلی برنامه از نسخه‌ی 0.3.0.</p>
+<h3>لیست</h3>
+<ul>
+  <li>بالا: عنوان «مشتریان» و دکمه‌ی «تنظیمات».</li>
+  <li>زیرش کادر جستجو و سه دکمه‌ی مرتب‌سازی (می‌شود افقی کشید).</li>
+  <li>هر ردیف: حرف اول نام، نام، تاریخ آخرین تراکنش (شمسی) و مبلغ مانده با برچسب «بدهکار / بستانکار / تسویه‌شده».</li>
+  <li>پایین صفحه یک دکمه‌ی بزرگ: «مشتری جدید» (و وقتی لیست خالی است «افزودن اولین مشتری»).</li>
+</ul>
+<h3>فرم مشتری</h3>
+<div class="tw"><table>
+<tr><th>فیلد</th><th>قانون</th></tr>
+<tr><td>نام</td><td>اجباری، حداکثر ۸۰ نویسه؛ فاصله‌های اضافی خودکار تمیز می‌شود. نام تکراری مجاز است (دو «علی» در یک مغازه عادی است).</td></tr>
+<tr><td>شماره تلفن</td><td>اختیاری؛ ۵ تا ۱۵ رقم با هر نوع رقم و فاصله/خط‌تیره/پرانتز؛ برای ذخیره به ارقام لاتین تبدیل می‌شود (۰۹۱۲… ← 0912…). «+» اول شماره می‌ماند.</td></tr>
+<tr><td>توضیح</td><td>اختیاری؛ حداکثر ۵۰۰ نویسه.</td></tr>
+</table></div>
+<div class="callout warn"><span class="ic">!</span><div><p><b>حذف مشتری برگشت ندارد</b> و همه‌ی تراکنش‌هایش را هم پاک می‌کند. فقط یک پنجره‌ی تأیید دارد (سطل زباله نداریم). اگر نگران اشتباه کاربرانی، بگو تا «حذف نرم» اضافه کنیم.</p></div></div>
+<h3>افزودن از مخاطبین</h3>
+<p>دکمه‌ی «افزودن از مخاطبین» (فقط هنگام افزودن) انتخابگر مخاطبین خود گوشی را باز می‌کند و یک <b>شماره</b> را می‌گیرد. چون سیستم فقط به همان یک ردیف انتخاب‌شده دسترسی موقت می‌دهد، برنامه مجوز «خواندن مخاطبین» ندارد و نمی‌تواند بقیه‌ی دفترچه‌تلفن را ببیند. اگر مخاطب چند شماره دارد، انتخابگر هر شماره را جدا نشان می‌دهد.</p>
+<h3>جستجو</h3>
+<div class="tw"><table>
+<tr><th>می‌نویسی</th><th>پیدا می‌شود</th></tr>
+<tr><td><code>علیرضا</code> یا <code>علی رضا</code></td><td>علی‌رضا کریمی (نیم‌فاصله نادیده گرفته می‌شود)</td></tr>
+<tr><td><code>ریباز</code> (کیبورد فارسی)</td><td>ڕێباز ئەحمەدی</td></tr>
+<tr><td><code>0912</code> یا <code>۰۹۱۲</code> یا <code>٠٩١٢</code></td><td>مشتری‌هایی که شماره‌شان با ۰۹۱۲ شروع می‌شود</td></tr>
+<tr><td><code>رضایی علی</code></td><td>علی رضایی (ترتیب کلمه‌ها مهم نیست؛ همه‌ی کلمه‌ها باید باشند)</td></tr>
+</table></div>
+</section>
+
 <section id="diagnostics" data-title="بررسی داخلی" data-group="استفاده و تنظیمات" data-k="diagnostics self test database check بررسی داخلی">
 <h2>بررسی داخلی</h2>
 <p class="lead">صفحه‌ای برای اطمینان از کار کردن پایگاه‌داده، تقویم شمسی و قالب‌دهی مبلغ.</p>
-<p>دکمه‌ی «بررسی داخلی» پایین صفحه‌ی اصلی. این صفحه برای این است که مطمئن شوی لایه‌ی داده روی گوشی تو درست کار می‌کند؛ بعداً که صفحه‌های واقعی ساخته شد هم برای عیب‌یابی می‌ماند.</p>
+<p>مسیر: «تنظیمات» ← «بررسی داخلی». این صفحه برای این است که مطمئن شوی لایه‌ی داده روی گوشی تو درست کار می‌کند؛ بعداً که صفحه‌های واقعی ساخته شد هم برای عیب‌یابی می‌ماند.</p>
 <h3>تاریخ امروز</h3>
 <p>تاریخ شمسی با نام روز هفته، شکل عددی و تاریخ میلادی. اگر با تقویم گوشی نمی‌خواند، منطقه‌ی زمانی یا تاریخ گوشی را بررسی کن و بفرست.</p>
 <h3>آزمایش مبلغ</h3>
@@ -478,12 +513,13 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 <tr><td><code>0</code></td><td>رد: مبلغ باید بیشتر از صفر باشد</td></tr>
 <tr><td>بیش از ۱۵ رقم</td><td>رد: بزرگ‌تر از حد مجاز</td></tr>
 </table></div>
-<h3>بررسی پایگاه‌داده (۷ ردیف)</h3>
+<h3>بررسی پایگاه‌داده (۸ ردیف)</h3>
 <div class="tw"><table>
 <tr><th>ردیف</th><th>چه چیزی را آزمایش می‌کند</th></tr>
 <tr><td>ذخیره و خواندن مشتری</td><td>نام با فاصله‌های اضافی تمیز می‌شود و تلفن «0912 345 6789» به <code>09123456789</code> تبدیل می‌شود.</td></tr>
 <tr><td>محاسبه‌ی مانده (بدهکار)</td><td>دو خرید ۱٬۰۰۰٬۰۰۰ و ۲۵۰٬۰۰۰ و یک پرداخت ۳۰۰٬۰۰۰ ← مانده ۹۵۰٬۰۰۰ و وضعیت بدهکار.</td></tr>
 <tr><td>پرداخت بیشتر از بدهی (بستانکار)</td><td>مانده‌ی منفی ۵۰٬۰۰۰ و وضعیت بستانکار.</td></tr>
+<tr><td>ویرایش مشتری</td><td>نام و تلفن تمیز و ذخیره می‌شود؛ نام خالی و شناسه‌ی ناموجود رد می‌شود.</td></tr>
 <tr><td>حذف مشتری و تراکنش‌هایش</td><td>با حذف مشتری، تراکنش‌هایش هم خودکار حذف می‌شود.</td></tr>
 <tr><td>متن فارسی، کوردی و انگلیسی</td><td>نام‌هایی با حروف ڕ ێ ە ئ و نیم‌فاصله درست ذخیره و برگردانده می‌شوند.</td></tr>
 <tr><td>رد شدن ورودی نامعتبر</td><td>مبلغ صفر، «روش پرداخت» روی خرید، و نام خالی رد می‌شوند.</td></tr>
@@ -496,7 +532,7 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 <h2>تم و زبان برنامه</h2>
 <p class="lead">همه‌ی تنظیماتِ این نسخه: انتخاب تم و زبان. تنظیمات بیشتر (قفل، بکاپ، ...) در مرحله‌های بعد اضافه می‌شود.</p>
 <h3>تغییر تم</h3>
-<p>صفحه‌ی اصلی ← بخش «ظاهر برنامه» ← یکی از پنج تم. بلافاصله اعمال و روی گوشی ذخیره می‌شود (بعد از بستن و باز کردن برنامه هم می‌ماند). بار اول که برنامه را باز می‌کنی، اگر گوشی در حالت تیره باشد «گرافیت» و در غیر این صورت «کاغذ» انتخاب می‌شود.</p>
+<p>مشتریان ← «تنظیمات» ← بخش «ظاهر برنامه» ← یکی از پنج تم. بلافاصله اعمال و روی گوشی ذخیره می‌شود (بعد از بستن و باز کردن برنامه هم می‌ماند). بار اول که برنامه را باز می‌کنی، اگر گوشی در حالت تیره باشد «گرافیت» و در غیر این صورت «کاغذ» انتخاب می‌شود.</p>
 <div class="tw"><table>
 <tr><th>تم</th><th>نوع</th><th>کلید ذخیره</th><th>اصلی / پس‌زمینه / بدهکار / بستانکار</th></tr>
 <tr><td><b>کاغذ</b></td><td>روشن ۱</td><td><code>paper</code></td><td><span style="display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:middle;border:1px solid var(--line);background:hsl(222,62%,34%)"></span> <span style="display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:middle;border:1px solid var(--line);background:hsl(40,38%,95%)"></span> <span style="display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:middle;border:1px solid var(--line);background:hsl(2,70%,38%)"></span> <span style="display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:middle;border:1px solid var(--line);background:hsl(150,75%,22%)"></span></td></tr>
@@ -507,7 +543,7 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 </table></div>
 <div class="callout ok"><span class="ic">✓</span><div><p>همه‌ی تم‌ها با تست خودکار بررسی می‌شوند: متن اصلی دست‌کم ۷:۱، متن فرعی و برچسب دکمه‌ها دست‌کم ۴٫۵:۱، و رنگ قرمز/سبز بدهی/بستانکار روی هر زمینه‌ی تم خوانا است. «کنتراست بالا» برای نور شدید مغازه و کم‌بینایی است.</p></div></div>
 <h3>تغییر زبان</h3>
-<p>صفحه‌ی اصلی ← بخش «زبان» ← فارسی / English / کوردی (سۆرانی). صفحه دوباره ساخته می‌شود و <b>جهت (راست‌به‌چپ یا چپ‌به‌راست) خودکار</b> عوض می‌شود.</p>
+<p>مشتریان ← «تنظیمات» ← بخش «زبان» ← فارسی / English / کوردی (سۆرانی). صفحه دوباره ساخته می‌شود و <b>جهت (راست‌به‌چپ یا چپ‌به‌راست) خودکار</b> عوض می‌شود.</p>
 <ul>
   <li>اندروید ۱۳ به بالا: زبان برنامه در تنظیمات گوشی ← برنامه‌ها ← دفتر حساب ← زبان هم دیده می‌شود و با انتخاب داخل برنامه هماهنگ است.</li>
   <li>اندروید ۸ تا ۱۲: AppCompat انتخاب را خودش به خاطر می‌سپارد.</li>
@@ -550,6 +586,7 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 <tr><td><code>NoHardcodedStringsTest</code></td><td>در کد Kotlin متن ثابت برای نمایش نیست.</td></tr>
 <tr><td><code>JalaliDateTest</code></td><td>تاریخ‌های مرجع (۱۳۴۸/۱۰/۱۱، ۱۴۰۳/۱۲/۳۰ کبیسه، ۱۴۰۵/۹/۲۲)، رفت‌وبرگشت همه‌ی روزهای ۱۳۸۰ تا ۱۴۵۰ (بیش از ۲۵٬۰۰۰ روز)، سال کبیسه، طول ماه، تاریخ نامعتبر، روز هفته.</td></tr>
 <tr><td><code>FormatTest</code></td><td>ارقام فارسی/عربی/لاتین، گروه‌بندی هزارگان، تجزیه‌ی مبلغ (جداکننده‌ها، حد بالا، ورودی بد)، رفت‌وبرگشت قالب‌دهی و تجزیه.</td></tr>
+<tr><td><code>CustomerListLogicTest</code></td><td>نرمال‌سازی جستجو (نیم‌فاصله، ی/ي، ک/ك، حروف کوردی، ارقام)، تطبیق نام و تلفن، سه ترتیب مرتب‌سازی، ثبات ترتیب هنگام برابری.</td></tr>
 <tr><td><code>LedgerTest</code></td><td>قوانین نام، تلفن، مبلغ، روش پرداخت، تاریخ؛ قاعده‌ی علامت مبلغ؛ وضعیت مانده.</td></tr>
 </table></div>
 <div class="callout note"><span class="ic">i</span><div><p>چون Android Studio و SDK محلی استفاده نمی‌کنیم، تست‌ها فقط در Actions اجرا می‌شوند. گزارش HTML در Artifact با نام <code>test-reports</code> است. اگر خواستی محلی هم بزنی (نیاز به JDK 17 و Android SDK): <code>./gradlew testDebugUnitTest</code>.</p></div></div>
@@ -594,10 +631,13 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 <tr><td>فقط Artifact «universal» هست و «per-abi» خالی است</td><td>طبیعی است: برنامه کد native ندارد، پس APK ها تفاوتی ندارند. universal را نصب کن.</td></tr>
 <tr><td>زبان بعد از بستن برنامه برنمی‌گردد (اندروید ۸–۱۲)</td><td>باید سرویس <code>AppLocalesMetadataHolderService</code> در Manifest باشد (هست). اگر باز هم بود، مدل گوشی و نسخه‌ی اندروید را بفرست.</td></tr>
 <tr><td><code>git push</code> رد شد: <code>non-fast-forward</code></td><td><code>git pull --rebase</code> سپس <code>git push</code>.</td></tr>
-<tr><td><code>Plugin [id: 'com.google.devtools.ksp'] was not found</code> یا <code>KSP ... is not compatible with Kotlin</code></td><td>نسخه‌ی KSP باید با Kotlin جفت باشد: Kotlin 2.0.21 ← KSP <code>2.0.21-1.0.28</code> (در <code>libs.versions.toml</code>). هنگام ارتقای Kotlin هر دو را با هم عوض کن.</td></tr>
+<tr><td><code>Plugin [id: 'com.google.devtools.ksp'] was not found</code> یا <code>KSP ... is not compatible with Kotlin</code></td><td>نسخه‌ی KSP باید با Kotlin جفت باشد: Kotlin 2.0.21 ← KSP <code>2.0.21-1.0.27</code> (در <code>libs.versions.toml</code>). هنگام ارتقای Kotlin هر دو را با هم عوض کن.</td></tr>
 <tr><td>خطای Room: <code>There is a problem with the query</code> / <code>no such column</code></td><td>SQL در <code>Daos.kt</code> اشتباه یا ستونی با نام دیگر است. نام جدول‌ها: <code>customers</code> و <code>transactions</code>؛ نام ستون‌ها مثل فیلدهای <code>Entities.kt</code>. فایل و خطا را بفرست.</td></tr>
 <tr><td>در «بررسی داخلی» ردیفی قرمز است</td><td>متن فنی زیر ردیف را عیناً (با نام ردیف و نسخه‌ی اندروید گوشی) بفرست.</td></tr>
 <tr><td>برنامه بعد از آپدیت کرش می‌کند و پایگاه‌داده را باز نمی‌کند</td><td>یعنی ساختار جدول‌ها عوض شده و Migration نیست. در مرحله‌ی ۲ نباید پیش بیاید؛ اگر آمد، برنامه را حذف و دوباره نصب کن (داده‌ها پاک می‌شود) و لاگ را بفرست.</td></tr>
+<tr><td>«افزودن از مخاطبین» کار نمی‌کند یا انتخابگر باز نمی‌شود</td><td>برخی گوشی‌ها برنامه‌ی مخاطبین سفارشی دارند. پیام «انتخاب مخاطب ممکن نشد» یعنی انتخابگر پیدا نشد یا شماره خوانده نشد. مدل گوشی و نسخه‌ی اندروید را بفرست؛ در بدترین حالت شماره را دستی بنویس.</td></tr>
+<tr><td>لیست مشتریان «خواندن لیست ممکن نشد» نشان می‌دهد</td><td>خط فنی زیر پیام را (به انگلیسی) بفرست. «تلاش دوباره» را هم بزن.</td></tr>
+<tr><td>ترتیب حروف کوردی در «نام» درست نیست</td><td>مرتب‌سازی به Collator گوشی وابسته است؛ مثال‌های نادرست را بفرست تا قاعده‌ی دستی اضافه کنم.</td></tr>
 </table></div>
 </section>
 
@@ -620,13 +660,14 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 │     │  │  ├─ core/locale/AppLanguage.kt, AppLanguageUi.kt
 │     │  │  ├─ core/date/JalaliDate.kt            تقویم شمسی
 │     │  │  ├─ core/format/                        ارقام و مبلغ (قالب‌دهی، تجزیه)
-│     │  │  ├─ domain/                             Ledger.kt, LedgerValidator.kt
+│     │  │  ├─ domain/                             Ledger.kt, LedgerValidator.kt, CustomerList.kt
 │     │  │  ├─ data/db/  Entities, Daos, AppDatabase;  data/LedgerRepository.kt
 │     │  │  └─ ui/
 │     │  │     ├─ theme/  Hsl, Contrast, ColorTokens, Palettes, ThemeId,
 │     │  │     │          ThemeLabels, AppTheme, AppTypography
-│     │  │     ├─ components/  SectionTitle, SelectableRow
-│     │  │     ├─ home/        HomeScreen, PreviewCard, ThemePicker, LanguagePicker
+│     │  │     ├─ components/  SectionTitle, SelectableRow, BackButton, ChoiceChip
+│     │  │     ├─ customers/   CustomersScreen, CustomerRow, CustomerFormScreen, ContactPicker
+│     │  │     ├─ settings/    SettingsScreen, PreviewCard, ThemePicker, LanguagePicker
 │     │  │     ├─ diagnostics/ DiagnosticsScreen, DatabaseSelfTest
 │     │  │     └─ format/      DateText
 │     │  └─ res/
@@ -691,6 +732,12 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 
 <section id="changelog" data-title="تاریخچه‌ی نسخه‌ها" data-group="مرجع" data-k="changelog version history نسخه تغییرات">
 <h2>تاریخچه‌ی نسخه‌ها</h2>
+<h3>0.3.0 — ۲۲ آذر ۱۴۰۵</h3>
+<ul>
+  <li>لیست مشتریان، جستجو، مرتب‌سازی، افزودن/ویرایش/حذف، انتخاب از مخاطبین.</li>
+  <li>صفحه‌ی تنظیمات جدا؛ ناوبری تازه.</li>
+  <li>تست‌های جستجو و مرتب‌سازی.</li>
+</ul>
 <h3>0.2.0 — ۲۲ آذر ۱۴۰۵</h3>
 <ul>
   <li>Room (مشتری/تراکنش)، تاریخ شمسی، ارقام و مبلغ، قوانین ورودی، مخزن داده.</li>

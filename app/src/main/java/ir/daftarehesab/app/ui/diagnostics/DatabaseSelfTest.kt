@@ -62,6 +62,21 @@ object DatabaseSelfTest {
                 check(BalanceStatus.of(row.balance) == BalanceStatus.CREDITOR) { "status is not CREDITOR" }
             }
 
+            results += step(R.string.check_update) {
+                val id = repo.addCustomer("Old Name", "09120000000").getOrThrow()
+                repo.updateCustomer(id, " New   Name ", "0935 111 2233", "hello").getOrThrow()
+                val saved = db.customerDao().getById(id)
+                check(saved != null) { "customer not found after update" }
+                check(saved.name == "New Name") { "name was '${saved.name}'" }
+                check(saved.phone == "09351112233") { "phone was '${saved.phone}'" }
+                check(saved.note == "hello") { "note was '${saved.note}'" }
+                val blank = repo.updateCustomer(id, "  ", null, null)
+                check((blank.exceptionOrNull() as? ValidationException)?.error == ValidationError.NAME_EMPTY) {
+                    "empty name was not rejected on update"
+                }
+                check(repo.updateCustomer(999_999, "X", null, null).isFailure) { "unknown id was not rejected" }
+            }
+
             results += step(R.string.check_cascade) {
                 val id = repo.addCustomer("Customer C").getOrThrow()
                 repo.addTransaction(id, TransactionType.PURCHASE, 10_000, DAY).getOrThrow()
