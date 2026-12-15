@@ -16,6 +16,8 @@ data class CustomerEntity(
     val note: String? = null,
     /** Creation time, milliseconds since 1970-01-01 UTC. */
     val createdAt: Long,
+    /** Day (Gregorian epoch day) the customer promised to pay, or null. Added in database version 2. */
+    val promiseDateEpochDay: Long? = null,
 )
 
 /**
@@ -57,4 +59,6 @@ data class CustomerWithBalance(
     val balance: Long,
     /** Epoch day of the newest transaction, or null if the customer has none. */
     val lastTransactionDay: Long?,
+    /** Epoch day of the promised payment date, or null. */
+    val promiseDateEpochDay: Long?,
 )

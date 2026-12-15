@@ -11,6 +11,7 @@ import ir.daftarehesab.app.domain.PaymentMethod
 import ir.daftarehesab.app.domain.TransactionType
 import ir.daftarehesab.app.domain.ValidationError
 import ir.daftarehesab.app.domain.ValidationException
+import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -90,6 +91,26 @@ object DatabaseSelfTest {
                 repo.deleteTransaction(tx)
                 check(repo.getTransaction(tx) == null) { "transaction was not deleted" }
                 check(repo.customerWithBalance(id)?.balance == 0L) { "balance after delete was not zero" }
+            }
+
+            results += step(R.string.check_promise) {
+                val id = repo.addCustomer("Customer F").getOrThrow()
+                repo.addTransaction(id, TransactionType.PURCHASE, 70_000, DAY).getOrThrow()
+                val today = LocalDate.now().toEpochDay()
+                repo.setPromise(id, today + 2, today).getOrThrow()
+                check(repo.customerWithBalance(id)?.promiseDateEpochDay == today + 2) { "promise day was not saved" }
+                check(db.customerDao().getDuePromises(today + 5).any { it.id == id }) { "due promise was not found" }
+                check(db.customerDao().getDuePromises(today).none { it.id == id }) { "future promise was reported as due" }
+                val past = repo.setPromise(id, today - 1, today)
+                check((past.exceptionOrNull() as? ValidationException)?.error == ValidationError.PROMISE_IN_PAST) {
+                    "a promise in the past was not rejected"
+                }
+                repo.setPromise(id, null, today).getOrThrow()
+                check(repo.customerWithBalance(id)?.promiseDateEpochDay == null) { "promise day was not cleared" }
+                // Editing the customer must keep a promise that was set.
+                repo.setPromise(id, today + 1, today).getOrThrow()
+                repo.updateCustomer(id, "Customer F2", null, null).getOrThrow()
+                check(repo.customerWithBalance(id)?.promiseDateEpochDay == today + 1) { "edit removed the promise day" }
             }
 
             results += step(R.string.check_cascade) {

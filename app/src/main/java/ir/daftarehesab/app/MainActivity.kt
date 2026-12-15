@@ -15,6 +15,7 @@ import ir.daftarehesab.app.core.locale.layoutDirection
 import ir.daftarehesab.app.core.settings.SettingsStore
 import ir.daftarehesab.app.data.LedgerRepository
 import ir.daftarehesab.app.data.db.AppDatabase
+import ir.daftarehesab.app.reminder.PromiseScheduler
 import ir.daftarehesab.app.ui.AppNavHost
 import ir.daftarehesab.app.ui.theme.DaftarTheme
 import ir.daftarehesab.app.ui.theme.Palettes
@@ -36,6 +37,11 @@ class MainActivity : AppCompatActivity() {
         // The language is applied by AppCompat before onCreate, so resources already match it.
         val language = AppLanguage.fromLocale(resources.configuration.locales[0])
 
+        // Background notifications must speak the language the person chose, so remember it.
+        settings.languageTag = language.tag
+        PromiseScheduler.schedule(applicationContext)
+        val openCustomerId = intent?.getLongExtra(EXTRA_CUSTOMER_ID, -1L)?.takeIf { it > 0 }
+
         // Avoid a white flash before Compose draws the first frame.
         window.setBackgroundDrawable(ColorDrawable(Palettes.of(initialTheme).background.toArgb()))
 
@@ -44,6 +50,8 @@ class MainActivity : AppCompatActivity() {
             DaftarTheme(themeId = themeId, layoutDirection = language.layoutDirection) {
                 AppNavHost(
                     repository = repository,
+                    settings = settings,
+                    initialCustomerId = openCustomerId,
                     selectedTheme = themeId,
                     onThemeSelected = { picked ->
                         themeId = picked
@@ -58,6 +66,11 @@ class MainActivity : AppCompatActivity() {
                 )
             }
         }
+    }
+
+    companion object {
+        /** Intent extra used by notifications to open a customer's page. */
+        const val EXTRA_CUSTOMER_ID = "ir.daftarehesab.app.CUSTOMER_ID"
     }
 
     /** First launch: follow the phone's light/dark mode until the user chooses a theme. */

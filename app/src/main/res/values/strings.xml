@@ -134,6 +134,39 @@
     <string name="action_delete_tx">حذف تراکنش</string>
     <string name="check_tx_edit_delete">ویرایش و حذف تراکنش</string>
 
+    <string name="action_remind">ارسال یادآوری بدهی</string>
+    <string name="promise_title">قول پرداخت</string>
+    <string name="promise_none">تاریخی تعیین نشده است.</string>
+    <string name="promise_set">تعیین تاریخ قول</string>
+    <string name="promise_change">تغییر تاریخ قول</string>
+    <string name="promise_clear">حذف قول</string>
+    <string name="promise_date_label">قول پرداخت: %1$s</string>
+    <string name="promise_past_error">تاریخ قول نمی‌تواند گذشته باشد.</string>
+    <string name="promise_notifications_off">اعلان‌ها خاموش است. در تنظیمات گوشی اعلان «دفتر حساب» را روشن کن تا در روز قول خبر بدهیم.</string>
+    <string name="reminder_title">یادآوری بدهی</string>
+    <string name="reminder_hint">متن را می‌توانی قبل از ارسال ویرایش کنی.</string>
+    <string name="field_reminder_message">متن پیام</string>
+    <string name="reminder_balance">مانده: %1$s</string>
+    <string name="action_send_sms">ارسال پیامک</string>
+    <string name="action_send_whatsapp">ارسال با واتساپ</string>
+    <string name="action_send_other">ارسال با برنامه‌ی دیگر</string>
+    <string name="reminder_no_phone">برای این مشتری شماره‌ای ثبت نشده. می‌توانی متن را با برنامه‌ی دیگر بفرستی یا شماره را در «ویرایش مشتری» بنویسی.</string>
+    <string name="reminder_send_failed">برنامه‌ی مناسبی برای ارسال پیدا نشد.</string>
+    <string name="reminder_default_template">سلام {name} عزیز، مانده‌ی حساب شما {amount} است. لطفاً در اسرع وقت تسویه فرمایید.</string>
+    <string name="section_reminder">متن یادآوری</string>
+    <string name="section_reminder_hint">در متن می‌توانی {name} (نام مشتری) و {amount} (مبلغ مانده با واحد) بنویسی؛ هنگام ارسال جایگزین می‌شوند.</string>
+    <string name="field_reminder_template">قالب پیام</string>
+    <string name="reminder_preview">پیش‌نمایش: %1$s</string>
+    <string name="action_reset_template">بازگشت به متن پیش‌فرض</string>
+    <string name="section_country">کد کشور</string>
+    <string name="section_country_hint">برای ارسال واتساپ به شماره‌هایی که با ۰ شروع می‌شوند (مثلاً ۹۸ برای ایران، ۹۶۴ برای عراق).</string>
+    <string name="field_country_code">کد کشور</string>
+    <string name="notif_channel_name">یادآوری قول پرداخت</string>
+    <string name="notif_channel_desc">در روز قول پرداخت مشتریان بدهکار اعلان نشان می‌دهد.</string>
+    <string name="notif_title">امروز قول پرداخت است</string>
+    <string name="notif_text">%1$s — مانده: %2$s (قول: %3$s)</string>
+    <string name="check_promise">قول پرداخت</string>
+
     <string-array name="jalali_months">
         <item>فروردین</item>
         <item>اردیبهشت</item>

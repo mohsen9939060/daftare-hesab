@@ -35,6 +35,11 @@ fun SettingsScreen(
     selectedLanguage: AppLanguage,
     onLanguageSelected: (AppLanguage) -> Unit,
     versionName: String,
+    reminderTemplate: String,
+    onReminderTemplateChange: (String) -> Unit,
+    onReminderTemplateReset: () -> Unit,
+    countryCode: String,
+    onCountryCodeChange: (String) -> Unit,
     onOpenDiagnostics: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
@@ -86,6 +91,14 @@ fun SettingsScreen(
                 )
                 LanguagePicker(selected = selectedLanguage, onSelect = onLanguageSelected)
             }
+
+            ReminderSettings(
+                template = reminderTemplate,
+                onTemplateChange = onReminderTemplateChange,
+                onTemplateReset = onReminderTemplateReset,
+                countryCode = countryCode,
+                onCountryCodeChange = onCountryCodeChange,
+            )
 
             OutlinedButton(
                 onClick = onOpenDiagnostics,

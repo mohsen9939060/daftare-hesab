@@ -77,6 +77,15 @@ class StringsParityTest {
     }
 
     @Test
+    fun reminderTemplatesContainBothPlaceholders() {
+        languageDirs.forEach { dir ->
+            val template = load(dir).getValue("reminder_default_template")
+            assertTrue("$dir template misses {name}", template.contains("{name}"))
+            assertTrue("$dir template misses {amount}", template.contains("{amount}"))
+        }
+    }
+
+    @Test
     fun formatPlaceholdersMatchAcrossLanguages() {
         val placeholder = Regex("%\\d+\\$[sdf]")
         val base = load("values")

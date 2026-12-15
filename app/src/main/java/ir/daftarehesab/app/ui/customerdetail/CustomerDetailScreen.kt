@@ -1,6 +1,11 @@
 package ir.daftarehesab.app.ui.customerdetail
 
+import android.Manifest
+import android.os.Build
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.app.NotificationManagerCompat
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
@@ -28,10 +33,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -43,11 +51,15 @@ import ir.daftarehesab.app.data.db.CustomerWithBalance
 import ir.daftarehesab.app.domain.BalanceStatus
 import ir.daftarehesab.app.domain.Statement
 import ir.daftarehesab.app.domain.TransactionType
+import ir.daftarehesab.app.domain.ValidationError
+import ir.daftarehesab.app.domain.ValidationException
+import ir.daftarehesab.app.reminder.PromiseScheduler
 import ir.daftarehesab.app.ui.components.BackButton
 import ir.daftarehesab.app.ui.components.SectionTitle
 import ir.daftarehesab.app.ui.theme.DaftarTheme
 import kotlin.math.abs
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.map
 
 private sealed interface DetailState {
@@ -68,6 +80,7 @@ fun CustomerDetailScreen(
     onRecord: (TransactionType) -> Unit,
     onEditTransaction: (Long) -> Unit,
     onEditCustomer: () -> Unit,
+    onRemind: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -84,6 +97,21 @@ fun CustomerDetailScreen(
     }
     val transactions by transactionFlow.collectAsState(initial = emptyList())
     val statement = remember(transactions) { Statement.build(transactions) }
+
+    // --- payment promise + notification permission ---
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var promiseError by remember { mutableStateOf<ValidationError?>(null) }
+    var permissionRound by remember { mutableIntStateOf(0) }
+    val notificationsEnabled = remember(permissionRound) { NotificationManagerCompat.from(context).areNotificationsEnabled() }
+    val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        permissionRound++
+    }
+    val promiseErrorText = when (promiseError) {
+        ValidationError.PROMISE_IN_PAST -> stringResource(R.string.promise_past_error)
+        null -> null
+        else -> stringResource(R.string.error_save_failed)
+    }
 
     // The customer was deleted while this page was open.
     val loaded = state as? DetailState.Loaded
@@ -125,7 +153,36 @@ fun CustomerDetailScreen(
                         contentPadding = PaddingValues(horizontal = 20.dp, vertical = 20.dp),
                         verticalArrangement = spacedBy(10.dp),
                     ) {
-                        item { Header(customer, digitStyle, onBack, onRecord, onEditCustomer) }
+                        item {
+                            Header(
+                                customer = customer,
+                                digitStyle = digitStyle,
+                                notificationsEnabled = notificationsEnabled,
+                                promiseError = promiseErrorText,
+                                onBack = onBack,
+                                onRecord = onRecord,
+                                onEditCustomer = onEditCustomer,
+                                onRemind = onRemind,
+                                onSetPromise = { day ->
+                                    scope.launch {
+                                        val result = repository.setPromise(customer.id, day)
+                                        promiseError = (result.exceptionOrNull() as? ValidationException)?.error
+                                        if (result.isSuccess) {
+                                            if (Build.VERSION.SDK_INT >= 33 && !notificationsEnabled) {
+                                                permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                                            }
+                                            PromiseScheduler.runNow(context)
+                                        }
+                                    }
+                                },
+                                onClearPromise = {
+                                    scope.launch {
+                                        repository.setPromise(customer.id, null)
+                                        promiseError = null
+                                    }
+                                },
+                            )
+                        }
                         if (statement.isEmpty()) {
                             item {
                                 Text(
@@ -152,9 +209,14 @@ fun CustomerDetailScreen(
 private fun Header(
     customer: CustomerWithBalance,
     digitStyle: DigitStyle,
+    notificationsEnabled: Boolean,
+    promiseError: String?,
     onBack: () -> Unit,
     onRecord: (TransactionType) -> Unit,
     onEditCustomer: () -> Unit,
+    onRemind: () -> Unit,
+    onSetPromise: (Long) -> Unit,
+    onClearPromise: () -> Unit,
 ) {
     val extra = DaftarTheme.extra
     val colors = MaterialTheme.colorScheme
@@ -239,6 +301,23 @@ private fun Header(
                     textAlign = TextAlign.Center,
                 )
             }
+        }
+
+        if (status == BalanceStatus.DEBTOR) {
+            OutlinedButton(
+                onClick = onRemind,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+            ) {
+                Text(stringResource(R.string.action_remind), style = MaterialTheme.typography.labelLarge)
+            }
+            PromiseSection(
+                promiseEpochDay = customer.promiseDateEpochDay,
+                digitStyle = digitStyle,
+                notificationsEnabled = notificationsEnabled,
+                errorMessage = promiseError,
+                onSetPromise = onSetPromise,
+                onClearPromise = onClearPromise,
+            )
         }
 
         OutlinedButton(

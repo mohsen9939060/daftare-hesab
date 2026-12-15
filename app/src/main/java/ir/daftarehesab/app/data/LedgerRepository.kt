@@ -8,6 +8,7 @@ import ir.daftarehesab.app.domain.LedgerValidator
 import ir.daftarehesab.app.domain.PaymentMethod
 import ir.daftarehesab.app.domain.TransactionType
 import ir.daftarehesab.app.domain.ValidationException
+import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -73,6 +74,19 @@ class LedgerRepository(
             createdAt = nowMillis(),
         )
         return Result.success(db.transactionDao().insert(entity))
+    }
+
+    /** Sets (or clears, with null) the day the customer promised to pay. It may not be in the past. */
+    suspend fun setPromise(
+        customerId: Long,
+        epochDay: Long?,
+        todayEpochDay: Long = LocalDate.now().toEpochDay(),
+    ): Result<Unit> {
+        LedgerValidator.validatePromise(epochDay, todayEpochDay)?.let {
+            return Result.failure(ValidationException(it))
+        }
+        db.customerDao().setPromiseDay(customerId, epochDay)
+        return Result.success(Unit)
     }
 
     suspend fun getTransaction(id: Long): TransactionEntity? = db.transactionDao().getById(id)

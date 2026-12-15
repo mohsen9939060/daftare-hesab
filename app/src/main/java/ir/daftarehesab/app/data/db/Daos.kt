@@ -10,7 +10,8 @@ import kotlinx.coroutines.flow.Flow
 internal const val CUSTOMER_WITH_BALANCE_SELECT = """
 SELECT c.id AS id, c.name AS name, c.phone AS phone, c.note AS note, c.createdAt AS createdAt,
   COALESCE(SUM(CASE t.type WHEN 'PURCHASE' THEN t.amount WHEN 'PAYMENT' THEN -t.amount ELSE 0 END), 0) AS balance,
-  MAX(t.dateEpochDay) AS lastTransactionDay
+  MAX(t.dateEpochDay) AS lastTransactionDay,
+  c.promiseDateEpochDay AS promiseDateEpochDay
 FROM customers c LEFT JOIN transactions t ON t.customerId = c.id
 """
 
@@ -30,6 +31,13 @@ interface CustomerDao {
 
     @Query("SELECT COUNT(*) FROM customers")
     suspend fun count(): Int
+
+    @Query("UPDATE customers SET promiseDateEpochDay = :day WHERE id = :id")
+    suspend fun setPromiseDay(id: Long, day: Long?)
+
+    /** Customers whose promised payment day is [todayEpochDay] or earlier (the caller filters by balance). */
+    @Query(CUSTOMER_WITH_BALANCE_SELECT + "WHERE c.promiseDateEpochDay IS NOT NULL AND c.promiseDateEpochDay <= :todayEpochDay GROUP BY c.id")
+    suspend fun getDuePromises(todayEpochDay: Long): List<CustomerWithBalance>
 
     @Query(CUSTOMER_WITH_BALANCE_SELECT + "WHERE c.id = :id GROUP BY c.id")
     suspend fun getWithBalance(id: Long): CustomerWithBalance?

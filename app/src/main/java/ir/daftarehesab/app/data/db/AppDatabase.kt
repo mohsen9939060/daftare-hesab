@@ -4,16 +4,19 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 
 /**
  * The single on-device database. Data never leaves the phone.
  *
- * Schema version 1. Any later schema change MUST come with a Room Migration (never destructive),
- * because users will store real financial data here.
+ * Schema history: v1 = customers + transactions; v2 = customers.promiseDateEpochDay.
+ * Any later schema change MUST come with a Room Migration (never destructive), because users
+ * store real financial data here.
  */
 @Database(
     entities = [CustomerEntity::class, TransactionEntity::class],
-    version = 1,
+    version = 2,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -25,6 +28,13 @@ abstract class AppDatabase : RoomDatabase() {
     companion object {
         const val FILE_NAME = "daftar.db"
 
+        /** v1 -> v2: a nullable "promised payment day" on every customer; existing rows get NULL. */
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE customers ADD COLUMN promiseDateEpochDay INTEGER")
+            }
+        }
+
         @Volatile
         private var instance: AppDatabase? = null
 
@@ -35,7 +45,7 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     FILE_NAME,
-                ).build().also { instance = it }
+                ).addMigrations(MIGRATION_1_2).build().also { instance = it }
             }
 
         /** A throw-away database that lives in memory only (used by the self-test). */

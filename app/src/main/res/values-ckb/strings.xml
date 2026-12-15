@@ -133,6 +133,39 @@
     <string name="action_delete_tx">سڕینەوەی مامەڵە</string>
     <string name="check_tx_edit_delete">دەستکاری و سڕینەوەی مامەڵە</string>
 
+    <string name="action_remind">ناردنی بیرخستنەوەی قەرز</string>
+    <string name="promise_title">بەڵێنی پارەدان</string>
+    <string name="promise_none">هیچ بەروارێک دیاری نەکراوە.</string>
+    <string name="promise_set">دیاریکردنی بەرواری بەڵێن</string>
+    <string name="promise_change">گۆڕینی بەرواری بەڵێن</string>
+    <string name="promise_clear">لابردنی بەڵێن</string>
+    <string name="promise_date_label">بەڵێنی پارەدان: %1$s</string>
+    <string name="promise_past_error">بەرواری بەڵێن ناتوانێت لە ڕابردوودا بێت.</string>
+    <string name="promise_notifications_off">ئاگادارکردنەوەکان داخراون. لە ڕێکخستنی مۆبایلەکەتدا ئاگادارکردنەوەی «دەفتەری حیساب» بکەرەوە تاکو لە ڕۆژی بەڵێنەکە ئاگادارت بکەینەوە.</string>
+    <string name="reminder_title">بیرخستنەوەی قەرز</string>
+    <string name="reminder_hint">دەتوانیت پێش ناردن دەقەکە دەستکاری بکەیت.</string>
+    <string name="field_reminder_message">دەقی پەیام</string>
+    <string name="reminder_balance">ماوە: %1$s</string>
+    <string name="action_send_sms">ناردن بە پەیامی کورت</string>
+    <string name="action_send_whatsapp">ناردن بە واتسئاپ</string>
+    <string name="action_send_other">ناردن بە بەرنامەیەکی تر</string>
+    <string name="reminder_no_phone">بۆ ئەم کڕیارە ژمارەیەک تۆمار نەکراوە. دەتوانیت دەقەکە بە بەرنامەیەکی تر بنێریت یان ژمارەکە لە «دەستکاریکردنی کڕیار» بنووسیت.</string>
+    <string name="reminder_send_failed">هیچ بەرنامەیەکی گونجاو بۆ ناردن نەدۆزرایەوە.</string>
+    <string name="reminder_default_template">سڵاو {name}ی بەڕێز، ماوەی حیسابەکەت {amount}ە. تکایە بە زووترین کات حیسابەکە پاک بکەرەوە.</string>
+    <string name="section_reminder">دەقی بیرخستنەوە</string>
+    <string name="section_reminder_hint">دەتوانیت {name} (ناوی کڕیار) و {amount} (بڕی ماوە لەگەڵ یەکە) لە دەقەکەدا بنووسیت؛ لە کاتی ناردندا دەگۆڕدرێن.</string>
+    <string name="field_reminder_template">قاڵبی پەیام</string>
+    <string name="reminder_preview">پێشبینین: %1$s</string>
+    <string name="action_reset_template">گەڕانەوە بۆ دەقی بنەڕەتی</string>
+    <string name="section_country">کۆدی وڵات</string>
+    <string name="section_country_hint">بۆ ناردنی واتسئاپ بۆ ئەو ژمارانەی بە ٠ دەستپێدەکەن (بۆ نموونە ٩٨ بۆ ئێران، ٩٦٤ بۆ عێراق).</string>
+    <string name="field_country_code">کۆدی وڵات</string>
+    <string name="notif_channel_name">بیرخستنەوەی بەڵێنی پارەدان</string>
+    <string name="notif_channel_desc">لە ڕۆژی بەڵێنی پارەدانی کڕیارە قەرزدارەکان ئاگادارکردنەوە پیشان دەدات.</string>
+    <string name="notif_title">ئەمڕۆ کڕیارێک بەڵێنی پارەدانی هەیە</string>
+    <string name="notif_text">%1$s — ماوە: %2$s (بەڵێن: %3$s)</string>
+    <string name="check_promise">بەڵێنی پارەدان</string>
+
     <string-array name="jalali_months">
         <item>خاکەلێوە</item>
         <item>گوڵان</item>

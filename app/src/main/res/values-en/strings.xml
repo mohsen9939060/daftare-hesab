@@ -133,6 +133,39 @@
     <string name="action_delete_tx">Delete transaction</string>
     <string name="check_tx_edit_delete">Edit and delete a transaction</string>
 
+    <string name="action_remind">Send debt reminder</string>
+    <string name="promise_title">Payment promise</string>
+    <string name="promise_none">No date set.</string>
+    <string name="promise_set">Set promise date</string>
+    <string name="promise_change">Change promise date</string>
+    <string name="promise_clear">Remove promise</string>
+    <string name="promise_date_label">Promised to pay on: %1$s</string>
+    <string name="promise_past_error">The promised date cannot be in the past.</string>
+    <string name="promise_notifications_off">Notifications are off. Turn on notifications for this app in the phone settings so we can remind you on the day.</string>
+    <string name="reminder_title">Debt reminder</string>
+    <string name="reminder_hint">You can edit the text before sending.</string>
+    <string name="field_reminder_message">Message</string>
+    <string name="reminder_balance">Balance: %1$s</string>
+    <string name="action_send_sms">Send by SMS</string>
+    <string name="action_send_whatsapp">Send by WhatsApp</string>
+    <string name="action_send_other">Send with another app</string>
+    <string name="reminder_no_phone">No phone number is saved for this customer. You can send the text with another app, or add the number in "Edit customer".</string>
+    <string name="reminder_send_failed">No app was found to send this.</string>
+    <string name="reminder_default_template">Hello {name}, your account balance is {amount}. Please settle it as soon as possible.</string>
+    <string name="section_reminder">Reminder message</string>
+    <string name="section_reminder_hint">You can write {name} (customer name) and {amount} (balance with unit) in the text; they are replaced when sending.</string>
+    <string name="field_reminder_template">Message template</string>
+    <string name="reminder_preview">Preview: %1$s</string>
+    <string name="action_reset_template">Restore default text</string>
+    <string name="section_country">Country code</string>
+    <string name="section_country_hint">Used to send WhatsApp messages to numbers that start with 0 (for example 98 for Iran, 964 for Iraq).</string>
+    <string name="field_country_code">Country code</string>
+    <string name="notif_channel_name">Payment promise reminders</string>
+    <string name="notif_channel_desc">Shows a notification on the day an indebted customer promised to pay.</string>
+    <string name="notif_title">A customer promised to pay today</string>
+    <string name="notif_text">%1$s — balance: %2$s (promised: %3$s)</string>
+    <string name="check_promise">Payment promise</string>
+
     <string-array name="jalali_months">
         <item>Farvardin</item>
         <item>Ordibehesht</item>

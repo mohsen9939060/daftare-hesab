@@ -2,6 +2,17 @@
 
 Format: [SemVer](https://semver.org/). Newest first.
 
+## 0.5.0 - 2026-12-13
+### Added
+- Debt reminder for debtors: message from an editable template ({name}, {amount}), sent by SMS, WhatsApp or any other app (the person taps "send"; no SMS permission).
+- Settings: reminder template with live preview and reset, and the country code used for WhatsApp numbers.
+- Payment promise date per customer with a morning notification on that day (WorkManager, once per promise, Android 13+ permission requested when needed). Tapping the notification opens the customer.
+- Phone helpers: international number and wa.me link builder.
+
+### Changed
+- Database version 2 with a real migration (customers.promiseDateEpochDay); existing data is kept.
+- Internal check now tests promises and editing keeps them (10 rows).
+
 ## 0.4.0 - 2026-12-13
 ### Added
 - Customer page: current balance (red/green/neutral), two big buttons "Record purchase" and "Record payment", and the full statement (newest first) with the running balance after each transaction.

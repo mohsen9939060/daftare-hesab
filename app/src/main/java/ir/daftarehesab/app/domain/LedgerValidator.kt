@@ -14,6 +14,7 @@ enum class ValidationError {
     AMOUNT_TOO_LARGE,
     PAYMENT_METHOD_NOT_ALLOWED,
     DATE_OUT_OF_RANGE,
+    PROMISE_IN_PAST,
 }
 
 /** Thrown inside a failed [Result] by the repository when input is invalid. */
@@ -54,6 +55,14 @@ object LedgerValidator {
             if (digitCount !in MIN_PHONE_DIGITS..MAX_PHONE_DIGITS) return ValidationError.PHONE_INVALID
         }
         if ((normalizeNote(note)?.length ?: 0) > MAX_NOTE_LENGTH) return ValidationError.NOTE_TOO_LONG
+        return null
+    }
+
+    /** A payment promise may be cleared (null) or set to today or a later day inside the supported range. */
+    fun validatePromise(epochDay: Long?, todayEpochDay: Long): ValidationError? {
+        if (epochDay == null) return null
+        if (runCatching { JalaliDate.fromEpochDay(epochDay) }.isFailure) return ValidationError.DATE_OUT_OF_RANGE
+        if (epochDay < todayEpochDay) return ValidationError.PROMISE_IN_PAST
         return null
     }
 

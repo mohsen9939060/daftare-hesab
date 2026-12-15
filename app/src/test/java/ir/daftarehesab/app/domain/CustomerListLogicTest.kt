@@ -10,7 +10,7 @@ import org.junit.Test
 class CustomerListLogicTest {
 
     private fun customer(id: Long, name: String, balance: Long = 0, last: Long? = null, phone: String? = null) =
-        CustomerWithBalance(id, name, phone, null, 0L, balance, last)
+        CustomerWithBalance(id, name, phone, null, 0L, balance, last, null)
 
     private fun names(list: List<CustomerWithBalance>) = list.map { it.name }
 
