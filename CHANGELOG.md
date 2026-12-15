@@ -2,6 +2,10 @@
 
 Format: [SemVer](https://semver.org/). Newest first.
 
+## 0.5.1 - 2026-12-13
+### Fixed
+- The reminder message template in Settings always showed English after switching language, and editing it changed every language. Each language now has its own template, and the text shown follows the current language (its default text until you edit it).
+
 ## 0.5.0 - 2026-12-13
 ### Added
 - Debt reminder for debtors: message from an editable template ({name}, {amount}), sent by SMS, WhatsApp or any other app (the person taps "send"; no SMS permission).

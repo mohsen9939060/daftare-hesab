@@ -264,7 +264,7 @@ footer.end{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);col
     <button type="button" data-theme-btn="graphite">گرافیت</button>
     <button type="button" data-theme-btn="contrast">کنتراست</button>
   </div>
-  <div class="sfoot">نسخه‌ی پروژه 0.5.0 · مستندات به‌روز با کد</div>
+  <div class="sfoot">نسخه‌ی پروژه 0.5.1 · مستندات به‌روز با کد</div>
 </aside>
 
 <main id="main"><div class="page">
@@ -281,36 +281,25 @@ footer.end{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);col
   <a class="cta" style="background:var(--surface-2);color:var(--text);border:1px solid var(--line);margin-inline-start:10px" href="#start">شروع سریع</a>
 </div>
 
-<section id="new" data-title="🆕 چه چیزی در این نسخه جدید است" data-group="جدید" data-k="new version 0.5.0 changelog جدید">
+<section id="new" data-title="🆕 چه چیزی در این نسخه جدید است" data-group="جدید" data-k="new version 0.5.1 changelog جدید">
 <h2>🆕 چه چیزی در این نسخه جدید است</h2>
-<p class="lead">نسخه‌ی 0.5.0 — یادآوری بدهی با پیامک و واتساپ، و قول پرداخت با اعلان.</p>
-<div class="badges" style="margin:0 0 14px"><span class="badge">نسخه 0.5.0</span><span class="badge">مرحله ۵ از ۱۲: یادآوری بدهی</span><span class="badge">۲۲ آذر ۱۴۰۵</span></div>
-<h3>چه ساخته شد؟</h3>
+<p class="lead">نسخه‌ی 0.5.1 — اصلاح قالب متن یادآوری برای هر زبان.</p>
+<div class="badges" style="margin:0 0 14px"><span class="badge">نسخه 0.5.1</span><span class="badge">اصلاح مرحله ۵</span><span class="badge">۲۲ آذر ۱۴۰۵</span></div>
+<h3>چه اصلاح شد؟</h3>
 <ul>
-  <li><b>ارسال یادآوری بدهی:</b> در صفحه‌ی هر مشتری بدهکار دکمه‌ی «ارسال یادآوری بدهی». متن آماده می‌شود (مثلاً «سلام علی عزیز، مانده‌ی حساب شما ۱٬۲۵۰٬۰۰۰ تومان است. لطفاً در اسرع وقت تسویه فرمایید.»)، قابل ویرایش است و با <b>پیامک</b>، <b>واتساپ</b> یا <b>برنامه‌ی دیگر</b> (تلگرام و...) فرستاده می‌شود.</li>
-  <li>برنامه خودش هیچ پیامی نمی‌فرستد: برنامه‌ی پیامک/واتساپ با متن و شماره‌ی آماده باز می‌شود و <b>تو</b> دکمه‌ی ارسال را می‌زنی. به همین دلیل مجوز پیامک لازم نیست.</li>
-  <li><b>قالب پیام</b> در تنظیمات: با <code>{name}</code> (نام مشتری) و <code>{amount}</code> (مانده با واحد)، پیش‌نمایش زنده و «بازگشت به متن پیش‌فرض».</li>
-  <li><b>کد کشور</b> در تنظیمات (پیش‌فرض ۹۸): واتساپ شماره‌ی بین‌المللی می‌خواهد؛ شماره‌ی محلی مثل ۰۹۱۸... با این کد به ۹۸۹۱۸... تبدیل می‌شود. برای عراق ۹۶۴ بگذار.</li>
-  <li><b>قول پرداخت:</b> برای هر بدهکار می‌توانی تاریخ قول را (با همان انتخابگر شمسی) تعیین یا حذف کنی. صبح همان روز (از ساعت ۸) یک <b>اعلان</b> می‌آید و با لمس آن صفحه‌ی همان مشتری باز می‌شود.</li>
-  <li><b>پایگاه‌داده نسخه‌ی ۲ شد</b> (ستون جدید قول پرداخت) با Migration واقعی؛ داده‌های موجود تو می‌ماند.</li>
+  <li><b>قالب متن یادآوری</b> (تنظیمات ← متن یادآوری) بعد از تغییر زبان همیشه انگلیسی می‌ماند و ویرایش آن روی همه‌ی زبان‌ها اثر می‌گذاشت. حالا <b>برای هر زبان قالب جداست</b> و کادر همیشه متن همان زبان را نشان می‌دهد (تا وقتی ویرایشش نکرده‌ای، متن پیش‌فرض آن زبان).</li>
+  <li>اگر قالب انگلیسی را قبلاً ویرایش کرده بودی، آن ویرایش در نسخه‌ی جدید برای هیچ زبانی اعمال نمی‌شود (متن‌ها به پیش‌فرض برمی‌گردند)؛ دوباره ویرایشش کن.</li>
 </ul>
-<div class="callout warn"><span class="ic">!</span><div><p><b>اعلان تقریبی است:</b> اندروید خودش زمان اجرای کارهای پس‌زمینه را تعیین می‌کند (هر ۳ ساعت یک بررسی). در گوشی‌های شیائومی، سامسونگ، هوآوی و مشابه که برای صرفه‌جویی باتری برنامه‌ها را می‌کُشند، ممکن است اعلان دیر برسد یا نیاید. برای اطمینان «بهینه‌سازی باتری» را برای این برنامه خاموش کن. ما قول ۱۰۰٪ نمی‌دهیم و هنوز روی گوشی‌های مختلف تست نشده.</p></div></div>
-<div class="callout warn"><span class="ic">!</span><div><p><b>صادقانه:</b> این نسخه هم کامپایل نشده بود و اولین نسخه‌ای است که ساختار پایگاه‌داده را عوض می‌کند. اگر برنامه بعد از آپدیت روی گوشی‌ات باز نشد، همان لحظه خطا و مدل گوشی را بفرست و داده‌ات را پاک نکن.</p></div></div>
+<div class="callout bad"><span class="ic">!</span><div><p><b>نکته‌ی مهم نصب:</b> تا وقتی Secret های کلید امضا را در GitHub نساخته‌ای، هر ساخت با یک کلید debugِ تازه امضا می‌شود و <b>نسخه‌ها روی هم نصب نمی‌شوند</b> (<code>INSTALL_FAILED_UPDATE_INCOMPATIBLE</code> / «App not installed»). باید برنامه را حذف کنی و نصب تازه بزنی؛ داده‌ها پاک می‌شود. در چک‌لیست‌های قبلی نوشته بودم «روی نسخه‌ی قبلی نصب کن»، که بدون کلید امضا درست نیست. راه‌حل: بخش «امضای APK».</p></div></div>
 <h3>کارهایی که باید تو انجام دهی</h3>
-<div class="cl" data-cl="todo-0-5-0">
-  <div class="cl-head"><b>چک‌لیست نسخه‌ی 0.5.0</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset">پاک کردن</button></div>
-  <label class="chk"><input type="checkbox" data-id="c1"><span>ZIP را با بخش «گیت» اعمال و push کن (هر سه exclude). فایل‌های جدید زیادی اضافه می‌شود.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c2"><span>APK را <b>روی نسخه‌ی قبلی نصب کن</b> (نه پاک‌کردن و نصب تازه) تا Migration با داده‌ی واقعی‌ات آزمایش شود. باید مشتری‌ها و تراکنش‌های قبلی سر جایشان باشند.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c3"><span>تنظیمات ← بررسی داخلی ← اجرا: باید ۱۰ ردیف «موفق» ببینی.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c4"><span>یک مشتری بدهکار باز کن: دکمه‌ی «ارسال یادآوری بدهی» و کارت «قول پرداخت» باید دیده شوند (برای مشتری تسویه‌شده یا بستانکار دیده نمی‌شوند).</span></label>
-  <label class="chk"><input type="checkbox" data-id="c5"><span>یادآوری را باز کن: متن با نام و مبلغ درست پر شده؟ متن را ویرایش کن و «ارسال پیامک» را بزن: برنامه‌ی پیامک با شماره و متن باز شود (ارسال نکن اگر نمی‌خواهی).</span></label>
-  <label class="chk"><input type="checkbox" data-id="c6"><span>«ارسال با واتساپ»: چت واتساپ با همان شماره و متن باز شود. اگر شماره با ۰ شروع می‌شد و چت اشتباهی باز شد، کد کشور در تنظیمات را بررسی کن.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c7"><span>مشتری بدون شماره: دکمه‌های پیامک و واتساپ نیستند و فقط «ارسال با برنامه‌ی دیگر» هست.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c8"><span>تنظیمات ← «متن یادآوری»: متن را عوض کن، پیش‌نمایش را ببین، «بازگشت به متن پیش‌فرض» را امتحان کن، و باز یادآوری یک مشتری را باز کن که متن جدید آمده باشد.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c9"><span>قول پرداخت را روی <b>امروز</b> بگذار (اندروید ۱۳+ مجوز اعلان را می‌پرسد؛ اجازه بده). اگر ساعت ≥ ۸ است باید چند لحظه بعد اعلان بیاید؛ لمس آن صفحه‌ی مشتری را باز کند.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c10"><span>قول را روی تاریخ گذشته بگذار: پیام «تاریخ قول نمی‌تواند گذشته باشد» بیاید. قول را حذف کن.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c11"><span>زبان را عوض کن و ببین متن پیش‌فرض یادآوری و اعلان‌ها به همان زبان‌اند.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c12"><span>متن کوردی <b>پیام پیش‌فرض یادآوری</b> را بخوان، چون برای مشتری فرستاده می‌شود.</span></label>
+<div class="cl" data-cl="todo-0-5-1">
+  <div class="cl-head"><b>چک‌لیست نسخه‌ی 0.5.1</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset">پاک کردن</button></div>
+  <label class="chk"><input type="checkbox" data-id="c1"><span>اگر هنوز کلید امضا نساخته‌ای، <b>اول</b> بساز و ۴ Secret را بگذار (بخش «امضای APK»)؛ بعد ZIP را push کن.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c2"><span>نصب: اگر امضا عوض شده، اول برنامه را حذف کن (<code>adb uninstall ir.daftarehesab.app</code>) و بعد نصب کن.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c3"><span>زبان را روی فارسی بگذار: تنظیمات ← «متن یادآوری» باید متن فارسی را نشان دهد؛ ویرایشش کن.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c4"><span>زبان را روی English و بعد کوردی بگذار: هرکدام باید متن پیش‌فرض خودش را نشان دهد و ویرایش فارسی روی آن‌ها اثر نگذاشته باشد.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c5"><span>برگرد به فارسی: ویرایش فارسی‌ات مانده باشد. «بازگشت به متن پیش‌فرض» را بزن و ببین فقط متن همین زبان پیش‌فرض می‌شود.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c6"><span>یادآوری یک مشتری را در هر زبان باز کن: متن همان زبان (و ویرایش‌های همان زبان) پر شده باشد.</span></label>
 </div>
 </section>
 
@@ -463,6 +452,7 @@ adb devices                                      # گوشی باید در لیس
 adb shell getprop ro.build.version.sdk           # شماره‌ی API گوشی؛ باید ۲۶ یا بیشتر باشد
 adb install -r DaftareHesab-universal-release.apk   # نصب یا آپدیت (-r = نگه داشتن داده‌ها)
 adb uninstall ir.daftarehesab.app                # حذف کامل (لازم وقتی امضا عوض شده؛ داده‌ها پاک می‌شود)</code></pre></div>
+<div class="callout bad"><span class="ic">!</span><div><p><b>«App not installed» یا <code>INSTALL_FAILED_UPDATE_INCOMPATIBLE</code>:</b> یعنی امضای APK جدید با نسخه‌ی نصب‌شده فرق دارد (بدون Secret های کلید امضا، هر ساخت کلید debug تازه می‌سازد). راه‌حل: <code>adb uninstall ir.daftarehesab.app</code> (داده‌ها پاک می‌شود) و نصب دوباره. با کلید امضای ثابت این مشکل برای همیشه تمام می‌شود.</p></div></div>
 <h3>کدام گوشی‌ها؟</h3>
 <p><b>Android 8.0 (API 26) به بالا</b>؛ طبق تخمین من حدود ۹۵٪ گوشی‌های فعال. (آمار زنده را نتوانستم ببینم.) گوشی‌های قدیمی‌تر از اندروید ۸ نصب نمی‌کنند.</p>
 <div class="callout note"><span class="ic">i</span><div><p>نسخه‌ی debug با نام بسته‌ی <code>ir.daftarehesab.app.debug</code> ساخته می‌شود و کنار نسخه‌ی release نصب می‌شود (جدا از هم، داده‌های جدا).</p></div></div>
@@ -701,7 +691,7 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 <tr><td>تست <code>StringsParityTest</code> قرمز: «missing in values-ckb: ...»</td><td>کلید در یکی از زبان‌ها نیست. همان کلید را به هر سه فایل strings.xml اضافه کن.</td></tr>
 <tr><td>تست <code>PalettesTest</code> قرمز: «contrast ... &lt; ...»</td><td>بعد از تغییر رنگ، خوانایی کم شده. روشنایی (عدد سوم hsl) همان رنگ را کمی تغییر بده.</td></tr>
 <tr><td>تست <code>NoHardcodedStringsTest</code> قرمز</td><td>متن ثابت در کد نوشته شده؛ آن را به strings.xml (هر سه زبان) ببر و با <code>stringResource</code> بخوان.</td></tr>
-<tr><td>روی گوشی: «App not installed»</td><td>نسخه‌ی قبلی با امضای دیگر نصب است یا versionCode کمتر است. اول نسخه‌ی قبلی را حذف کن (<b>داده‌ها پاک می‌شود</b>) یا از همان کلید امضا استفاده کن.</td></tr>
+<tr><td>روی گوشی: «App not installed» (یا adb: <code>INSTALL_FAILED_UPDATE_INCOMPATIBLE</code>)</td><td>نسخه‌ی قبلی با امضای دیگر نصب است یا versionCode کمتر است. اول نسخه‌ی قبلی را حذف کن (<b>داده‌ها پاک می‌شود</b>) یا از همان کلید امضا استفاده کن.</td></tr>
 <tr><td>فقط Artifact «universal» هست و «per-abi» خالی است</td><td>طبیعی است: برنامه کد native ندارد، پس APK ها تفاوتی ندارند. universal را نصب کن.</td></tr>
 <tr><td>زبان بعد از بستن برنامه برنمی‌گردد (اندروید ۸–۱۲)</td><td>باید سرویس <code>AppLocalesMetadataHolderService</code> در Manifest باشد (هست). اگر باز هم بود، مدل گوشی و نسخه‌ی اندروید را بفرست.</td></tr>
 <tr><td><code>git push</code> رد شد: <code>non-fast-forward</code></td><td><code>git pull --rebase</code> سپس <code>git push</code>.</td></tr>
@@ -721,6 +711,7 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 <tr><td>اعلان قول پرداخت نیامد</td><td>این‌ها را به ترتیب بررسی کن: ۱) اعلان‌ها برای برنامه روشن است؟ ۲) مشتری هنوز بدهکار است؟ ۳) ساعت گوشی بعد از ۸ صبح است؟ ۴) تاریخ قول امروز یا گذشته است؟ ۵) «محدودیت باتری» برنامه را «بدون محدودیت» کن (به‌ویژه شیائومی/سامسونگ/هوآوی). بررسی هر ۳ ساعت یک‌بار است و بلافاصله بعد از تعیین قول هم یک‌بار اجرا می‌شود.</td></tr>
 <tr><td>اعلان به زبان دیگری آمد</td><td>اعلان زبانی را می‌گیرد که آخرین بار در برنامه فعال بود؛ یک‌بار برنامه را باز کن تا زبان ثبت شود.</td></tr>
 <tr><td>خطای ساخت: <code>Failed to resolve androidx.work</code> یا مشکل WorkManager</td><td>کتابخانه‌ی <code>androidx.work:work-runtime-ktx:2.9.1</code> در <code>libs.versions.toml</code> است. لاگ را بفرست.</td></tr>
+<tr><td>متن قالب یادآوری در تنظیمات به زبان دیگری است</td><td>از نسخه‌ی 0.5.1 هر زبان قالب جدا دارد. اگر هنوز می‌بینی، «بازگشت به متن پیش‌فرض» را بزن و نسخه‌ی برنامه را (تنظیمات پایین صفحه) بفرست.</td></tr>
 </table></div>
 </section>
 
@@ -823,6 +814,10 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 
 <section id="changelog" data-title="تاریخچه‌ی نسخه‌ها" data-group="مرجع" data-k="changelog version history نسخه تغییرات">
 <h2>تاریخچه‌ی نسخه‌ها</h2>
+<h3>0.5.1 — ۲۲ آذر ۱۴۰۵</h3>
+<ul>
+  <li>اصلاح: قالب متن یادآوری برای هر زبان جدا و پیش‌فرض همان زبان.</li>
+</ul>
 <h3>0.5.0 — ۲۲ آذر ۱۴۰۵</h3>
 <ul>
   <li>یادآوری بدهی با پیامک، واتساپ و برنامه‌ی دیگر؛ قالب قابل ویرایش؛ کد کشور.</li>

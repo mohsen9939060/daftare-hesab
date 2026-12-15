@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
@@ -50,9 +51,11 @@ fun AppNavHost(
     var query by rememberSaveable { mutableStateOf("") }
     var sortOrder by rememberSaveable { mutableStateOf(SortOrder.HIGHEST_DEBT) }
 
+    // Each language has its own reminder text. `edited` is null while the language's default text is used.
+    // (Deliberately not rememberSaveable: after a language change the new language's text must be shown.)
     val defaultTemplate = stringResource(R.string.reminder_default_template)
-    // The text field keeps whatever the person types (even an empty field); an empty or default text is stored as "use default".
-    var templateText by rememberSaveable { mutableStateOf(settings.reminderTemplate ?: defaultTemplate) }
+    var edited by remember(language.tag) { mutableStateOf(settings.reminderTemplate(language.tag)) }
+    val templateText = edited ?: defaultTemplate
     var countryCode by rememberSaveable { mutableStateOf(settings.countryCode) }
 
     val customerId = selectedCustomerId
@@ -106,7 +109,7 @@ fun AppNavHost(
             ReminderScreen(
                 repository = repository,
                 customerId = customerId,
-                template = settings.reminderTemplate,
+                template = settings.reminderTemplate(language.tag),
                 countryCode = countryCode,
                 digitStyle = language.digitStyle,
                 onBack = { screen = Screen.CUSTOMER_DETAIL },
@@ -150,12 +153,12 @@ fun AppNavHost(
             versionName = versionName,
             reminderTemplate = templateText,
             onReminderTemplateChange = { text ->
-                templateText = text
-                settings.reminderTemplate = if (text == defaultTemplate) null else text
+                edited = text
+                settings.setReminderTemplate(language.tag, if (text == defaultTemplate) null else text)
             },
             onReminderTemplateReset = {
-                templateText = defaultTemplate
-                settings.reminderTemplate = null
+                edited = null
+                settings.setReminderTemplate(language.tag, null)
             },
             countryCode = countryCode,
             onCountryCodeChange = { code ->

@@ -22,14 +22,21 @@ class SettingsStore(context: Context) {
             }.apply()
         }
 
-    /** The user's own reminder message (with {name} and {amount}), or null to use the default text. */
-    var reminderTemplate: String?
-        get() = prefs.getString(KEY_REMINDER_TEMPLATE, null)
-        set(value) {
-            prefs.edit().apply {
-                if (value.isNullOrBlank()) remove(KEY_REMINDER_TEMPLATE) else putString(KEY_REMINDER_TEMPLATE, value)
-            }.apply()
-        }
+    /**
+     * The user's own reminder message for one language (with {name} and {amount}), or null to use that
+     * language's default text. Each language keeps its own text, so editing the English message never
+     * changes the Persian or Kurdish one.
+     */
+    fun reminderTemplate(languageTag: String): String? =
+        prefs.getString(KEY_REMINDER_TEMPLATE_PREFIX + languageTag, null)
+
+    /** Saves the message for [languageTag]; null or blank removes it (the default text is used again). */
+    fun setReminderTemplate(languageTag: String, value: String?) {
+        prefs.edit().apply {
+            if (value.isNullOrBlank()) remove(KEY_REMINDER_TEMPLATE_PREFIX + languageTag)
+            else putString(KEY_REMINDER_TEMPLATE_PREFIX + languageTag, value)
+        }.apply()
+    }
 
     /** Country calling code (digits, without "+") added to local numbers that start with 0, for WhatsApp. */
     var countryCode: String
@@ -50,7 +57,7 @@ class SettingsStore(context: Context) {
         const val DEFAULT_COUNTRY_CODE = "98"
         private const val FILE_NAME = "daftar_settings"
         private const val KEY_THEME = "theme_id"
-        private const val KEY_REMINDER_TEMPLATE = "reminder_template"
+        private const val KEY_REMINDER_TEMPLATE_PREFIX = "reminder_template_"
         private const val KEY_COUNTRY_CODE = "country_code"
         private const val KEY_LANGUAGE_TAG = "language_tag"
     }
