@@ -61,7 +61,7 @@ class InvoiceTest {
 
     @Test
     fun totalOverTheLimitIsRejectedWithoutOverflow() {
-        val big = InvoiceLine("A", 1, 600_000_000_000_000L)
+        val big = InvoiceLine("A", 600, 999_999_999_999L)
         val result = InvoiceMath.validate(listOf(big, big, big), 0)
         assertEquals(InvoiceError.TOTAL_TOO_LARGE, result?.error)
         assertEquals(1, result?.lineIndex)
