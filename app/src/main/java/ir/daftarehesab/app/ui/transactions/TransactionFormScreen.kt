@@ -35,7 +35,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -56,9 +55,8 @@ import ir.daftarehesab.app.domain.ValidationError
 import ir.daftarehesab.app.domain.ValidationException
 import ir.daftarehesab.app.ui.components.BackButton
 import ir.daftarehesab.app.ui.components.ChoiceChip
-import ir.daftarehesab.app.ui.components.JalaliDatePickerDialog
+import ir.daftarehesab.app.ui.components.DateField
 import ir.daftarehesab.app.ui.components.SectionTitle
-import ir.daftarehesab.app.ui.format.DateText
 import ir.daftarehesab.app.ui.theme.DaftarTheme
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -79,7 +77,6 @@ fun TransactionFormScreen(
     modifier: Modifier = Modifier,
 ) {
     BackHandler(onBack = onBack)
-    val resources = LocalContext.current.resources
     val scope = rememberCoroutineScope()
     val isEdit = transactionId != null
     val today = remember { JalaliDate.today() }
@@ -95,7 +92,6 @@ fun TransactionFormScreen(
     var validationError by remember { mutableStateOf<ValidationError?>(null) }
     var saveFailed by remember { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
-    var showDatePicker by remember { mutableStateOf(false) }
     var confirmDelete by remember { mutableStateOf(false) }
 
     LaunchedEffect(transactionId) {
@@ -146,8 +142,6 @@ fun TransactionFormScreen(
             }
         }
     }
-
-    val currentDate = remember(dateEpochDay) { runCatching { JalaliDate.fromEpochDay(dateEpochDay) }.getOrDefault(today) }
 
     Box(
         modifier = modifier
@@ -221,31 +215,7 @@ fun TransactionFormScreen(
                 )
 
                 // --- Date ---
-                Column(verticalArrangement = spacedBy(8.dp)) {
-                    SectionTitle(title = stringResource(R.string.field_date))
-                    Text(
-                        text = DateText.long(resources, currentDate, digitStyle, withWeekday = true),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onBackground,
-                    )
-                    Row(
-                        modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = spacedBy(8.dp),
-                    ) {
-                        OutlinedButton(
-                            onClick = { dateEpochDay = today.toEpochDay() },
-                            modifier = Modifier.heightIn(min = 48.dp),
-                        ) { Text(stringResource(R.string.date_today), style = MaterialTheme.typography.labelLarge) }
-                        OutlinedButton(
-                            onClick = { dateEpochDay = today.plusDays(-1).toEpochDay() },
-                            modifier = Modifier.heightIn(min = 48.dp),
-                        ) { Text(stringResource(R.string.date_yesterday), style = MaterialTheme.typography.labelLarge) }
-                        OutlinedButton(
-                            onClick = { showDatePicker = true },
-                            modifier = Modifier.heightIn(min = 48.dp),
-                        ) { Text(stringResource(R.string.date_change), style = MaterialTheme.typography.labelLarge) }
-                    }
-                }
+                DateField(dateEpochDay = dateEpochDay, onDateChange = { dateEpochDay = it }, digitStyle = digitStyle)
 
                 // --- Payment method (payments only) ---
                 if (type == TransactionType.PAYMENT) {
@@ -309,18 +279,6 @@ fun TransactionFormScreen(
                 }
             }
         }
-    }
-
-    if (showDatePicker) {
-        JalaliDatePickerDialog(
-            initial = currentDate,
-            digitStyle = digitStyle,
-            onConfirm = { picked ->
-                dateEpochDay = picked.toEpochDay()
-                showDatePicker = false
-            },
-            onDismiss = { showDatePicker = false },
-        )
     }
 
     if (confirmDelete && transactionId != null) {

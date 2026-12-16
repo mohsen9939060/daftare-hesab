@@ -11,6 +11,7 @@ import androidx.compose.ui.res.stringResource
 import ir.daftarehesab.app.R
 import ir.daftarehesab.app.core.settings.SettingsStore
 import ir.daftarehesab.app.core.locale.AppLanguage
+import ir.daftarehesab.app.data.InvoiceRepository
 import ir.daftarehesab.app.data.LedgerRepository
 import ir.daftarehesab.app.domain.SortOrder
 import ir.daftarehesab.app.domain.TransactionType
@@ -18,22 +19,25 @@ import ir.daftarehesab.app.ui.customerdetail.CustomerDetailScreen
 import ir.daftarehesab.app.ui.customers.CustomerFormScreen
 import ir.daftarehesab.app.ui.customers.CustomersScreen
 import ir.daftarehesab.app.ui.diagnostics.DiagnosticsScreen
+import ir.daftarehesab.app.ui.invoice.InvoiceFormScreen
+import ir.daftarehesab.app.ui.invoice.SavedItemsScreen
 import ir.daftarehesab.app.ui.reminder.ReminderScreen
 import ir.daftarehesab.app.ui.settings.SettingsScreen
 import ir.daftarehesab.app.ui.theme.ThemeId
 import ir.daftarehesab.app.ui.transactions.TransactionFormScreen
 
 /** The screens of the app. */
-private enum class Screen { CUSTOMERS, CUSTOMER_DETAIL, CUSTOMER_FORM, TRANSACTION_FORM, REMINDER, SETTINGS, DIAGNOSTICS }
+private enum class Screen { CUSTOMERS, CUSTOMER_DETAIL, CUSTOMER_FORM, TRANSACTION_FORM, REMINDER, INVOICE_FORM, SAVED_ITEMS, SETTINGS, DIAGNOSTICS }
 
 /**
  * Decides which screen is visible and where "Back" goes:
- * form/detail -> customers, transaction form and reminder -> detail, settings -> customers, check -> settings.
+ * form/detail -> customers, transaction form, reminder and invoice form -> detail, settings -> customers, saved items and check -> settings.
  * (A navigation library will be added when the screen graph outgrows this.)
  */
 @Composable
 fun AppNavHost(
     repository: LedgerRepository,
+    invoiceRepository: InvoiceRepository,
     settings: SettingsStore,
     initialCustomerId: Long?,
     selectedTheme: ThemeId,
@@ -47,6 +51,7 @@ fun AppNavHost(
     var selectedCustomerId by rememberSaveable { mutableStateOf(initialCustomerId) }
     var editingCustomerId by rememberSaveable { mutableStateOf<Long?>(null) }
     var editingTransactionId by rememberSaveable { mutableStateOf<Long?>(null) }
+    var editingInvoiceId by rememberSaveable { mutableStateOf<Long?>(null) }
     var newTransactionType by rememberSaveable { mutableStateOf(TransactionType.PURCHASE) }
     var query by rememberSaveable { mutableStateOf("") }
     var sortOrder by rememberSaveable { mutableStateOf(SortOrder.HIGHEST_DEBT) }
@@ -57,6 +62,8 @@ fun AppNavHost(
     var edited by remember(language.tag) { mutableStateOf(settings.reminderTemplate(language.tag)) }
     val templateText = edited ?: defaultTemplate
     var countryCode by rememberSaveable { mutableStateOf(settings.countryCode) }
+    var businessName by rememberSaveable { mutableStateOf(settings.businessName) }
+    var businessPhone by rememberSaveable { mutableStateOf(settings.businessPhone) }
 
     val customerId = selectedCustomerId
     when (screen) {
@@ -83,6 +90,7 @@ fun AppNavHost(
         } else {
             CustomerDetailScreen(
                 repository = repository,
+                invoiceRepository = invoiceRepository,
                 customerId = customerId,
                 digitStyle = language.digitStyle,
                 onRecord = { type ->
@@ -99,9 +107,37 @@ fun AppNavHost(
                     screen = Screen.CUSTOMER_FORM
                 },
                 onRemind = { screen = Screen.REMINDER },
+                onNewInvoice = {
+                    editingInvoiceId = null
+                    screen = Screen.INVOICE_FORM
+                },
+                onOpenInvoice = { id ->
+                    editingInvoiceId = id
+                    screen = Screen.INVOICE_FORM
+                },
                 onBack = { screen = Screen.CUSTOMERS },
             )
         }
+
+        Screen.INVOICE_FORM -> if (customerId == null) {
+            LaunchedEffect(Unit) { screen = Screen.CUSTOMERS }
+        } else {
+            InvoiceFormScreen(
+                invoices = invoiceRepository,
+                ledger = repository,
+                customerId = customerId,
+                invoiceId = editingInvoiceId,
+                digitStyle = language.digitStyle,
+                onDone = { screen = Screen.CUSTOMER_DETAIL },
+                onBack = { screen = Screen.CUSTOMER_DETAIL },
+            )
+        }
+
+        Screen.SAVED_ITEMS -> SavedItemsScreen(
+            invoices = invoiceRepository,
+            digitStyle = language.digitStyle,
+            onBack = { screen = Screen.SETTINGS },
+        )
 
         Screen.REMINDER -> if (customerId == null) {
             LaunchedEffect(Unit) { screen = Screen.CUSTOMERS }
@@ -165,6 +201,17 @@ fun AppNavHost(
                 countryCode = code
                 settings.countryCode = code
             },
+            businessName = businessName,
+            onBusinessNameChange = { text ->
+                businessName = text.take(SettingsStore.MAX_BUSINESS_TEXT)
+                settings.businessName = businessName
+            },
+            businessPhone = businessPhone,
+            onBusinessPhoneChange = { text ->
+                businessPhone = text.take(SettingsStore.MAX_BUSINESS_TEXT)
+                settings.businessPhone = businessPhone
+            },
+            onOpenSavedItems = { screen = Screen.SAVED_ITEMS },
             onOpenDiagnostics = { screen = Screen.DIAGNOSTICS },
             onBack = { screen = Screen.CUSTOMERS },
         )

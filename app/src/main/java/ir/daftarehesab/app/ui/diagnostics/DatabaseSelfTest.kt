@@ -6,7 +6,12 @@ import ir.daftarehesab.app.R
 import ir.daftarehesab.app.core.date.JalaliDate
 import ir.daftarehesab.app.data.LedgerRepository
 import ir.daftarehesab.app.data.db.AppDatabase
+import ir.daftarehesab.app.data.InvoiceInput
+import ir.daftarehesab.app.data.InvoiceRepository
 import ir.daftarehesab.app.domain.BalanceStatus
+import ir.daftarehesab.app.domain.InvoiceError
+import ir.daftarehesab.app.domain.InvoiceException
+import ir.daftarehesab.app.domain.InvoiceLine
 import ir.daftarehesab.app.domain.PaymentMethod
 import ir.daftarehesab.app.domain.TransactionType
 import ir.daftarehesab.app.domain.ValidationError
@@ -111,6 +116,45 @@ object DatabaseSelfTest {
                 repo.setPromise(id, today + 1, today).getOrThrow()
                 repo.updateCustomer(id, "Customer F2", null, null).getOrThrow()
                 check(repo.customerWithBalance(id)?.promiseDateEpochDay == today + 1) { "edit removed the promise day" }
+            }
+
+            results += step(R.string.check_invoice) {
+                val invoices = InvoiceRepository(db)
+                val id = repo.addCustomer("Customer G").getOrThrow()
+                val lines = listOf(InvoiceLine("Cable", 2, 150_000), InvoiceLine("Case", 1, 400_000))
+                val invoiceId = invoices.createInvoice(InvoiceInput(id, DAY, lines, 50_000, "n", true)) { "Invoice $it" }.getOrThrow()
+                val saved = invoices.getInvoice(invoiceId)
+                check(saved != null && saved.items.size == 2) { "invoice items were not saved" }
+                check(saved.total == 650_000L) { "invoice total was ${saved.total}" }
+                check(saved.invoice.number == 1) { "first invoice number was ${saved.invoice.number}" }
+                check(repo.customerWithBalance(id)?.balance == 650_000L) { "debt was not recorded" }
+                // edit: smaller discount and one item removed -> the recorded debt follows
+                invoices.updateInvoice(invoiceId, InvoiceInput(id, DAY + 1, lines.take(1), 0, null, true)) { "Invoice $it" }.getOrThrow()
+                check(repo.customerWithBalance(id)?.balance == 300_000L) { "debt did not follow the edit" }
+                check(invoices.getInvoice(invoiceId)?.items?.size == 1) { "items were not replaced" }
+                // second invoice gets the next number; without debt the balance stays
+                val second = invoices.createInvoice(InvoiceInput(id, DAY, lines, 0, null, false)) { "Invoice $it" }.getOrThrow()
+                check(invoices.getInvoice(second)?.invoice?.number == 2) { "second invoice number was wrong" }
+                check(repo.customerWithBalance(id)?.balance == 300_000L) { "an invoice without debt changed the balance" }
+                // invalid input is rejected
+                val empty = invoices.createInvoice(InvoiceInput(id, DAY, emptyList(), 0, null, false)) { "x" }
+                check((empty.exceptionOrNull() as? InvoiceException)?.error == InvoiceError.ITEMS_EMPTY) { "empty invoice was not rejected" }
+                // deleting removes the invoice and its recorded debt
+                invoices.deleteInvoice(invoiceId)
+                check(invoices.getInvoice(invoiceId) == null) { "invoice was not deleted" }
+                check(repo.customerWithBalance(id)?.balance == 0L) { "debt of the deleted invoice remained" }
+            }
+
+            results += step(R.string.check_saved_items) {
+                val invoices = InvoiceRepository(db)
+                val first = invoices.saveItem("  USB   cable ", 150_000).getOrThrow()
+                val again = invoices.saveItem("USB cable", 175_000).getOrThrow()
+                check(first == again) { "same name created a second saved item" }
+                check(db.savedItemDao().getById(first)?.unitPrice == 175_000L) { "price was not updated" }
+                val other = invoices.saveItem("Phone case", 0).getOrThrow()
+                check(invoices.updateSavedItem(other, "USB cable", 10).isFailure) { "duplicate name was accepted" }
+                invoices.deleteSavedItem(other)
+                check(db.savedItemDao().getById(other) == null) { "saved item was not deleted" }
             }
 
             results += step(R.string.check_cascade) {

@@ -58,6 +58,12 @@ object LedgerValidator {
         return null
     }
 
+    /** True when [epochDay] can be shown as a Persian date (inside the supported years). */
+    fun isSupportedDay(epochDay: Long): Boolean = runCatching { JalaliDate.fromEpochDay(epochDay) }.isSuccess
+
+    /** True when a note is short enough to store. */
+    fun isNoteAllowed(note: String?): Boolean = (normalizeNote(note)?.length ?: 0) <= MAX_NOTE_LENGTH
+
     /** A payment promise may be cleared (null) or set to today or a later day inside the supported range. */
     fun validatePromise(epochDay: Long?, todayEpochDay: Long): ValidationError? {
         if (epochDay == null) return null

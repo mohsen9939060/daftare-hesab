@@ -22,6 +22,16 @@ object MoneyParser {
     private val IGNORED = setOf(' ', '\u00A0', '\u200C', '\u200E', '\u200F', ',', '\u066C', '\u060C')
     private val DOT_GROUPS = Regex("""\d{1,3}(\.\d{3})+""")
 
+    /** Like [parse], but zero is accepted (used for discounts and free items). Negative numbers are still rejected. */
+    fun parseAllowZero(input: String): MoneyParseResult {
+        val result = parse(input)
+        return if (result is MoneyParseResult.Invalid && result.error == MoneyParseError.NOT_POSITIVE) {
+            MoneyParseResult.Valid(0L)
+        } else {
+            result
+        }
+    }
+
     fun parse(input: String): MoneyParseResult {
         var text = DigitMapper.toLatin(input).replace('\u066B', '.').filterNot { it in IGNORED }
         if (text.isEmpty()) return MoneyParseResult.Invalid(MoneyParseError.EMPTY)

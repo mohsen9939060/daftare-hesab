@@ -264,7 +264,7 @@ footer.end{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);col
     <button type="button" data-theme-btn="graphite">گرافیت</button>
     <button type="button" data-theme-btn="contrast">کنتراست</button>
   </div>
-  <div class="sfoot">نسخه‌ی پروژه 0.5.1 · مستندات به‌روز با کد</div>
+  <div class="sfoot">نسخه‌ی پروژه 0.6.0 · مستندات به‌روز با کد</div>
 </aside>
 
 <main id="main"><div class="page">
@@ -281,25 +281,35 @@ footer.end{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);col
   <a class="cta" style="background:var(--surface-2);color:var(--text);border:1px solid var(--line);margin-inline-start:10px" href="#start">شروع سریع</a>
 </div>
 
-<section id="new" data-title="🆕 چه چیزی در این نسخه جدید است" data-group="جدید" data-k="new version 0.5.1 changelog جدید">
+<section id="new" data-title="🆕 چه چیزی در این نسخه جدید است" data-group="جدید" data-k="new version 0.6.0 changelog جدید">
 <h2>🆕 چه چیزی در این نسخه جدید است</h2>
-<p class="lead">نسخه‌ی 0.5.1 — اصلاح قالب متن یادآوری برای هر زبان.</p>
-<div class="badges" style="margin:0 0 14px"><span class="badge">نسخه 0.5.1</span><span class="badge">اصلاح مرحله ۵</span><span class="badge">۲۲ آذر ۱۴۰۵</span></div>
-<h3>چه اصلاح شد؟</h3>
+<p class="lead">نسخه‌ی 0.6.0 — ساخت و ذخیره‌ی فاکتور.</p>
+<div class="badges" style="margin:0 0 14px"><span class="badge">نسخه 0.6.0</span><span class="badge">مرحله ۶ از ۱۲: فاکتور</span><span class="badge">۲۲ آذر ۱۴۰۵</span></div>
+<h3>چه ساخته شد؟</h3>
 <ul>
-  <li><b>قالب متن یادآوری</b> (تنظیمات ← متن یادآوری) بعد از تغییر زبان همیشه انگلیسی می‌ماند و ویرایش آن روی همه‌ی زبان‌ها اثر می‌گذاشت. حالا <b>برای هر زبان قالب جداست</b> و کادر همیشه متن همان زبان را نشان می‌دهد (تا وقتی ویرایشش نکرده‌ای، متن پیش‌فرض آن زبان).</li>
-  <li>اگر قالب انگلیسی را قبلاً ویرایش کرده بودی، آن ویرایش در نسخه‌ی جدید برای هیچ زبانی اعمال نمی‌شود (متن‌ها به پیش‌فرض برمی‌گردند)؛ دوباره ویرایشش کن.</li>
+  <li><b>فاکتور برای هر مشتری:</b> در صفحه‌ی مشتری بخش «فاکتورها» با دکمه‌ی «فاکتور جدید». هر فاکتور تاریخ شمسی، اقلام (نام، تعداد، قیمت واحد)، تخفیف، توضیح و <b>جمع زنده</b> دارد. شماره‌ی فاکتور خودکار است (۱، ۲، ۳...).</li>
+  <li><b>ثبت خودکار بدهی (اختیاری):</b> با یک کلید، مبلغ نهایی فاکتور به‌صورت یک «خرید» در صورت‌حساب مشتری ثبت می‌شود. اگر فاکتور را ویرایش کنی مبلغ بدهی هم عوض می‌شود؛ اگر حذفش کنی آن خرید هم حذف می‌شود.</li>
+  <li><b>اقلام ذخیره‌شده:</b> نام و قیمت‌های پرتکرار را یک‌بار ذخیره کن (از خود فاکتور با «ذخیره در لیست اقلام» یا از تنظیمات) و هنگام ساخت فاکتور با «افزودن از اقلام ذخیره‌شده» سریع انتخاب کن.</li>
+  <li><b>اطلاعات کسب‌وکار</b> در تنظیمات: نام، تلفن و <b>لوگو</b> (با انتخابگر عکس سیستم، بدون مجوز). فعلاً فقط ذخیره می‌شوند و روی فاکتور در مرحله‌ی ۷ چاپ می‌شوند.</li>
+  <li><b>پایگاه‌داده نسخه‌ی ۳ شد</b> (سه جدول جدید) با Migration واقعی؛ داده‌های موجودت می‌ماند. تست‌های خودکار فاکتور؛ و «بررسی داخلی» حالا ۱۲ ردیف دارد.</li>
 </ul>
-<div class="callout bad"><span class="ic">!</span><div><p><b>نکته‌ی مهم نصب:</b> تا وقتی Secret های کلید امضا را در GitHub نساخته‌ای، هر ساخت با یک کلید debugِ تازه امضا می‌شود و <b>نسخه‌ها روی هم نصب نمی‌شوند</b> (<code>INSTALL_FAILED_UPDATE_INCOMPATIBLE</code> / «App not installed»). باید برنامه را حذف کنی و نصب تازه بزنی؛ داده‌ها پاک می‌شود. در چک‌لیست‌های قبلی نوشته بودم «روی نسخه‌ی قبلی نصب کن»، که بدون کلید امضا درست نیست. راه‌حل: بخش «امضای APK».</p></div></div>
+<div class="callout note"><span class="ic">i</span><div><p><b>هنوز خروجی فاکتور نداریم.</b> عکس/PDF و فرستادن در واتساپ و تلگرام مرحله‌ی ۷ است. در این مرحله فاکتور ساخته، ذخیره، ویرایش و حذف می‌شود.</p></div></div>
+<div class="callout warn"><span class="ic">!</span><div><p><b>محدودیت‌ها:</b> «تعداد» فقط عدد صحیح است (۲٫۵ کیلو پشتیبانی نمی‌شود؛ اگر لازم داری بگو). حداکثر ۱۰۰ قلم در هر فاکتور. متن یادداشت خریدِ ثبت‌شده («فاکتور شماره N») به زبانِ هنگام ساخت ذخیره می‌شود.</p></div></div>
+<div class="callout warn"><span class="ic">!</span><div><p><b>صادقانه:</b> این نسخه هم کامپایل‌نشده تحویل داده شده و دومین نسخه‌ای است که ساختار پایگاه‌داده را عوض می‌کند. Migration با SQL دستی نوشته شده و باید دقیقاً با انتظار Room بخواند؛ اگر نخواند، برنامه بعد از آپدیت باز نمی‌شود و داده‌ی قبلی هم دست‌نخورده می‌ماند (Room آپدیت ناموفق را برمی‌گرداند). در آن صورت خطا را بفرست.</p></div></div>
 <h3>کارهایی که باید تو انجام دهی</h3>
-<div class="cl" data-cl="todo-0-5-1">
-  <div class="cl-head"><b>چک‌لیست نسخه‌ی 0.5.1</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset">پاک کردن</button></div>
-  <label class="chk"><input type="checkbox" data-id="c1"><span>اگر هنوز کلید امضا نساخته‌ای، <b>اول</b> بساز و ۴ Secret را بگذار (بخش «امضای APK»)؛ بعد ZIP را push کن.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c2"><span>نصب: اگر امضا عوض شده، اول برنامه را حذف کن (<code>adb uninstall ir.daftarehesab.app</code>) و بعد نصب کن.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c3"><span>زبان را روی فارسی بگذار: تنظیمات ← «متن یادآوری» باید متن فارسی را نشان دهد؛ ویرایشش کن.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c4"><span>زبان را روی English و بعد کوردی بگذار: هرکدام باید متن پیش‌فرض خودش را نشان دهد و ویرایش فارسی روی آن‌ها اثر نگذاشته باشد.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c5"><span>برگرد به فارسی: ویرایش فارسی‌ات مانده باشد. «بازگشت به متن پیش‌فرض» را بزن و ببین فقط متن همین زبان پیش‌فرض می‌شود.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c6"><span>یادآوری یک مشتری را در هر زبان باز کن: متن همان زبان (و ویرایش‌های همان زبان) پر شده باشد.</span></label>
+<div class="cl" data-cl="todo-0-6-0">
+  <div class="cl-head"><b>چک‌لیست نسخه‌ی 0.6.0</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset">پاک کردن</button></div>
+  <label class="chk"><input type="checkbox" data-id="c1"><span>ZIP را با بخش «گیت» اعمال و push کن (هر سه exclude). حالا کلید امضا داری، پس <b>روی نسخه‌ی قبلی نصب کن</b> (<code>adb install -r</code>): باید مشتری‌ها و تراکنش‌های قبلی سر جایشان باشند. این تست Migration است.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c2"><span>تنظیمات ← بررسی داخلی ← اجرا: ۱۲ ردیف «موفق».</span></label>
+  <label class="chk"><input type="checkbox" data-id="c3"><span>تنظیمات ← «اطلاعات کسب‌وکار»: نام و تلفن بنویس؛ «انتخاب لوگو» را بزن و یک عکس بده؛ باید پیش‌نمایش لوگو بیاید. برنامه را ببند و باز کن: نام و لوگو مانده باشد. «حذف لوگو» را هم امتحان کن.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c4"><span>تنظیمات ← «اقلام ذخیره‌شده»: یک قلم با قیمت بساز، ویرایشش کن، یکی دیگر با همان نام بساز (باید خطای «از قبل هست» بدهد).</span></label>
+  <label class="chk"><input type="checkbox" data-id="c5"><span>صفحه‌ی یک مشتری ← «فاکتور جدید»: دو قلم بنویس (یکی با ارقام فارسی، یکی لاتین) و تخفیف بده؛ جمع زنده را با حساب خودت چک کن.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c6"><span>یک قلم را «ذخیره در لیست اقلام» کن؛ بعد «افزودن از اقلام ذخیره‌شده» را بزن و همان قلم را انتخاب کن.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c7"><span>کلید «ثبت به‌عنوان بدهی مشتری» روشن باشد، ذخیره کن: فاکتور در لیست بیاید با برچسب «ثبت‌شده در حساب»، و در صورت‌حساب یک «خرید» با همان مبلغ و تاریخ و یادداشت «فاکتور شماره ۱» باشد؛ مانده‌ی مشتری هم زیاد شده باشد.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c8"><span>فاکتور را باز کن، یک قلم را حذف و مبلغ را عوض کن، ذخیره کن: مبلغ آن خرید در صورت‌حساب باید هم‌گام عوض شود. بعد کلید بدهی را خاموش کن و ذخیره کن: آن خرید باید از صورت‌حساب برود.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c9"><span>خطاها: فاکتور بدون قلم، تعداد صفر یا حرف، تخفیف بیشتر از جمع، و بدهی با مبلغ صفر باید پیام درست بدهند (و ردیف مشکل‌دار قرمز شود).</span></label>
+  <label class="chk"><input type="checkbox" data-id="c10"><span>یک فاکتور بساز و حذفش کن: اگر بدهی ثبت شده بود، پنجره‌ی تأیید باید بگوید «خرید ثبت‌شده هم حذف می‌شود»، و بعد از حذف مانده برگردد.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c11"><span>زبان را عوض کن و فرم فاکتور را در هر سه زبان ببین. متن کوردی را بخوان؛ مرحله‌ی ۷ آن را روی فاکتور مشتری چاپ می‌کند.</span></label>
 </div>
 </section>
 
@@ -346,7 +356,7 @@ git push -u origin main                              # ارسال به GitHub؛ 
 <tr><td>۳</td><td>لیست مشتریان (افزودن، جستجو، مرتب‌سازی، مخاطبین)</td><td><span class="tag ok">انجام شد</span></td></tr>
 <tr><td>۴</td><td>ثبت خرید/پرداخت و صورت‌حساب</td><td><span class="tag ok">انجام شد</span></td></tr>
 <tr><td>۵</td><td>یادآوری بدهی (پیامک/واتساپ، اعلان تاریخ قول)</td><td><span class="tag ok">انجام شد</span></td></tr>
-<tr><td>۶</td><td>ساخت فاکتور</td><td><span class="tag">بعدی</span></td></tr>
+<tr><td>۶</td><td>ساخت فاکتور</td><td><span class="tag ok">انجام شد</span></td></tr>
 <tr><td>۷</td><td>خروجی فاکتور (PNG/PDF) و اشتراک</td><td><span class="tag">بعدی</span></td></tr>
 <tr><td>۸</td><td>گزارش‌ها و نمودار</td><td><span class="tag">بعدی</span></td></tr>
 <tr><td>۹</td><td>قفل برنامه (پین، اثر انگشت)</td><td><span class="tag">بعدی</span></td></tr>
@@ -556,6 +566,47 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 <div class="callout warn"><span class="ic">!</span><div><p>اعلان با «کار پس‌زمینه» (WorkManager) هر ۳ ساعت بررسی می‌شود، نه دقیقاً سر یک ساعت. در گوشی‌های با صرفه‌جویی شدید باتری ممکن است دیر برسد. اگر مهم است، در تنظیمات گوشی «محدودیت باتری» این برنامه را «بدون محدودیت» کن.</p></div></div>
 </section>
 
+<section id="invoices" data-title="فاکتور" data-group="استفاده و تنظیمات" data-k="invoice items discount logo فاکتور اقلام تخفیف لوگو">
+<h2>فاکتور</h2>
+<p class="lead">ساخت فاکتور ساده برای مشتری، با ثبت خودکار بدهی.</p>
+<h3>ساخت فاکتور</h3>
+<ol class="steps">
+  <li><b>شروع</b>صفحه‌ی مشتری ← بخش «فاکتورها» ← «فاکتور جدید».</li>
+  <li><b>تاریخ</b>پیش‌فرض امروز؛ «دیروز» یا «تغییر تاریخ» برای روز دیگر.</li>
+  <li><b>اقلام</b>هر قلم: نام، تعداد (پیش‌فرض ۱) و قیمت واحد. زیر هر قلم جمع همان قلم زنده نشان داده می‌شود. «افزودن قلم» ردیف تازه می‌سازد؛ «افزودن از اقلام ذخیره‌شده» از لیست انتخاب می‌کند؛ «حذف» ردیف را برمی‌دارد.</li>
+  <li><b>تخفیف</b>اختیاری، به تومان؛ نباید از جمع اقلام بیشتر باشد.</li>
+  <li><b>ثبت بدهی</b>کلید «ثبت مبلغ فاکتور به‌عنوان بدهی مشتری» (پیش‌فرض روشن) یک «خرید» با مبلغ نهایی در صورت‌حساب می‌سازد.</li>
+  <li><b>ذخیره</b>اگر خطایی باشد، ردیف مشکل‌دار قرمز می‌شود و پیام همان‌جا می‌آید.</li>
+</ol>
+<h3>قواعد و محدودیت‌ها</h3>
+<div class="tw"><table>
+<tr><th>مورد</th><th>قانون</th></tr>
+<tr><td>نام قلم</td><td>اجباری، تا ۸۰ نویسه</td></tr>
+<tr><td>تعداد</td><td>عدد صحیح ۱ تا ۹۹٬۹۹۹</td></tr>
+<tr><td>قیمت واحد</td><td>عدد صحیح، تا ۱۲ رقم؛ صفر مجاز (مثلاً هدیه)</td></tr>
+<tr><td>جمع یک قلم و جمع فاکتور</td><td>حداکثر ۱۵ رقم</td></tr>
+<tr><td>تعداد اقلام</td><td>حداکثر ۱۰۰</td></tr>
+<tr><td>تخفیف</td><td>صفر تا جمع اقلام</td></tr>
+<tr><td>ثبت به‌عنوان بدهی</td><td>مبلغ نهایی باید بیشتر از صفر باشد</td></tr>
+</table></div>
+<h3>ویرایش و حذف</h3>
+<ul>
+  <li>لمس یک فاکتور در لیست، همان فرم را برای ویرایش باز می‌کند.</li>
+  <li>اگر فاکتور «ثبت‌شده در حساب» بود، ویرایش مبلغ و تاریخ آن را در صورت‌حساب هم‌گام می‌کند. خاموش‌کردن کلید بدهی، آن «خرید» را از صورت‌حساب حذف می‌کند؛ روشن‌کردنش آن را می‌سازد.</li>
+  <li>حذف فاکتور، «خرید» ثبت‌شده‌ی آن را هم حذف می‌کند (پنجره‌ی تأیید این را می‌گوید). برگشت ندارد.</li>
+  <li>اگر فقط آن «خرید» را از صورت‌حساب حذف کنی، فاکتور می‌ماند و برچسبش «بدون ثبت بدهی» می‌شود.</li>
+  <li>با حذف مشتری، همه‌ی فاکتورهایش هم حذف می‌شود.</li>
+</ul>
+<h3>اقلام ذخیره‌شده</h3>
+<ul>
+  <li>نام هر قلم یکتاست؛ ذخیره‌ی دوباره‌ی هم‌نام فقط قیمت را به‌روز می‌کند (فاصله‌های اضافه و ... نادیده گرفته می‌شود).</li>
+  <li>مدیریت: تنظیمات ← «اقلام ذخیره‌شده» (افزودن، ویرایش با لمس، حذف).</li>
+  <li>حذف یک قلم ذخیره‌شده روی فاکتورهای قبلی اثر نمی‌گذارد (اقلام فاکتور کپی می‌شوند).</li>
+</ul>
+<h3>اطلاعات کسب‌وکار</h3>
+<p>تنظیمات ← «اطلاعات کسب‌وکار»: نام، تلفن، لوگو. لوگو با انتخابگر عکس خود اندروید انتخاب می‌شود (برنامه مجوز دسترسی به عکس‌ها ندارد و فقط همان یک عکس را می‌گیرد)، تا ۵۱۲ پیکسل کوچک و فقط داخل حافظه‌ی خصوصی برنامه ذخیره می‌شود. این‌ها در مرحله‌ی ۷ روی فاکتور چاپ می‌شوند.</p>
+</section>
+
 <section id="diagnostics" data-title="بررسی داخلی" data-group="استفاده و تنظیمات" data-k="diagnostics self test database check بررسی داخلی">
 <h2>بررسی داخلی</h2>
 <p class="lead">صفحه‌ای برای اطمینان از کار کردن پایگاه‌داده، تقویم شمسی و قالب‌دهی مبلغ.</p>
@@ -571,13 +622,15 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 <tr><td><code>0</code></td><td>رد: مبلغ باید بیشتر از صفر باشد</td></tr>
 <tr><td>بیش از ۱۵ رقم</td><td>رد: بزرگ‌تر از حد مجاز</td></tr>
 </table></div>
-<h3>بررسی پایگاه‌داده (۱۰ ردیف)</h3>
+<h3>بررسی پایگاه‌داده (۱۲ ردیف)</h3>
 <div class="tw"><table>
 <tr><th>ردیف</th><th>چه چیزی را آزمایش می‌کند</th></tr>
 <tr><td>ذخیره و خواندن مشتری</td><td>نام با فاصله‌های اضافی تمیز می‌شود و تلفن «0912 345 6789» به <code>09123456789</code> تبدیل می‌شود.</td></tr>
 <tr><td>محاسبه‌ی مانده (بدهکار)</td><td>دو خرید ۱٬۰۰۰٬۰۰۰ و ۲۵۰٬۰۰۰ و یک پرداخت ۳۰۰٬۰۰۰ ← مانده ۹۵۰٬۰۰۰ و وضعیت بدهکار.</td></tr>
 <tr><td>پرداخت بیشتر از بدهی (بستانکار)</td><td>مانده‌ی منفی ۵۰٬۰۰۰ و وضعیت بستانکار.</td></tr>
 <tr><td>ویرایش مشتری</td><td>نام و تلفن تمیز و ذخیره می‌شود؛ نام خالی و شناسه‌ی ناموجود رد می‌شود.</td></tr>
+<tr><td>ساخت فاکتور و ثبت بدهی</td><td>فاکتور دو قلمی با تخفیف: جمع ۶۵۰٬۰۰۰ و بدهی ثبت می‌شود؛ ویرایش بدهی را هم‌گام می‌کند؛ شماره‌ی دوم ۲ است؛ فاکتور خالی رد می‌شود؛ حذف، بدهی را هم برمی‌دارد.</td></tr>
+<tr><td>اقلام ذخیره‌شده</td><td>ذخیره‌ی هم‌نام قیمت را به‌روز می‌کند، نام تکراری در ویرایش رد می‌شود، حذف کار می‌کند.</td></tr>
 <tr><td>قول پرداخت</td><td>ثبت و حذف تاریخ قول، رد تاریخ گذشته، پیدا شدن قول‌های سررسیدشده، و ماندن قول بعد از ویرایش مشتری.</td></tr>
 <tr><td>ویرایش و حذف تراکنش</td><td>خرید به پرداخت (چک) تبدیل می‌شود، مانده ۴۰٬۰۰۰− می‌شود؛ با حذف تراکنش مانده صفر می‌شود.</td></tr>
 <tr><td>حذف مشتری و تراکنش‌هایش</td><td>با حذف مشتری، تراکنش‌هایش هم خودکار حذف می‌شود.</td></tr>
@@ -647,6 +700,7 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 <tr><td><code>JalaliDateTest</code></td><td>تاریخ‌های مرجع (۱۳۴۸/۱۰/۱۱، ۱۴۰۳/۱۲/۳۰ کبیسه، ۱۴۰۵/۹/۲۲)، رفت‌وبرگشت همه‌ی روزهای ۱۳۸۰ تا ۱۴۵۰ (بیش از ۲۵٬۰۰۰ روز)، سال کبیسه، طول ماه، تاریخ نامعتبر، روز هفته.</td></tr>
 <tr><td><code>FormatTest</code></td><td>ارقام فارسی/عربی/لاتین، گروه‌بندی هزارگان، تجزیه‌ی مبلغ (جداکننده‌ها، حد بالا، ورودی بد)، رفت‌وبرگشت قالب‌دهی و تجزیه.</td></tr>
 <tr><td><code>CustomerListLogicTest</code></td><td>نرمال‌سازی جستجو (نیم‌فاصله، ی/ي، ک/ك، حروف کوردی، ارقام)، تطبیق نام و تلفن، سه ترتیب مرتب‌سازی، ثبات ترتیب هنگام برابری.</td></tr>
+<tr><td><code>InvoiceTest</code></td><td>تجزیه‌ی ردیف‌های تایپ‌شده با هر نوع رقم، ردیف خالی، قیمت صفر، همه‌ی خطاها و ردیفی که خطا به آن مربوط است، سرریز نکردن جمع کل، <code>parseAllowZero</code>.</td></tr>
 <tr><td><code>PhoneNumbersTest</code></td><td>تبدیل شماره به بین‌المللی (+، 00، ۰ محلی، کد کشور)، ساخت لینک واتساپ با متن فارسی، شماره‌ی نامعتبر.</td></tr>
 <tr><td><code>ReminderTest</code></td><td>جایگزینی {name} و {amount}، متن پیش‌فرض، اعتبار تاریخ قول، و اینکه چه کسانی اعلان می‌گیرند (بدهکار، سررسید، ساعت ≥ ۸، فقط یک‌بار).</td></tr>
 <tr><td><code>StatementTest</code></td><td>مانده‌ی جاری (از قدیم به جدید)، ترتیب نمایش، هم‌روزی‌ها، پرداخت بیشتر از بدهی.</td></tr>
@@ -712,6 +766,10 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 <tr><td>اعلان به زبان دیگری آمد</td><td>اعلان زبانی را می‌گیرد که آخرین بار در برنامه فعال بود؛ یک‌بار برنامه را باز کن تا زبان ثبت شود.</td></tr>
 <tr><td>خطای ساخت: <code>Failed to resolve androidx.work</code> یا مشکل WorkManager</td><td>کتابخانه‌ی <code>androidx.work:work-runtime-ktx:2.9.1</code> در <code>libs.versions.toml</code> است. لاگ را بفرست.</td></tr>
 <tr><td>متن قالب یادآوری در تنظیمات به زبان دیگری است</td><td>از نسخه‌ی 0.5.1 هر زبان قالب جدا دارد. اگر هنوز می‌بینی، «بازگشت به متن پیش‌فرض» را بزن و نسخه‌ی برنامه را (تنظیمات پایین صفحه) بفرست.</td></tr>
+<tr><td>برنامه بعد از آپدیت به 0.6.0 باز نمی‌شود</td><td>Migration ۲←۳ پایگاه‌داده با انتظار Room نمی‌خواند. برنامه را پاک نکن (داده‌ی نسخه‌ی ۲ دست‌نخورده است)؛ <code>adb logcat -d | grep -i -E "migration|room|invoice" | tail -50</code> یا اسکرین‌شات خطا را بفرست.</td></tr>
+<tr><td>«ثبت به‌عنوان بدهی» خطای «مبلغ نهایی باید بیشتر از صفر باشد» می‌دهد</td><td>همه‌ی قیمت‌ها صفر یا تخفیف برابر جمع است. مبلغ را درست کن یا کلید بدهی را خاموش کن.</td></tr>
+<tr><td>لوگو انتخاب می‌شود ولی «خواندن عکس ممکن نشد»</td><td>فرمت یا حجم عجیب عکس. یک JPG/PNG معمولی امتحان کن؛ اگر ادامه داشت مدل گوشی را بفرست.</td></tr>
+<tr><td>فاکتور حذف شد ولی «خرید» آن هنوز در صورت‌حساب است</td><td>نباید پیش بیاید (حذف فاکتور خریدش را هم حذف می‌کند). فقط اگر پیوندشان قبلاً با حذف دستی خرید قطع شده باشد می‌ماند. شماره‌ی فاکتور و مبلغ را بفرست.</td></tr>
 </table></div>
 </section>
 
@@ -733,19 +791,21 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 │     │  │  ├─ core/settings/SettingsStore.kt
 │     │  │  ├─ core/locale/AppLanguage.kt, AppLanguageUi.kt
 │     │  │  ├─ reminder/                       اعلان قول پرداخت: Worker, Scheduler, Notifier, Store
+│     │  │  ├─ core/image/LogoStore.kt              لوگوی کسب‌وکار
 │     │  │  ├─ core/phone/PhoneNumbers.kt         شماره‌ی بین‌المللی و لینک واتساپ
 │     │  │  ├─ core/date/JalaliDate.kt, JalaliDateStepper.kt   تقویم شمسی
 │     │  │  ├─ core/format/                        ارقام و مبلغ (قالب‌دهی، تجزیه)
-│     │  │  ├─ domain/                             Ledger.kt, LedgerValidator.kt, CustomerList.kt, Statement.kt, ReminderTemplate.kt, PromiseLogic.kt
-│     │  │  ├─ data/db/  Entities, Daos, AppDatabase;  data/LedgerRepository.kt
+│     │  │  ├─ domain/                             Ledger.kt, LedgerValidator.kt, CustomerList.kt, Statement.kt, ReminderTemplate.kt, PromiseLogic.kt, Invoice.kt
+│     │  │  ├─ data/db/  Entities, Daos, AppDatabase;  data/LedgerRepository.kt, data/InvoiceRepository.kt
 │     │  │  └─ ui/
 │     │  │     ├─ theme/  Hsl, Contrast, ColorTokens, Palettes, ThemeId,
 │     │  │     │          ThemeLabels, AppTheme, AppTypography
-│     │  │     ├─ components/  SectionTitle, SelectableRow, BackButton, ChoiceChip, JalaliDatePickerDialog
+│     │  │     ├─ components/  SectionTitle, SelectableRow, BackButton, ChoiceChip, JalaliDatePickerDialog, DateField
 │     │  │     ├─ AppNavHost.kt                 صفحه‌ها و مسیر «بازگشت»
 │     │  │     ├─ customers/   CustomersScreen, CustomerRow, CustomerFormScreen, ContactPicker
 │     │  │     ├─ customerdetail/ CustomerDetailScreen, TransactionRow, PromiseSection
 │     │  │     ├─ reminder/    ReminderScreen, ReminderSender
+│     │  │     ├─ invoice/     InvoiceFormScreen, InvoiceLineEditor, SavedItemsScreen, SavedItemPickerDialog
 │     │  │     │   (ui/settings هم ReminderSettings دارد)
 │     │  │     ├─ transactions/  TransactionFormScreen, TransactionLabels
 │     │  │     ├─ settings/    SettingsScreen, PreviewCard, ThemePicker, LanguagePicker
@@ -802,6 +862,7 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
   <li>جهت راست‌به‌چپ کوردی روی اندروید ۸ و ۹ (من جهت را صریحاً در Compose تنظیم می‌کنم تا به ICU گوشی وابسته نباشد، ولی تست نشده).</li>
   <li>نام منبع <code>values-ckb</code> با aapt2 (باید معتبر باشد؛ اگر ساخت خطای «invalid resource directory name» داد، لاگ را بفرست).</li>
   <li>رنگ آیکون‌های نوار وضعیت در همه‌ی تم‌ها، حالت edge-to-edge روی گوشی‌های مختلف، و TalkBack.</li>
+ <li>فاکتور: تعداد فقط عدد صحیح است؛ هنوز خروجی (PNG/PDF) ندارد؛ Migration ۲←۳ و انتخابگر عکس روی گوشی‌های مختلف تست نشده؛ ظاهر فرم بلند فاکتور در راست‌به‌چپ و فونت بزرگ.</li>
 </ul>
 <h3>محدودیت‌های شناخته‌شده</h3>
 <ul>
@@ -814,6 +875,12 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 
 <section id="changelog" data-title="تاریخچه‌ی نسخه‌ها" data-group="مرجع" data-k="changelog version history نسخه تغییرات">
 <h2>تاریخچه‌ی نسخه‌ها</h2>
+<h3>0.6.0 — ۲۲ آذر ۱۴۰۵</h3>
+<ul>
+  <li>فاکتور: ساخت، ویرایش، حذف؛ اقلام، تخفیف، جمع؛ ثبت خودکار بدهی؛ اقلام ذخیره‌شده.</li>
+  <li>اطلاعات و لوگوی کسب‌وکار.</li>
+  <li>پایگاه‌داده نسخه‌ی ۳ با Migration.</li>
+</ul>
 <h3>0.5.1 — ۲۲ آذر ۱۴۰۵</h3>
 <ul>
   <li>اصلاح: قالب متن یادآوری برای هر زبان جدا و پیش‌فرض همان زبان.</li>

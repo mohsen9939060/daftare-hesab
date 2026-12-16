@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.dp
 import ir.daftarehesab.app.R
 import ir.daftarehesab.app.core.format.DigitStyle
 import ir.daftarehesab.app.core.format.MoneyFormatter
+import ir.daftarehesab.app.data.InvoiceRepository
 import ir.daftarehesab.app.data.LedgerRepository
 import ir.daftarehesab.app.data.db.CustomerWithBalance
 import ir.daftarehesab.app.domain.BalanceStatus
@@ -55,7 +56,6 @@ import ir.daftarehesab.app.domain.ValidationError
 import ir.daftarehesab.app.domain.ValidationException
 import ir.daftarehesab.app.reminder.PromiseScheduler
 import ir.daftarehesab.app.ui.components.BackButton
-import ir.daftarehesab.app.ui.components.SectionTitle
 import ir.daftarehesab.app.ui.theme.DaftarTheme
 import kotlin.math.abs
 import kotlinx.coroutines.flow.catch
@@ -75,12 +75,15 @@ private sealed interface DetailState {
 @Composable
 fun CustomerDetailScreen(
     repository: LedgerRepository,
+    invoiceRepository: InvoiceRepository,
     customerId: Long,
     digitStyle: DigitStyle,
     onRecord: (TransactionType) -> Unit,
     onEditTransaction: (Long) -> Unit,
     onEditCustomer: () -> Unit,
     onRemind: () -> Unit,
+    onNewInvoice: () -> Unit,
+    onOpenInvoice: (Long) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -97,6 +100,8 @@ fun CustomerDetailScreen(
     }
     val transactions by transactionFlow.collectAsState(initial = emptyList())
     val statement = remember(transactions) { Statement.build(transactions) }
+    val invoiceFlow = remember(customerId) { invoiceRepository.observeInvoices(customerId).catch { emit(emptyList()) } }
+    val invoices by invoiceFlow.collectAsState(initial = emptyList())
 
     // --- payment promise + notification permission ---
     val context = LocalContext.current
@@ -181,6 +186,14 @@ fun CustomerDetailScreen(
                                         promiseError = null
                                     }
                                 },
+                            )
+                        }
+                        item {
+                            InvoiceSection(
+                                invoices = invoices,
+                                digitStyle = digitStyle,
+                                onNewInvoice = onNewInvoice,
+                                onOpenInvoice = onOpenInvoice,
                             )
                         }
                         if (statement.isEmpty()) {
@@ -326,7 +339,5 @@ private fun Header(
         ) {
             Text(stringResource(R.string.action_edit_customer), style = MaterialTheme.typography.labelLarge)
         }
-
-        SectionTitle(title = stringResource(R.string.statement_title))
     }
 }

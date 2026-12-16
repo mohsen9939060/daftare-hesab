@@ -40,6 +40,11 @@ fun SettingsScreen(
     onReminderTemplateReset: () -> Unit,
     countryCode: String,
     onCountryCodeChange: (String) -> Unit,
+    businessName: String,
+    onBusinessNameChange: (String) -> Unit,
+    businessPhone: String,
+    onBusinessPhoneChange: (String) -> Unit,
+    onOpenSavedItems: () -> Unit,
     onOpenDiagnostics: () -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
@@ -99,6 +104,23 @@ fun SettingsScreen(
                 countryCode = countryCode,
                 onCountryCodeChange = onCountryCodeChange,
             )
+
+            BusinessSettings(
+                name = businessName,
+                onNameChange = onBusinessNameChange,
+                phone = businessPhone,
+                onPhoneChange = onBusinessPhoneChange,
+            )
+
+            OutlinedButton(
+                onClick = onOpenSavedItems,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.action_saved_items),
+                    style = MaterialTheme.typography.labelLarge,
+                )
+            }
 
             OutlinedButton(
                 onClick = onOpenDiagnostics,

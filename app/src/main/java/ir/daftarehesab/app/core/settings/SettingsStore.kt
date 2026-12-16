@@ -38,6 +38,20 @@ class SettingsStore(context: Context) {
         }.apply()
     }
 
+    /** Business name printed on invoices. */
+    var businessName: String
+        get() = prefs.getString(KEY_BUSINESS_NAME, null).orEmpty()
+        set(value) {
+            prefs.edit().putString(KEY_BUSINESS_NAME, value.take(MAX_BUSINESS_TEXT)).apply()
+        }
+
+    /** Business phone number printed on invoices. */
+    var businessPhone: String
+        get() = prefs.getString(KEY_BUSINESS_PHONE, null).orEmpty()
+        set(value) {
+            prefs.edit().putString(KEY_BUSINESS_PHONE, value.take(MAX_BUSINESS_TEXT)).apply()
+        }
+
     /** Country calling code (digits, without "+") added to local numbers that start with 0, for WhatsApp. */
     var countryCode: String
         get() = prefs.getString(KEY_COUNTRY_CODE, null) ?: DEFAULT_COUNTRY_CODE
@@ -55,6 +69,9 @@ class SettingsStore(context: Context) {
 
     companion object {
         const val DEFAULT_COUNTRY_CODE = "98"
+        const val MAX_BUSINESS_TEXT = 80
+        private const val KEY_BUSINESS_NAME = "business_name"
+        private const val KEY_BUSINESS_PHONE = "business_phone"
         private const val FILE_NAME = "daftar_settings"
         private const val KEY_THEME = "theme_id"
         private const val KEY_REMINDER_TEMPLATE_PREFIX = "reminder_template_"

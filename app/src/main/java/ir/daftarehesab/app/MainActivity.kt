@@ -13,6 +13,7 @@ import androidx.compose.runtime.setValue
 import ir.daftarehesab.app.core.locale.AppLanguage
 import ir.daftarehesab.app.core.locale.layoutDirection
 import ir.daftarehesab.app.core.settings.SettingsStore
+import ir.daftarehesab.app.data.InvoiceRepository
 import ir.daftarehesab.app.data.LedgerRepository
 import ir.daftarehesab.app.data.db.AppDatabase
 import ir.daftarehesab.app.reminder.PromiseScheduler
@@ -32,7 +33,9 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         val settings = SettingsStore(this)
-        val repository = LedgerRepository(AppDatabase.get(this))
+        val database = AppDatabase.get(this)
+        val repository = LedgerRepository(database)
+        val invoiceRepository = InvoiceRepository(database)
         val initialTheme = settings.themeId ?: defaultThemeForSystem()
         // The language is applied by AppCompat before onCreate, so resources already match it.
         val language = AppLanguage.fromLocale(resources.configuration.locales[0])
@@ -50,6 +53,7 @@ class MainActivity : AppCompatActivity() {
             DaftarTheme(themeId = themeId, layoutDirection = language.layoutDirection) {
                 AppNavHost(
                     repository = repository,
+                    invoiceRepository = invoiceRepository,
                     settings = settings,
                     initialCustomerId = openCustomerId,
                     selectedTheme = themeId,

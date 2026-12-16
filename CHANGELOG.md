@@ -2,6 +2,18 @@
 
 Format: [SemVer](https://semver.org/). Newest first.
 
+## 0.6.0 - 2026-12-13
+### Added
+- Invoices per customer: items (name, quantity, unit price), discount, date, note, live totals; create, edit and delete. Invoice numbers run 1, 2, 3 ...
+- Optional "record the total as the customer's debt": a purchase with the invoice total is added to the statement and kept in step when the invoice is edited or deleted.
+- Saved items list (name + usual price) with a picker inside the invoice form and a management screen in Settings.
+- Business information in Settings: name, phone and logo (chosen with the system photo picker, shrunk and kept only inside the app).
+- Reusable DateField component (also used by the transaction form).
+- Internal check now covers invoices and saved items (12 rows).
+
+### Changed
+- Database version 3 with a real migration (invoices, invoice_items, saved_items); existing data is kept.
+
 ## 0.5.1 - 2026-12-13
 ### Fixed
 - The reminder message template in Settings always showed English after switching language, and editing it changed every language. Each language now has its own template, and the text shown follows the current language (its default text until you edit it).
