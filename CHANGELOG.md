@@ -2,6 +2,11 @@
 
 Format: [SemVer](https://semver.org/). Newest first.
 
+## 0.7.1 - 2026-12-16
+### Fixed
+- Choosing a logo always failed with "Could not read the picture" (any JPEG/PNG). The size-reading step returns no bitmap by design and the code treated that as an error.
+- Logos from camera photos are now turned upright using the EXIF orientation (they would have appeared sideways or upside down).
+
 ## 0.7.0 - 2026-12-16
 ### Added
 - Invoice preview: the invoice page exactly as it will be sent (A5), with business name, phone, logo, items table, discount, total, note and the small "made with" badge.

@@ -3,6 +3,8 @@ package ir.daftarehesab.app.core.image
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.Matrix
+import android.media.ExifInterface
 import android.net.Uri
 import java.io.File
 import java.io.IOException
@@ -11,12 +13,35 @@ import kotlin.math.roundToInt
 
 /**
  * Keeps the business logo as one small PNG inside the app's private storage. The picked photo is
- * shrunk (longest side 512 px) so invoices stay light, and nothing else on the phone is touched.
+ * rotated as its camera recorded (EXIF), shrunk (longest side 512 px) so invoices stay light, and
+ * nothing else on the phone is touched.
  */
 object LogoStore {
 
     private const val FILE_NAME = "business_logo.png"
-    private const val MAX_SIDE = 512
+    const val MAX_SIDE = 512
+
+    /** How a camera photo must be turned to look upright. [mirror] is applied after the rotation. */
+    data class Orientation(val degrees: Int, val mirror: Boolean)
+
+    /** Largest power-of-two shrink that still leaves the picture at least [maxSide] pixels on its longest side. */
+    fun sampleSize(width: Int, height: Int, maxSide: Int = MAX_SIDE * 2): Int {
+        var sample = 1
+        while (max(width, height) / (sample * 2) >= maxSide) sample *= 2
+        return sample
+    }
+
+    /** Translates the EXIF orientation number (1..8) into a rotation and an optional mirror. */
+    fun orientationOf(exif: Int): Orientation = when (exif) {
+        2 -> Orientation(0, mirror = true)
+        3 -> Orientation(180, mirror = false)
+        4 -> Orientation(180, mirror = true)
+        5 -> Orientation(90, mirror = true)
+        6 -> Orientation(90, mirror = false)
+        7 -> Orientation(270, mirror = true)
+        8 -> Orientation(270, mirror = false)
+        else -> Orientation(0, mirror = false)
+    }
 
     fun file(context: Context): File = File(context.filesDir, FILE_NAME)
 
@@ -33,25 +58,45 @@ object LogoStore {
     fun import(context: Context, uri: Uri): Boolean {
         return try {
             val resolver = context.contentResolver
+
+            // Step 1: read only the size. With inJustDecodeBounds the decoder returns NO bitmap by design,
+            // so its return value must not be used to judge success; the size in `bounds` is the result.
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) } ?: return false
+            val sizeStream = resolver.openInputStream(uri) ?: return false
+            sizeStream.use { BitmapFactory.decodeStream(it, null, bounds) }
             if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return false
 
-            var sample = 1
-            while (max(bounds.outWidth, bounds.outHeight) / sample > MAX_SIDE * 2) sample *= 2
-            val options = BitmapFactory.Options().apply { inSampleSize = sample }
+            // Step 2: read the camera's orientation (not every format has one).
+            val exif = try {
+                resolver.openInputStream(uri)?.use { ExifInterface(it).getAttributeInt(ExifInterface.TAG_ORIENTATION, 1) } ?: 1
+            } catch (e: IOException) {
+                1
+            }
+
+            // Step 3: decode a reduced copy.
+            val options = BitmapFactory.Options().apply { inSampleSize = sampleSize(bounds.outWidth, bounds.outHeight) }
             val decoded = resolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) } ?: return false
 
-            val scale = MAX_SIDE / max(decoded.width, decoded.height).toFloat()
+            // Step 4: turn it upright, then shrink to the logo size.
+            val orientation = orientationOf(exif)
+            val upright = if (orientation.degrees != 0 || orientation.mirror) {
+                val matrix = Matrix()
+                if (orientation.degrees != 0) matrix.postRotate(orientation.degrees.toFloat())
+                if (orientation.mirror) matrix.postScale(-1f, 1f)
+                Bitmap.createBitmap(decoded, 0, 0, decoded.width, decoded.height, matrix, true)
+            } else {
+                decoded
+            }
+            val scale = MAX_SIDE / max(upright.width, upright.height).toFloat()
             val bitmap = if (scale < 1f) {
                 Bitmap.createScaledBitmap(
-                    decoded,
-                    (decoded.width * scale).roundToInt().coerceAtLeast(1),
-                    (decoded.height * scale).roundToInt().coerceAtLeast(1),
+                    upright,
+                    (upright.width * scale).roundToInt().coerceAtLeast(1),
+                    (upright.height * scale).roundToInt().coerceAtLeast(1),
                     true,
                 )
             } else {
-                decoded
+                upright
             }
 
             val target = file(context)
@@ -62,6 +107,8 @@ object LogoStore {
         } catch (e: IOException) {
             false
         } catch (e: SecurityException) {
+            false
+        } catch (e: IllegalArgumentException) {
             false
         } catch (e: OutOfMemoryError) {
             false
