@@ -6,7 +6,15 @@ import ir.daftarehesab.app.R
 import ir.daftarehesab.app.core.date.JalaliDate
 import ir.daftarehesab.app.data.LedgerRepository
 import ir.daftarehesab.app.data.db.AppDatabase
+import ir.daftarehesab.app.core.locale.AppLanguage
 import ir.daftarehesab.app.data.InvoiceInput
+import ir.daftarehesab.app.data.InvoiceWithItems
+import ir.daftarehesab.app.data.db.InvoiceEntity
+import ir.daftarehesab.app.data.db.InvoiceItemEntity
+import ir.daftarehesab.app.export.InvoiceDocumentBuilder
+import ir.daftarehesab.app.export.InvoiceRenderer
+import java.io.ByteArrayOutputStream
+import android.graphics.Bitmap
 import ir.daftarehesab.app.data.InvoiceRepository
 import ir.daftarehesab.app.domain.BalanceStatus
 import ir.daftarehesab.app.domain.InvoiceError
@@ -191,6 +199,23 @@ object DatabaseSelfTest {
             }
         } finally {
             db.close()
+        }
+
+        results += step(R.string.check_export) {
+            val sample = InvoiceWithItems(
+                InvoiceEntity(id = 1, customerId = 1, number = 7, dateEpochDay = DAY, discount = 20_000, note = "n", transactionId = null, createdAt = 0),
+                (1..30).map { InvoiceItemEntity(id = it.toLong(), invoiceId = 1, position = it, name = "Item $it", quantity = it.toLong(), unitPrice = 10_000L * it) },
+            )
+            val language = AppLanguage.fromLocale(context.resources.configuration.locales[0])
+            val document = InvoiceDocumentBuilder.build(context, sample, "Customer", "Shop", "09120000000", null, language)
+            val renderer = InvoiceRenderer(context, document)
+            val bitmap = renderer.renderPng(1f)
+            check(bitmap.width == 420 && bitmap.height > 300) { "image size was ${bitmap.width}x${bitmap.height}" }
+            val png = ByteArrayOutputStream().also { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }.toByteArray()
+            bitmap.recycle()
+            check(png.size > 1000 && png[0] == 0x89.toByte() && png[1] == 'P'.code.toByte()) { "PNG data is not valid" }
+            val pdf = ByteArrayOutputStream().also { renderer.renderPdf(it) }.toByteArray()
+            check(pdf.size > 1000 && String(pdf, 0, 5, Charsets.ISO_8859_1) == "%PDF-") { "PDF data is not valid" }
         }
 
         results += step(R.string.check_real_db) {

@@ -2,6 +2,17 @@
 
 Format: [SemVer](https://semver.org/). Newest first.
 
+## 0.7.0 - 2026-12-16
+### Added
+- Invoice preview: the invoice page exactly as it will be sent (A5), with business name, phone, logo, items table, discount, total, note and the small "made with" badge.
+- Export as PNG (image) and PDF (A5 pages, long invoices continue on the next page) and share through the system share sheet (WhatsApp, Telegram, messages, mail, "save to files").
+- "Save and preview / send" button in the invoice form and a "Preview and send" button on every invoice in the customer page.
+- Internal check now builds a sample invoice image and PDF on the phone (13 rows).
+
+## 0.6.1 - 2026-12-16
+### Fixed
+- InvoiceTest `totalOverTheLimitIsRejectedWithoutOverflow` built an invoice line with a 15-digit unit price, which the app (correctly) rejects as an invalid price before checking the total. The test now uses a valid 12-digit price with quantity 600. No app behavior changed.
+
 ## 0.6.0 - 2026-12-13
 ### Added
 - Invoices per customer: items (name, quantity, unit price), discount, date, note, live totals; create, edit and delete. Invoice numbers run 1, 2, 3 ...

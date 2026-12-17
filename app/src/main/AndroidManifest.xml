@@ -23,6 +23,17 @@
             </intent-filter>
         </activity>
 
+        <!-- Shares exported invoices (PNG/PDF) with other apps through a temporary permission. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
         <!-- Lets AppCompat remember the chosen app language on Android 8-12. -->
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"

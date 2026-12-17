@@ -229,6 +229,29 @@
     <string name="check_invoice">Create an invoice and record the debt</string>
     <string name="check_saved_items">Saved items</string>
 
+    <string name="invoice_doc_title">Invoice</string>
+    <string name="invoice_doc_number">No.: %1$s</string>
+    <string name="invoice_doc_date">Date: %1$s</string>
+    <string name="invoice_doc_phone">Phone: %1$s</string>
+    <string name="invoice_doc_note">Note: %1$s</string>
+    <string name="invoice_badge">Made with Daftar-e Hesab</string>
+    <string name="col_row">No.</string>
+    <string name="col_item">Item</string>
+    <string name="col_qty">Qty</string>
+    <string name="col_price">Unit price (Toman)</string>
+    <string name="col_total">Total (Toman)</string>
+    <string name="invoice_share_title">Send invoice</string>
+    <string name="invoice_preview_title">Invoice preview</string>
+    <string name="invoice_preview_cd">Preview of the invoice page</string>
+    <string name="invoice_rendering">Creating the invoice…</string>
+    <string name="invoice_render_failed">Could not create the invoice.</string>
+    <string name="invoice_share_failed">No app was found to send it.</string>
+    <string name="action_share_image">Send as image (WhatsApp, Telegram, ...)</string>
+    <string name="action_share_pdf">Send as PDF</string>
+    <string name="action_save_and_send">Save and preview / send</string>
+    <string name="action_preview_send">Preview and send</string>
+    <string name="check_export">Create invoice image and PDF</string>
+
     <string-array name="jalali_months">
         <item>Farvardin</item>
         <item>Ordibehesht</item>

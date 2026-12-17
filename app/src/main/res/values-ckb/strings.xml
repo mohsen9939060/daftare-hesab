@@ -229,6 +229,29 @@
     <string name="check_invoice">دروستکردنی فاکتۆر و تۆمارکردنی قەرز</string>
     <string name="check_saved_items">کاڵا پاشەکەوتکراوەکان</string>
 
+    <string name="invoice_doc_title">فاکتۆر</string>
+    <string name="invoice_doc_number">ژمارە: %1$s</string>
+    <string name="invoice_doc_date">بەروار: %1$s</string>
+    <string name="invoice_doc_phone">تەلەفۆن: %1$s</string>
+    <string name="invoice_doc_note">تێبینی: %1$s</string>
+    <string name="invoice_badge">دروستکراو بە «دەفتەری حیساب»</string>
+    <string name="col_row">ڕیز</string>
+    <string name="col_item">کاڵا</string>
+    <string name="col_qty">ژمارە</string>
+    <string name="col_price">نرخی یەکە (تمەن)</string>
+    <string name="col_total">کۆ (تمەن)</string>
+    <string name="invoice_share_title">ناردنی فاکتۆر</string>
+    <string name="invoice_preview_title">پێشبینینی فاکتۆر</string>
+    <string name="invoice_preview_cd">پێشبینینی لاپەڕەی فاکتۆر</string>
+    <string name="invoice_rendering">فاکتۆرەکە دروست دەکرێت…</string>
+    <string name="invoice_render_failed">دروستکردنی فاکتۆر نەکرا.</string>
+    <string name="invoice_share_failed">هیچ بەرنامەیەک بۆ ناردن نەدۆزرایەوە.</string>
+    <string name="action_share_image">ناردن وەک وێنە (واتسئاپ، تێلێگرام، ...)</string>
+    <string name="action_share_pdf">ناردن وەک PDF</string>
+    <string name="action_save_and_send">پاشەکەوت و پێشبینین / ناردن</string>
+    <string name="action_preview_send">پێشبینین و ناردن</string>
+    <string name="check_export">دروستکردنی وێنە و PDFی فاکتۆر</string>
+
     <string-array name="jalali_months">
         <item>خاکەلێوە</item>
         <item>گوڵان</item>

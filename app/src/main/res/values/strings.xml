@@ -230,6 +230,29 @@
     <string name="check_invoice">ساخت فاکتور و ثبت بدهی</string>
     <string name="check_saved_items">اقلام ذخیره‌شده</string>
 
+    <string name="invoice_doc_title">فاکتور</string>
+    <string name="invoice_doc_number">شماره: %1$s</string>
+    <string name="invoice_doc_date">تاریخ: %1$s</string>
+    <string name="invoice_doc_phone">تلفن: %1$s</string>
+    <string name="invoice_doc_note">توضیح: %1$s</string>
+    <string name="invoice_badge">ساخته‌شده با «دفتر حساب»</string>
+    <string name="col_row">ردیف</string>
+    <string name="col_item">شرح کالا</string>
+    <string name="col_qty">تعداد</string>
+    <string name="col_price">قیمت واحد (تومان)</string>
+    <string name="col_total">جمع (تومان)</string>
+    <string name="invoice_share_title">ارسال فاکتور</string>
+    <string name="invoice_preview_title">پیش‌نمایش فاکتور</string>
+    <string name="invoice_preview_cd">پیش‌نمایش صفحه‌ی فاکتور</string>
+    <string name="invoice_rendering">در حال ساخت فاکتور…</string>
+    <string name="invoice_render_failed">ساخت فاکتور ممکن نشد.</string>
+    <string name="invoice_share_failed">برنامه‌ای برای ارسال پیدا نشد.</string>
+    <string name="action_share_image">ارسال به‌صورت تصویر (واتساپ، تلگرام، ...)</string>
+    <string name="action_share_pdf">ارسال به‌صورت PDF</string>
+    <string name="action_save_and_send">ذخیره و پیش‌نمایش / ارسال</string>
+    <string name="action_preview_send">پیش‌نمایش و ارسال</string>
+    <string name="check_export">ساخت تصویر و PDF فاکتور</string>
+
     <string-array name="jalali_months">
         <item>فروردین</item>
         <item>اردیبهشت</item>

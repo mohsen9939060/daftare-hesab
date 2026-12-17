@@ -84,6 +84,7 @@ fun CustomerDetailScreen(
     onRemind: () -> Unit,
     onNewInvoice: () -> Unit,
     onOpenInvoice: (Long) -> Unit,
+    onShareInvoice: (Long) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -194,6 +195,7 @@ fun CustomerDetailScreen(
                                 digitStyle = digitStyle,
                                 onNewInvoice = onNewInvoice,
                                 onOpenInvoice = onOpenInvoice,
+                                onShareInvoice = onShareInvoice,
                             )
                         }
                         if (statement.isEmpty()) {

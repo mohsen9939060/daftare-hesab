@@ -78,7 +78,7 @@ fun InvoiceFormScreen(
     customerId: Long,
     invoiceId: Long?,
     digitStyle: DigitStyle,
-    onDone: () -> Unit,
+    onDone: (previewInvoiceId: Long?) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -142,7 +142,7 @@ fun InvoiceFormScreen(
         saveFailed = false
     }
 
-    fun save() {
+    fun save(openPreview: Boolean) {
         if (saving) return
         clearProblems()
         val parsed = InvoiceDraftParser.parse(lines, discountText)
@@ -158,12 +158,12 @@ fun InvoiceFormScreen(
         saving = true
         scope.launch {
             try {
-                val result = if (invoiceId == null) {
-                    invoices.createInvoice(input, debtNote).map { }
+                val result: Result<Long> = if (invoiceId == null) {
+                    invoices.createInvoice(input, debtNote)
                 } else {
-                    invoices.updateInvoice(invoiceId, input, debtNote)
+                    invoices.updateInvoice(invoiceId, input, debtNote).map { invoiceId }
                 }
-                result.onSuccess { onDone() }.onFailure { e ->
+                result.onSuccess { id -> onDone(if (openPreview) id else null) }.onFailure { e ->
                     when (e) {
                         is InvoiceException -> problem = e
                         is ValidationException -> validationError = e.error
@@ -353,10 +353,15 @@ fun InvoiceFormScreen(
                 }
 
                 Button(
-                    onClick = { save() },
+                    onClick = { save(openPreview = false) },
                     enabled = !saving,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp),
                 ) { Text(stringResource(R.string.action_save), style = MaterialTheme.typography.labelLarge) }
+                OutlinedButton(
+                    onClick = { save(openPreview = true) },
+                    enabled = !saving,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                ) { Text(stringResource(R.string.action_save_and_send), style = MaterialTheme.typography.labelLarge) }
 
                 if (isEdit) {
                     OutlinedButton(
@@ -399,7 +404,7 @@ fun InvoiceFormScreen(
                         scope.launch {
                             try {
                                 invoices.deleteInvoice(invoiceId)
-                                onDone()
+                                onDone(null)
                             } catch (e: CancellationException) {
                                 throw e
                             } catch (e: Exception) {

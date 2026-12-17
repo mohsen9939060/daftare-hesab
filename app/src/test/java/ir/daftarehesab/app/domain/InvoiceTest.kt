@@ -61,6 +61,7 @@ class InvoiceTest {
 
     @Test
     fun totalOverTheLimitIsRejectedWithoutOverflow() {
+        // One line is allowed (600 x 999,999,999,999 is about 6e14), but two of them pass the 15-digit total limit.
         val big = InvoiceLine("A", 600, 999_999_999_999L)
         val result = InvoiceMath.validate(listOf(big, big, big), 0)
         assertEquals(InvoiceError.TOTAL_TOO_LARGE, result?.error)

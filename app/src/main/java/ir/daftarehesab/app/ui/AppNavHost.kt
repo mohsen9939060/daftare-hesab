@@ -20,6 +20,7 @@ import ir.daftarehesab.app.ui.customers.CustomerFormScreen
 import ir.daftarehesab.app.ui.customers.CustomersScreen
 import ir.daftarehesab.app.ui.diagnostics.DiagnosticsScreen
 import ir.daftarehesab.app.ui.invoice.InvoiceFormScreen
+import ir.daftarehesab.app.ui.invoice.InvoicePreviewScreen
 import ir.daftarehesab.app.ui.invoice.SavedItemsScreen
 import ir.daftarehesab.app.ui.reminder.ReminderScreen
 import ir.daftarehesab.app.ui.settings.SettingsScreen
@@ -27,11 +28,11 @@ import ir.daftarehesab.app.ui.theme.ThemeId
 import ir.daftarehesab.app.ui.transactions.TransactionFormScreen
 
 /** The screens of the app. */
-private enum class Screen { CUSTOMERS, CUSTOMER_DETAIL, CUSTOMER_FORM, TRANSACTION_FORM, REMINDER, INVOICE_FORM, SAVED_ITEMS, SETTINGS, DIAGNOSTICS }
+private enum class Screen { CUSTOMERS, CUSTOMER_DETAIL, CUSTOMER_FORM, TRANSACTION_FORM, REMINDER, INVOICE_FORM, INVOICE_PREVIEW, SAVED_ITEMS, SETTINGS, DIAGNOSTICS }
 
 /**
  * Decides which screen is visible and where "Back" goes:
- * form/detail -> customers, transaction form, reminder and invoice form -> detail, settings -> customers, saved items and check -> settings.
+ * form/detail -> customers, transaction form, reminder, invoice form and invoice preview -> detail, settings -> customers, saved items and check -> settings.
  * (A navigation library will be added when the screen graph outgrows this.)
  */
 @Composable
@@ -115,6 +116,10 @@ fun AppNavHost(
                     editingInvoiceId = id
                     screen = Screen.INVOICE_FORM
                 },
+                onShareInvoice = { id ->
+                    editingInvoiceId = id
+                    screen = Screen.INVOICE_PREVIEW
+                },
                 onBack = { screen = Screen.CUSTOMERS },
             )
         }
@@ -128,9 +133,34 @@ fun AppNavHost(
                 customerId = customerId,
                 invoiceId = editingInvoiceId,
                 digitStyle = language.digitStyle,
-                onDone = { screen = Screen.CUSTOMER_DETAIL },
+                onDone = { previewId ->
+                    if (previewId != null) {
+                        editingInvoiceId = previewId
+                        screen = Screen.INVOICE_PREVIEW
+                    } else {
+                        screen = Screen.CUSTOMER_DETAIL
+                    }
+                },
                 onBack = { screen = Screen.CUSTOMER_DETAIL },
             )
+        }
+
+        Screen.INVOICE_PREVIEW -> {
+            val previewId = editingInvoiceId
+            if (customerId == null || previewId == null) {
+                LaunchedEffect(Unit) { screen = Screen.CUSTOMERS }
+            } else {
+                InvoicePreviewScreen(
+                    invoices = invoiceRepository,
+                    ledger = repository,
+                    customerId = customerId,
+                    invoiceId = previewId,
+                    businessName = businessName,
+                    businessPhone = businessPhone,
+                    language = language,
+                    onBack = { screen = Screen.CUSTOMER_DETAIL },
+                )
+            }
         }
 
         Screen.SAVED_ITEMS -> SavedItemsScreen(
