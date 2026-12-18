@@ -2,6 +2,12 @@
 
 Format: [SemVer](https://semver.org/). Newest first.
 
+## 0.8.0 - 2026-12-16
+### Added
+- Reports screen (button on the customers screen): total receivables with the number of debtors (and the credit customers hold), sales and receipts of a day / week (Saturday-Friday) / Persian month with previous/next navigation, receipts split by payment method, the change in total debts, a bar chart of the last 12 months of sales, and the 10 biggest debtors (tap to open the customer).
+- All figures update live when transactions change. No database change.
+- Internal check covers the report queries (14 rows).
+
 ## 0.7.1 - 2026-12-16
 ### Fixed
 - Choosing a logo always failed with "Could not read the picture" (any JPEG/PNG). The size-reading step returns no bitmap by design and the code treated that as an error.

@@ -67,6 +67,30 @@ interface TransactionDao {
     @Query("SELECT COUNT(*) FROM transactions WHERE customerId = :customerId")
     suspend fun countForCustomer(customerId: Long): Int
 
+    /** Totals of sales and receipts between two days (both inclusive); always one row, zeros if nothing was recorded. */
+    @Query(
+        "SELECT COALESCE(SUM(CASE WHEN type = 'PURCHASE' THEN amount ELSE 0 END), 0) AS purchases, " +
+            "COALESCE(SUM(CASE WHEN type = 'PAYMENT' THEN amount ELSE 0 END), 0) AS payments, " +
+            "COALESCE(SUM(CASE WHEN type = 'PURCHASE' THEN 1 ELSE 0 END), 0) AS purchaseCount, " +
+            "COALESCE(SUM(CASE WHEN type = 'PAYMENT' THEN 1 ELSE 0 END), 0) AS paymentCount " +
+            "FROM transactions WHERE dateEpochDay BETWEEN :fromDay AND :toDay",
+    )
+    fun observePeriodTotals(fromDay: Long, toDay: Long): Flow<PeriodTotals>
+
+    /** Receipts grouped by payment method. */
+    @Query(
+        "SELECT paymentMethod AS method, COALESCE(SUM(amount), 0) AS total FROM transactions " +
+            "WHERE type = 'PAYMENT' AND dateEpochDay BETWEEN :fromDay AND :toDay GROUP BY paymentMethod",
+    )
+    fun observePaymentsByMethod(fromDay: Long, toDay: Long): Flow<List<MethodTotal>>
+
+    /** Sales per day, used to build the monthly chart. */
+    @Query(
+        "SELECT dateEpochDay AS day, SUM(amount) AS total FROM transactions " +
+            "WHERE type = 'PURCHASE' AND dateEpochDay BETWEEN :fromDay AND :toDay GROUP BY dateEpochDay",
+    )
+    fun observePurchaseDaySums(fromDay: Long, toDay: Long): Flow<List<DaySum>>
+
     /** Newest first; entries of the same day are ordered by insertion. */
     @Query("SELECT * FROM transactions WHERE customerId = :customerId ORDER BY dateEpochDay DESC, id DESC")
     fun observeForCustomer(customerId: Long): Flow<List<TransactionEntity>>

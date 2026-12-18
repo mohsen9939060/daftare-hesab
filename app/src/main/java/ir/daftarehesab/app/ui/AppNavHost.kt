@@ -23,16 +23,17 @@ import ir.daftarehesab.app.ui.invoice.InvoiceFormScreen
 import ir.daftarehesab.app.ui.invoice.InvoicePreviewScreen
 import ir.daftarehesab.app.ui.invoice.SavedItemsScreen
 import ir.daftarehesab.app.ui.reminder.ReminderScreen
+import ir.daftarehesab.app.ui.reports.ReportsScreen
 import ir.daftarehesab.app.ui.settings.SettingsScreen
 import ir.daftarehesab.app.ui.theme.ThemeId
 import ir.daftarehesab.app.ui.transactions.TransactionFormScreen
 
 /** The screens of the app. */
-private enum class Screen { CUSTOMERS, CUSTOMER_DETAIL, CUSTOMER_FORM, TRANSACTION_FORM, REMINDER, INVOICE_FORM, INVOICE_PREVIEW, SAVED_ITEMS, SETTINGS, DIAGNOSTICS }
+private enum class Screen { CUSTOMERS, CUSTOMER_DETAIL, CUSTOMER_FORM, TRANSACTION_FORM, REMINDER, INVOICE_FORM, INVOICE_PREVIEW, SAVED_ITEMS, REPORTS, SETTINGS, DIAGNOSTICS }
 
 /**
  * Decides which screen is visible and where "Back" goes:
- * form/detail -> customers, transaction form, reminder, invoice form and invoice preview -> detail, settings -> customers, saved items and check -> settings.
+ * form/detail -> customers, transaction form, reminder, invoice form and invoice preview -> detail, settings and reports -> customers, saved items and check -> settings.
  * (A navigation library will be added when the screen graph outgrows this.)
  */
 @Composable
@@ -83,6 +84,7 @@ fun AppNavHost(
                 selectedCustomerId = id
                 screen = Screen.CUSTOMER_DETAIL
             },
+            onOpenReports = { screen = Screen.REPORTS },
             onOpenSettings = { screen = Screen.SETTINGS },
         )
 
@@ -162,6 +164,16 @@ fun AppNavHost(
                 )
             }
         }
+
+        Screen.REPORTS -> ReportsScreen(
+            repository = repository,
+            digitStyle = language.digitStyle,
+            onOpenCustomer = { id ->
+                selectedCustomerId = id
+                screen = Screen.CUSTOMER_DETAIL
+            },
+            onBack = { screen = Screen.CUSTOMERS },
+        )
 
         Screen.SAVED_ITEMS -> SavedItemsScreen(
             invoices = invoiceRepository,

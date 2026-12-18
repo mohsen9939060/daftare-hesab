@@ -62,3 +62,17 @@ data class CustomerWithBalance(
     /** Epoch day of the promised payment date, or null. */
     val promiseDateEpochDay: Long?,
 )
+
+/** Money recorded between two days: purchases (sales) and payments (receipts) with how many of each. */
+data class PeriodTotals(
+    val purchases: Long,
+    val payments: Long,
+    val purchaseCount: Int,
+    val paymentCount: Int,
+)
+
+/** Payments of one method (cash, card, cheque) in a period. */
+data class MethodTotal(val method: PaymentMethod?, val total: Long)
+
+/** Sum of the purchases of one day (days without purchases are simply missing). */
+data class DaySum(val day: Long, val total: Long)

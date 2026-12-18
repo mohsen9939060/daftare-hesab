@@ -3,6 +3,9 @@ package ir.daftarehesab.app.data
 import ir.daftarehesab.app.data.db.AppDatabase
 import ir.daftarehesab.app.data.db.CustomerEntity
 import ir.daftarehesab.app.data.db.CustomerWithBalance
+import ir.daftarehesab.app.data.db.DaySum
+import ir.daftarehesab.app.data.db.MethodTotal
+import ir.daftarehesab.app.data.db.PeriodTotals
 import ir.daftarehesab.app.data.db.TransactionEntity
 import ir.daftarehesab.app.domain.LedgerValidator
 import ir.daftarehesab.app.domain.PaymentMethod
@@ -123,6 +126,17 @@ class LedgerRepository(
     suspend fun deleteTransaction(id: Long) {
         db.transactionDao().getById(id)?.let { db.transactionDao().delete(it) }
     }
+
+    // ---- reports ----
+
+    fun observePeriodTotals(fromDay: Long, toDay: Long): Flow<PeriodTotals> =
+        db.transactionDao().observePeriodTotals(fromDay, toDay)
+
+    fun observePaymentsByMethod(fromDay: Long, toDay: Long): Flow<List<MethodTotal>> =
+        db.transactionDao().observePaymentsByMethod(fromDay, toDay)
+
+    fun observePurchaseDaySums(fromDay: Long, toDay: Long): Flow<List<DaySum>> =
+        db.transactionDao().observePurchaseDaySums(fromDay, toDay)
 
     fun observeCustomer(id: Long): Flow<CustomerWithBalance?> = db.customerDao().observeWithBalance(id)
 

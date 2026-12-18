@@ -7,6 +7,9 @@ import ir.daftarehesab.app.core.date.JalaliDate
 import ir.daftarehesab.app.data.LedgerRepository
 import ir.daftarehesab.app.data.db.AppDatabase
 import ir.daftarehesab.app.core.locale.AppLanguage
+import ir.daftarehesab.app.data.db.DaySum
+import ir.daftarehesab.app.data.db.PeriodTotals
+import kotlinx.coroutines.flow.first
 import ir.daftarehesab.app.data.InvoiceInput
 import ir.daftarehesab.app.data.InvoiceWithItems
 import ir.daftarehesab.app.data.db.InvoiceEntity
@@ -163,6 +166,26 @@ object DatabaseSelfTest {
                 check(invoices.updateSavedItem(other, "USB cable", 10).isFailure) { "duplicate name was accepted" }
                 invoices.deleteSavedItem(other)
                 check(db.savedItemDao().getById(other) == null) { "saved item was not deleted" }
+            }
+
+            results += step(R.string.check_reports) {
+                val id = repo.addCustomer("Customer H").getOrThrow()
+                val d = JalaliDate(1405, 9, 10).toEpochDay()
+                repo.addTransaction(id, TransactionType.PURCHASE, 1_000, d).getOrThrow()
+                repo.addTransaction(id, TransactionType.PURCHASE, 500, d + 1).getOrThrow()
+                repo.addTransaction(id, TransactionType.PAYMENT, 300, d + 1, PaymentMethod.CASH).getOrThrow()
+                repo.addTransaction(id, TransactionType.PAYMENT, 200, d + 2, PaymentMethod.CARD).getOrThrow()
+                val dao = db.transactionDao()
+                val two = dao.observePeriodTotals(d, d + 1).first()
+                check(two == PeriodTotals(1_500, 300, 2, 1)) { "two-day totals were $two" }
+                val all = dao.observePeriodTotals(d, d + 5).first()
+                check(all == PeriodTotals(1_500, 500, 2, 2)) { "six-day totals were $all" }
+                val empty = dao.observePeriodTotals(d + 100, d + 101).first()
+                check(empty == PeriodTotals(0, 0, 0, 0)) { "empty period was $empty" }
+                val methods = dao.observePaymentsByMethod(d, d + 5).first().associate { it.method to it.total }
+                check(methods == mapOf(PaymentMethod.CASH to 300L, PaymentMethod.CARD to 200L)) { "methods were $methods" }
+                val days = dao.observePurchaseDaySums(d, d + 5).first().sortedBy { it.day }
+                check(days == listOf(DaySum(d, 1_000), DaySum(d + 1, 500))) { "day sums were $days" }
             }
 
             results += step(R.string.check_cascade) {

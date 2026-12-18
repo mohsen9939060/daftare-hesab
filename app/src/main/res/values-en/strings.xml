@@ -252,6 +252,35 @@
     <string name="action_preview_send">Preview and send</string>
     <string name="check_export">Create invoice image and PDF</string>
 
+    <string name="action_reports">Reports</string>
+    <string name="reports_title">Reports</string>
+    <string name="report_receivable_title">Total receivables</string>
+    <string name="report_debtor_count">%1$s customers owe you</string>
+    <string name="report_credit_total">Credit customers hold with you: %1$s</string>
+    <string name="report_section_period">Period report</string>
+    <string name="report_period_day">Daily</string>
+    <string name="report_period_week">Weekly</string>
+    <string name="report_period_month">Monthly</string>
+    <string name="report_prev">Previous</string>
+    <string name="report_next">Next</string>
+    <string name="report_range_week">%1$s to %2$s</string>
+    <string name="report_month_label">%1$s %2$s</string>
+    <string name="report_sales">Sales (recorded purchases)</string>
+    <string name="report_received">Received (payments)</string>
+    <string name="report_count">%1$s entries</string>
+    <string name="report_by_method">Received by payment method</string>
+    <string name="report_method_other">Other</string>
+    <string name="report_net_up">Total debts grew by %1$s</string>
+    <string name="report_net_down">Total debts fell by %1$s</string>
+    <string name="report_net_same">Total debts did not change</string>
+    <string name="report_empty_period">Nothing was recorded in this period.</string>
+    <string name="report_chart_title">Monthly sales (last 12 months)</string>
+    <string name="report_chart_selected">%1$s %2$s: %3$s</string>
+    <string name="report_chart_empty">No sales were recorded in the last 12 months.</string>
+    <string name="report_top_title">Top 10 debtors</string>
+    <string name="report_top_empty">No customer owes you anything.</string>
+    <string name="check_reports">Reports (sales and receipts totals)</string>
+
     <string-array name="jalali_months">
         <item>Farvardin</item>
         <item>Ordibehesht</item>

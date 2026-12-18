@@ -66,6 +66,7 @@ fun CustomersScreen(
     onSortChange: (SortOrder) -> Unit,
     onAddCustomer: () -> Unit,
     onOpenCustomer: (Long) -> Unit,
+    onOpenReports: () -> Unit,
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -88,17 +89,17 @@ fun CustomersScreen(
             modifier = Modifier.widthIn(max = 640.dp).fillMaxSize().padding(horizontal = 20.dp),
             verticalArrangement = spacedBy(12.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.customers_title),
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.weight(1f),
-                )
-                OutlinedButton(onClick = onOpenSettings, modifier = Modifier.heightIn(min = 48.dp)) {
+            Text(
+                text = stringResource(R.string.customers_title),
+                style = MaterialTheme.typography.headlineMedium,
+                color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.padding(top = 16.dp),
+            )
+            Row(horizontalArrangement = spacedBy(8.dp)) {
+                OutlinedButton(onClick = onOpenReports, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
+                    Text(stringResource(R.string.action_reports), style = MaterialTheme.typography.labelLarge)
+                }
+                OutlinedButton(onClick = onOpenSettings, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
                     Text(stringResource(R.string.action_settings), style = MaterialTheme.typography.labelLarge)
                 }
             }
