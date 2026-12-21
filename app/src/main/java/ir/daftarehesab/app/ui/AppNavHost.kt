@@ -12,6 +12,7 @@ import ir.daftarehesab.app.R
 import ir.daftarehesab.app.core.settings.SettingsStore
 import ir.daftarehesab.app.core.locale.AppLanguage
 import ir.daftarehesab.app.core.security.LockStore
+import ir.daftarehesab.app.data.backup.BackupFiles
 import ir.daftarehesab.app.data.InvoiceRepository
 import ir.daftarehesab.app.data.LedgerRepository
 import ir.daftarehesab.app.domain.SortOrder
@@ -43,6 +44,7 @@ fun AppNavHost(
     invoiceRepository: InvoiceRepository,
     settings: SettingsStore,
     lockStore: LockStore,
+    backupFiles: BackupFiles,
     initialCustomerId: Long?,
     selectedTheme: ThemeId,
     onThemeSelected: (ThemeId) -> Unit,
@@ -231,6 +233,19 @@ fun AppNavHost(
             selectedLanguage = language,
             onLanguageSelected = onLanguageSelected,
             lockStore = lockStore,
+            backupFiles = backupFiles,
+            onDataRestored = {
+                // The restored file replaced every customer, so old ids and open forms are meaningless.
+                selectedCustomerId = null
+                editingCustomerId = null
+                editingTransactionId = null
+                editingInvoiceId = null
+                query = ""
+                edited = settings.reminderTemplate(language.tag)
+                countryCode = settings.countryCode
+                businessName = settings.businessName
+                businessPhone = settings.businessPhone
+            },
             versionName = versionName,
             reminderTemplate = templateText,
             onReminderTemplateChange = { text ->

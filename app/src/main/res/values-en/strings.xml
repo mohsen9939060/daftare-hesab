@@ -312,6 +312,53 @@
     <string name="lock_key_delete">Delete one digit</string>
     <string name="check_lock">App lock (PIN hashing)</string>
 
+    <!-- Stage 10: backup, restore, Excel -->
+    <string name="section_backup">Backup and Excel export</string>
+    <string name="section_backup_hint">Save all your data (customers, transactions, invoices, saved items, business name and logo) in one backup file and keep it somewhere safe (for example Google Drive or a memory card). If the phone is lost or broken, this file brings everything back. The app lock is not part of the backup.</string>
+    <string name="backup_save">Save a backup to a file</string>
+    <string name="backup_restore">Restore from a backup file</string>
+    <string name="backup_excel">Excel export (customers, transactions, invoices)</string>
+    <string name="backup_saved">Backup saved.</string>
+    <string name="backup_failed">The backup could not be saved.</string>
+    <string name="excel_saved">Excel file saved.</string>
+    <string name="excel_failed">The Excel file could not be created.</string>
+    <string name="restore_not_backup">This file is not a Daftar-e Hesab backup.</string>
+    <string name="restore_too_new">This backup was made by a newer version of the app. Update the app first.</string>
+    <string name="restore_damaged">The backup file is damaged or incomplete. The phone\'s data was not changed.</string>
+    <string name="restore_too_big">The backup file is too large.</string>
+    <string name="restore_read_failed">The file could not be read.</string>
+    <string name="restore_done">Restore finished.</string>
+    <string name="restore_failed">Restore failed. The phone\'s data was not changed.</string>
+    <string name="restore_confirm_title">Restore from backup?</string>
+    <string name="restore_confirm_body">This file contains %1$s customers, %2$s transactions and %3$s invoices (made on %4$s). If you continue, ALL current data on this phone is erased and replaced by this file. This cannot be undone.</string>
+    <string name="restore_confirm_action">Erase and restore</string>
+    <string name="check_backup">Backup and Excel</string>
+    <string name="xl_sheet_customers">Customers</string>
+    <string name="xl_sheet_transactions">Transactions</string>
+    <string name="xl_sheet_invoices">Invoices</string>
+    <string name="xl_col_name">Name</string>
+    <string name="xl_col_phone">Phone</string>
+    <string name="xl_col_balance">Balance (positive = owes)</string>
+    <string name="xl_col_last_date">Last transaction</string>
+    <string name="xl_col_promise_date">Promised date</string>
+    <string name="xl_col_note">Note</string>
+    <string name="xl_col_date">Date</string>
+    <string name="xl_col_customer">Customer</string>
+    <string name="xl_col_type">Type</string>
+    <string name="xl_col_amount">Amount</string>
+    <string name="xl_col_method">Method</string>
+    <string name="xl_col_number">Number</string>
+    <string name="xl_col_total">Total</string>
+    <string name="xl_col_discount">Discount</string>
+    <string name="xl_col_debt">Recorded as debt</string>
+    <string name="xl_type_purchase">Purchase</string>
+    <string name="xl_type_payment">Payment</string>
+    <string name="xl_method_cash">Cash</string>
+    <string name="xl_method_card">Card</string>
+    <string name="xl_method_cheque">Cheque</string>
+    <string name="xl_yes">Yes</string>
+    <string name="xl_no">No</string>
+
     <string-array name="jalali_months">
         <item>Farvardin</item>
         <item>Ordibehesht</item>

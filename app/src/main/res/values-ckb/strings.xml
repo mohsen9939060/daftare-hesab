@@ -312,6 +312,53 @@
     <string name="lock_key_delete">سڕینەوەی ڕەقەمێک</string>
     <string name="check_lock">قفڵی بەرنامە (هاشکردنی پین)</string>
 
+    <!-- Stage 10: backup, restore, Excel -->
+    <string name="section_backup">پاڵپشتگرتن و دەرکردنی ئێکسڵ</string>
+    <string name="section_backup_hint">هەموو زانیارییەکان (کڕیاران، مامەڵەکان، فاکتۆرەکان، شتە پاشەکەوتکراوەکان، ناو و لۆگۆی دوکان) لە یەک فایلی پاڵپشت پاشەکەوت بکە و لە شوێنێکی پارێزراو بیپارێزە (بۆ نموونە Google Drive یان کارتی بیرگە). ئەگەر مۆبایلەکە ون یان خراپ بوو، بەم فایلە هەموو شتێک دەگەڕێتەوە. قفڵی بەرنامە لە پاڵپشتدا نییە.</string>
+    <string name="backup_save">پاشەکەوتکردنی پاڵپشت لە فایلێکدا</string>
+    <string name="backup_restore">گەڕاندنەوە لە فایلی پاڵپشت</string>
+    <string name="backup_excel">دەرکردنی ئێکسڵ (کڕیاران، مامەڵەکان، فاکتۆرەکان)</string>
+    <string name="backup_saved">پاڵپشتەکە پاشەکەوت کرا.</string>
+    <string name="backup_failed">پاڵپشتەکە پاشەکەوت نەکرا.</string>
+    <string name="excel_saved">فایلی ئێکسڵ پاشەکەوت کرا.</string>
+    <string name="excel_failed">فایلی ئێکسڵ دروست نەکرا.</string>
+    <string name="restore_not_backup">ئەم فایلە پاڵپشتی دەفتەری حیساب نییە.</string>
+    <string name="restore_too_new">ئەم پاڵپشتە بە وەشانێکی نوێتری بەرنامە دروست کراوە؛ سەرەتا بەرنامەکە نوێ بکەرەوە.</string>
+    <string name="restore_damaged">فایلی پاڵپشت تێکچووە یان ناتەواوە. زانیارییەکانی مۆبایل بێ گۆڕان ما.</string>
+    <string name="restore_too_big">فایلی پاڵپشت زۆر گەورەیە.</string>
+    <string name="restore_read_failed">فایلەکە نەخوێندرایەوە.</string>
+    <string name="restore_done">گەڕاندنەوە تەواو بوو.</string>
+    <string name="restore_failed">گەڕاندنەوە سەرنەکەوت. زانیارییەکانی مۆبایل بێ گۆڕان ما.</string>
+    <string name="restore_confirm_title">لە پاڵپشتەوە بگەڕێندرێتەوە؟</string>
+    <string name="restore_confirm_body">لەم فایلەدا %1$s کڕیار، %2$s مامەڵە و %3$s فاکتۆر هەیە (دروستکراو لە %4$s). ئەگەر بەردەوام بیت، هەموو زانیارییەکانی ئێستای ئەم مۆبایلە دەسڕدرێنەوە و بە ناوەڕۆکی ئەم فایلە دەگۆڕدرێن. ئەمە ناگەڕێتەوە.</string>
+    <string name="restore_confirm_action">بیسڕەوە و بگەڕێنەوە</string>
+    <string name="check_backup">پاڵپشت و ئێکسڵ</string>
+    <string name="xl_sheet_customers">کڕیاران</string>
+    <string name="xl_sheet_transactions">مامەڵەکان</string>
+    <string name="xl_sheet_invoices">فاکتۆرەکان</string>
+    <string name="xl_col_name">ناو</string>
+    <string name="xl_col_phone">تەلەفۆن</string>
+    <string name="xl_col_balance">ماوە (ئەرێنی = قەرزارە)</string>
+    <string name="xl_col_last_date">دوایین مامەڵە</string>
+    <string name="xl_col_promise_date">بەرواری بەڵێن</string>
+    <string name="xl_col_note">تێبینی</string>
+    <string name="xl_col_date">بەروار</string>
+    <string name="xl_col_customer">کڕیار</string>
+    <string name="xl_col_type">جۆر</string>
+    <string name="xl_col_amount">بڕ</string>
+    <string name="xl_col_method">ڕێگە</string>
+    <string name="xl_col_number">ژمارە</string>
+    <string name="xl_col_total">کۆ</string>
+    <string name="xl_col_discount">داشکاندن</string>
+    <string name="xl_col_debt">تۆمارکراوە وەک قەرز</string>
+    <string name="xl_type_purchase">کڕین</string>
+    <string name="xl_type_payment">پارەدان</string>
+    <string name="xl_method_cash">نەقد</string>
+    <string name="xl_method_card">کارت</string>
+    <string name="xl_method_cheque">چەک</string>
+    <string name="xl_yes">بەڵێ</string>
+    <string name="xl_no">نەخێر</string>
+
     <string-array name="jalali_months">
         <item>خاکەلێوە</item>
         <item>گوڵان</item>

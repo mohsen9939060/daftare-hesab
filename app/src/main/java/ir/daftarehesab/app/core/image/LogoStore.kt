@@ -20,6 +20,7 @@ object LogoStore {
 
     private const val FILE_NAME = "business_logo.png"
     const val MAX_SIDE = 512
+    private const val MAX_BACKUP_BYTES = 2_000_000L
 
     /** How a camera photo must be turned to look upright. [mirror] is applied after the rotation. */
     data class Orientation(val degrees: Int, val mirror: Boolean)
@@ -49,6 +50,43 @@ object LogoStore {
 
     fun load(context: Context): Bitmap? =
         if (exists(context)) BitmapFactory.decodeFile(file(context).absolutePath) else null
+
+    /** The logo as Base64 text for a backup, or null when there is none. */
+    fun exportBase64(context: Context): String? {
+        val f = file(context)
+        if (!f.exists() || f.length() > MAX_BACKUP_BYTES) return null
+        return try {
+            java.util.Base64.getEncoder().encodeToString(f.readBytes())
+        } catch (e: IOException) {
+            null
+        }
+    }
+
+    /**
+     * Puts a logo from a backup in place of the current one (null removes it). The bytes are checked to be
+     * a real, reasonably sized picture first; a bad logo is simply skipped and never blocks a restore.
+     */
+    fun importBase64(context: Context, base64: String?): Boolean {
+        if (base64.isNullOrEmpty()) {
+            delete(context)
+            return true
+        }
+        return try {
+            val bytes = java.util.Base64.getDecoder().decode(base64)
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+            if (bounds.outWidth !in 1..MAX_SIDE * 4 || bounds.outHeight !in 1..MAX_SIDE * 4) return false
+            val target = file(context)
+            val temp = File(target.parentFile, "$FILE_NAME.tmp")
+            temp.writeBytes(bytes)
+            if (target.exists()) target.delete()
+            temp.renameTo(target)
+        } catch (e: IllegalArgumentException) {
+            false
+        } catch (e: IOException) {
+            false
+        }
+    }
 
     fun delete(context: Context) {
         file(context).delete()

@@ -20,6 +20,8 @@ import ir.daftarehesab.app.core.security.LockStore
 import ir.daftarehesab.app.core.settings.SettingsStore
 import ir.daftarehesab.app.data.InvoiceRepository
 import ir.daftarehesab.app.data.LedgerRepository
+import ir.daftarehesab.app.data.backup.BackupFiles
+import ir.daftarehesab.app.data.backup.BackupRepository
 import ir.daftarehesab.app.data.db.AppDatabase
 import ir.daftarehesab.app.reminder.PromiseScheduler
 import ir.daftarehesab.app.ui.AppNavHost
@@ -47,6 +49,7 @@ class MainActivity : AppCompatActivity() {
         val database = AppDatabase.get(this)
         val repository = LedgerRepository(database)
         val invoiceRepository = InvoiceRepository(database)
+        val backupFiles = BackupFiles(applicationContext, BackupRepository(database), settings, BuildConfig.VERSION_NAME)
         val initialTheme = settings.themeId ?: defaultThemeForSystem()
         // The language is applied by AppCompat before onCreate, so resources already match it.
         val language = AppLanguage.fromLocale(resources.configuration.locales[0])
@@ -78,6 +81,7 @@ class MainActivity : AppCompatActivity() {
                             invoiceRepository = invoiceRepository,
                             settings = settings,
                             lockStore = lockStore,
+                            backupFiles = backupFiles,
                             initialCustomerId = openCustomerId,
                             selectedTheme = themeId,
                             onThemeSelected = { picked ->

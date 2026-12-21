@@ -2,6 +2,18 @@
 
 Format: [SemVer](https://semver.org/). Newest first.
 
+## 0.10.0 - 2026-12-21
+### Added
+- Backup: Settings > Backup saves everything (customers, transactions, invoices, saved items, business name/phone/country code, reminder texts, logo) to one JSON file the person picks (Drive, memory card...). No storage permission is needed.
+- Restore: the file is fully checked first (structure, value ranges, every link, unique invoice numbers and item names); a confirmation shows how many customers/transactions/invoices it holds and its date; then all data is replaced inside ONE database transaction, so a failure leaves the old data untouched. A newer-format or damaged file is refused with its own message.
+- A backup is decoded again right after it is built and is never written if it could not be restored.
+- Excel export: .xlsx with three sheets (customers with balance, transactions, invoices); right-to-left for Persian/Kurdish, frozen header, numbers as numbers, Jalali dates in Latin digits. Text is never treated as a formula.
+- Internal check: new row for backup round trip and ZIP creation (16 rows).
+- Unit tests: JSON, backup codec and validation, xlsx writer and totals.
+### Notes
+- The app lock (PIN) and the theme/language are not part of a backup.
+- No new dependency (JSON and xlsx are written by the app itself). Database schema unchanged (still v3).
+
 ## 0.9.0 - 2026-12-21
 ### Added
 - App lock: 4-digit PIN (Settings > App lock) with set, change and turn-off flows; a full-screen lock with a large number pad (digits in the app language, always 1-2-3 layout).

@@ -313,6 +313,53 @@
     <string name="lock_key_delete">پاک کردن یک رقم</string>
     <string name="check_lock">قفل برنامه (هش کردن پین)</string>
 
+    <!-- Stage 10: backup, restore, Excel -->
+    <string name="section_backup">پشتیبان‌گیری و خروجی اکسل</string>
+    <string name="section_backup_hint">از همه‌ی اطلاعات (مشتری‌ها، تراکنش‌ها، فاکتورها، کالاهای ذخیره‌شده، نام و لوگوی فروشگاه) یک فایل بکاپ بساز و جایی امن نگه دار (مثلاً Google Drive یا کارت حافظه). اگر گوشی گم یا خراب شد، با همین فایل همه‌چیز برمی‌گردد. قفل برنامه در بکاپ نیست.</string>
+    <string name="backup_save">ذخیره‌ی بکاپ در یک فایل</string>
+    <string name="backup_restore">بازیابی از فایل بکاپ</string>
+    <string name="backup_excel">خروجی اکسل (مشتری‌ها، تراکنش‌ها، فاکتورها)</string>
+    <string name="backup_saved">بکاپ ذخیره شد.</string>
+    <string name="backup_failed">ذخیره‌ی بکاپ انجام نشد.</string>
+    <string name="excel_saved">فایل اکسل ذخیره شد.</string>
+    <string name="excel_failed">ساخت فایل اکسل انجام نشد.</string>
+    <string name="restore_not_backup">این فایل، بکاپ دفتر حساب نیست.</string>
+    <string name="restore_too_new">این بکاپ را نسخه‌ی جدیدتر برنامه ساخته؛ اول برنامه را به‌روز کن.</string>
+    <string name="restore_damaged">فایل بکاپ خراب یا ناقص است. اطلاعات گوشی دست‌نخورده ماند.</string>
+    <string name="restore_too_big">فایل بکاپ بیش از حد بزرگ است.</string>
+    <string name="restore_read_failed">فایل خوانده نشد.</string>
+    <string name="restore_done">بازیابی انجام شد.</string>
+    <string name="restore_failed">بازیابی انجام نشد. اطلاعات گوشی دست‌نخورده ماند.</string>
+    <string name="restore_confirm_title">بازیابی از بکاپ؟</string>
+    <string name="restore_confirm_body">در این فایل %1$s مشتری، %2$s تراکنش و %3$s فاکتور هست (ساخته‌شده در %4$s). اگر ادامه بدهی، همه‌ی اطلاعات فعلی این گوشی پاک و با این فایل جایگزین می‌شود. این کار برگشت ندارد.</string>
+    <string name="restore_confirm_action">پاک کن و بازیابی کن</string>
+    <string name="check_backup">بکاپ و اکسل</string>
+    <string name="xl_sheet_customers">مشتری‌ها</string>
+    <string name="xl_sheet_transactions">تراکنش‌ها</string>
+    <string name="xl_sheet_invoices">فاکتورها</string>
+    <string name="xl_col_name">نام</string>
+    <string name="xl_col_phone">تلفن</string>
+    <string name="xl_col_balance">مانده (مثبت = بدهکار)</string>
+    <string name="xl_col_last_date">آخرین تراکنش</string>
+    <string name="xl_col_promise_date">قول پرداخت</string>
+    <string name="xl_col_note">توضیح</string>
+    <string name="xl_col_date">تاریخ</string>
+    <string name="xl_col_customer">مشتری</string>
+    <string name="xl_col_type">نوع</string>
+    <string name="xl_col_amount">مبلغ</string>
+    <string name="xl_col_method">روش</string>
+    <string name="xl_col_number">شماره</string>
+    <string name="xl_col_total">جمع</string>
+    <string name="xl_col_discount">تخفیف</string>
+    <string name="xl_col_debt">ثبت بدهی</string>
+    <string name="xl_type_purchase">خرید</string>
+    <string name="xl_type_payment">پرداخت</string>
+    <string name="xl_method_cash">نقد</string>
+    <string name="xl_method_card">کارت</string>
+    <string name="xl_method_cheque">چک</string>
+    <string name="xl_yes">بله</string>
+    <string name="xl_no">خیر</string>
+
     <string-array name="jalali_months">
         <item>فروردین</item>
         <item>اردیبهشت</item>

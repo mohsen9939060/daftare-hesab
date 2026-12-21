@@ -36,6 +36,8 @@ abstract class AppDatabase : RoomDatabase() {
 
     abstract fun savedItemDao(): SavedItemDao
 
+    abstract fun backupDao(): BackupDao
+
     companion object {
         const val FILE_NAME = "daftar.db"
 

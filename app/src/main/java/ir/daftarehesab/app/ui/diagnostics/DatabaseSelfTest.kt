@@ -8,6 +8,13 @@ import ir.daftarehesab.app.data.LedgerRepository
 import ir.daftarehesab.app.data.db.AppDatabase
 import ir.daftarehesab.app.core.locale.AppLanguage
 import ir.daftarehesab.app.core.security.PinHasher
+import ir.daftarehesab.app.data.backup.BackupCodec
+import ir.daftarehesab.app.data.backup.BackupCustomer
+import ir.daftarehesab.app.data.backup.BackupData
+import ir.daftarehesab.app.data.backup.BackupTransaction
+import ir.daftarehesab.app.export.xlsx.Cell
+import ir.daftarehesab.app.export.xlsx.Sheet
+import ir.daftarehesab.app.export.xlsx.XlsxWriter
 import ir.daftarehesab.app.core.security.PinLockout
 import ir.daftarehesab.app.data.db.DaySum
 import ir.daftarehesab.app.data.db.PeriodTotals
@@ -249,6 +256,21 @@ object DatabaseSelfTest {
             check(PinHasher.verify("2580", stored)) { "right PIN was rejected" }
             check(!PinHasher.verify("2581", stored)) { "wrong PIN was accepted" }
             check(PinLockout.waitMillis(PinLockout.FREE_ATTEMPTS + 1) > 0L) { "no waiting after wrong PINs" }
+        }
+
+        // Backup text must read back identically, and the Excel writer must produce a ZIP.
+        results += step(R.string.check_backup) {
+            val sample = BackupData(
+                createdAtMillis = 1L, appVersion = "check",
+                customers = listOf(BackupCustomer(1, "A \"B\"", null, null, 1L, null)),
+                transactions = listOf(BackupTransaction(1, 1, "PURCHASE", 1000, 20000, null, null, 1L)),
+                invoices = emptyList(), invoiceItems = emptyList(), savedItems = emptyList(),
+            )
+            check(BackupCodec.decode(BackupCodec.encode(sample)) == sample) { "backup did not read back identically" }
+            val bytes = java.io.ByteArrayOutputStream().also {
+                XlsxWriter.write(listOf(Sheet("S", listOf("h"), listOf(listOf(Cell.Num(5))))), false, it)
+            }.toByteArray()
+            check(bytes.size > 100 && bytes[0] == 'P'.code.toByte() && bytes[1] == 'K'.code.toByte()) { "no ZIP produced" }
         }
 
         results += step(R.string.check_real_db) {
