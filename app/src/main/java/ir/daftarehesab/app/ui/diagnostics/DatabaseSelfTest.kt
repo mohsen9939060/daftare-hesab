@@ -7,6 +7,8 @@ import ir.daftarehesab.app.core.date.JalaliDate
 import ir.daftarehesab.app.data.LedgerRepository
 import ir.daftarehesab.app.data.db.AppDatabase
 import ir.daftarehesab.app.core.locale.AppLanguage
+import ir.daftarehesab.app.core.security.PinHasher
+import ir.daftarehesab.app.core.security.PinLockout
 import ir.daftarehesab.app.data.db.DaySum
 import ir.daftarehesab.app.data.db.PeriodTotals
 import kotlinx.coroutines.flow.first
@@ -35,7 +37,7 @@ import kotlinx.coroutines.withContext
 data class CheckResult(@StringRes val nameRes: Int, val passed: Boolean, val detail: String? = null)
 
 /**
- * Exercises the database on the real phone: inserts, balance maths, cascade delete, Unicode text and
+ * Exercises the database (and the PIN hashing) on the real phone: inserts, balance maths, cascade delete, Unicode text and
  * validation. Everything runs in a throw-away in-memory database, so the user's real data is never
  * touched; the only access to the real database is a read-only count.
  */
@@ -239,6 +241,14 @@ object DatabaseSelfTest {
             check(png.size > 1000 && png[0] == 0x89.toByte() && png[1] == 'P'.code.toByte()) { "PNG data is not valid" }
             val pdf = ByteArrayOutputStream().also { renderer.renderPdf(it) }.toByteArray()
             check(pdf.size > 1000 && String(pdf, 0, 5, Charsets.ISO_8859_1) == "%PDF-") { "PDF data is not valid" }
+        }
+
+        // The PIN hash uses PBKDF2, which must exist on this phone's Android version.
+        results += step(R.string.check_lock) {
+            val stored = PinHasher.hash("2580")
+            check(PinHasher.verify("2580", stored)) { "right PIN was rejected" }
+            check(!PinHasher.verify("2581", stored)) { "wrong PIN was accepted" }
+            check(PinLockout.waitMillis(PinLockout.FREE_ATTEMPTS + 1) > 0L) { "no waiting after wrong PINs" }
         }
 
         results += step(R.string.check_real_db) {

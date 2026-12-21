@@ -11,6 +11,7 @@ import androidx.compose.ui.res.stringResource
 import ir.daftarehesab.app.R
 import ir.daftarehesab.app.core.settings.SettingsStore
 import ir.daftarehesab.app.core.locale.AppLanguage
+import ir.daftarehesab.app.core.security.LockStore
 import ir.daftarehesab.app.data.InvoiceRepository
 import ir.daftarehesab.app.data.LedgerRepository
 import ir.daftarehesab.app.domain.SortOrder
@@ -41,6 +42,7 @@ fun AppNavHost(
     repository: LedgerRepository,
     invoiceRepository: InvoiceRepository,
     settings: SettingsStore,
+    lockStore: LockStore,
     initialCustomerId: Long?,
     selectedTheme: ThemeId,
     onThemeSelected: (ThemeId) -> Unit,
@@ -228,6 +230,7 @@ fun AppNavHost(
             onThemeSelected = onThemeSelected,
             selectedLanguage = language,
             onLanguageSelected = onLanguageSelected,
+            lockStore = lockStore,
             versionName = versionName,
             reminderTemplate = templateText,
             onReminderTemplateChange = { text ->

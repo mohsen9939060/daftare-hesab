@@ -2,6 +2,19 @@
 
 Format: [SemVer](https://semver.org/). Newest first.
 
+## 0.9.0 - 2026-12-21
+### Added
+- App lock: 4-digit PIN (Settings > App lock) with set, change and turn-off flows; a full-screen lock with a large number pad (digits in the app language, always 1-2-3 layout).
+- Fingerprint shortcut (androidx.biometric, strong biometrics only); the PIN always works.
+- Auto-lock after leaving the app: immediately / 1 minute (default) / 5 minutes. Rotation and language change never lock; a fresh process always starts locked.
+- Wrong-PIN slowdown: 4 free tries, then waits of 30 s, 1, 5, 15 and 60 minutes (a restart does not shorten the wait).
+- Recent-apps preview is blank while the lock is on (FLAG_SECURE only while the app is not in front).
+- Internal check: new row for PIN hashing (15 rows).
+- Unit tests: PIN hash, lockout table, attempt flow, auto-lock policy.
+### Notes
+- The PIN is stored as a salted PBKDF2 hash in its own preferences file; it cannot be recovered. The database is not encrypted.
+- New dependency: androidx.biometric 1.1.0; new permission USE_BIOMETRIC.
+
 ## 0.8.0 - 2026-12-16
 ### Added
 - Reports screen (button on the customers screen): total receivables with the number of debtors (and the credit customers hold), sales and receipts of a day / week (Saturday-Friday) / Persian month with previous/next navigation, receipts split by payment method, the change in total debts, a bar chart of the last 12 months of sales, and the 10 biggest debtors (tap to open the customer).

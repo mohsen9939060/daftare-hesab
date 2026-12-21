@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ir.daftarehesab.app.R
 import ir.daftarehesab.app.core.locale.AppLanguage
+import ir.daftarehesab.app.core.security.LockStore
 import ir.daftarehesab.app.ui.components.BackButton
 import ir.daftarehesab.app.ui.components.SectionTitle
 import ir.daftarehesab.app.ui.theme.ThemeId
@@ -34,6 +35,7 @@ fun SettingsScreen(
     onThemeSelected: (ThemeId) -> Unit,
     selectedLanguage: AppLanguage,
     onLanguageSelected: (AppLanguage) -> Unit,
+    lockStore: LockStore,
     versionName: String,
     reminderTemplate: String,
     onReminderTemplateChange: (String) -> Unit,
@@ -96,6 +98,8 @@ fun SettingsScreen(
                 )
                 LanguagePicker(selected = selectedLanguage, onSelect = onLanguageSelected)
             }
+
+            LockSettings(store = lockStore, digitStyle = selectedLanguage.digitStyle)
 
             ReminderSettings(
                 template = reminderTemplate,

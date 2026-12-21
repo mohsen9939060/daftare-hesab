@@ -281,6 +281,37 @@
     <string name="report_top_empty">هیچ کڕیارێکی قەرزدارت نییە.</string>
     <string name="check_reports">ڕاپۆرتەکان (کۆی فرۆشتن و وەرگیراو)</string>
 
+    <!-- Stage 9: app lock -->
+    <string name="section_lock">قفڵی بەرنامە</string>
+    <string name="section_lock_hint">بە پینێکی ٤ ڕەقەمی، پارێزگاری لە زانیاری کڕیاران و قەرزەکان بکە. پینەکە تەنیا لەسەر هەمان مۆبایل دەمێنێتەوە و ناتوانرێت بگەڕێنرێتەوە؛ ئەگەر لەبیرت چوو، دەبێت زانیارییەکانی بەرنامەکە بسڕدرێنەوە.</string>
+    <string name="lock_switch_label">قفڵکردن بە پین</string>
+    <string name="lock_biometric_label">کردنەوە بە پەنجەمۆر</string>
+    <string name="lock_biometric_unavailable">بۆ کردنەوە بە پەنجەمۆر، سەرەتا لە ڕێکخستنەکانی مۆبایلەکەت پەنجەمۆرێک زیاد بکە.</string>
+    <string name="action_change_pin">گۆڕینی پین</string>
+    <string name="lock_delay_title">کەی دووبارە قفڵ بێت؟</string>
+    <string name="lock_delay_hint">ئەگەر بەرنامەکە دابخەیت یان بچیتە بەرنامەیەکی تر، دوای ئەم ماوەیە دووبارە پین دەپرسرێت. «یەکسەر» دوای هەڵبژاردنی وێنە یان کەسێک لە ژمارەکانیش پین دەپرسێت.</string>
+    <string name="lock_delay_immediately">یەکسەر</string>
+    <string name="lock_delay_1m">١ خولەک</string>
+    <string name="lock_delay_5m">٥ خولەک</string>
+    <string name="lock_enter_pin">پینەکە بنووسە</string>
+    <string name="lock_wrong_pin">پینەکە هەڵەیە.</string>
+    <string name="lock_wait">چەند جارێک پینی هەڵە نووسرا. دوای %1$s دووبارە هەوڵ بدەرەوە.</string>
+    <string name="lock_use_biometric">کردنەوە بە پەنجەمۆر</string>
+    <string name="lock_biometric_prompt_title">کردنەوەی دەفتەری حیساب</string>
+    <string name="lock_biometric_enable_title">چالاککردنی کردنەوە بە پەنجەمۆر</string>
+    <string name="lock_biometric_use_pin">بەکارهێنانی پین</string>
+    <string name="lock_forgot">پینەکەت لەبیر چووە؟</string>
+    <string name="lock_forgot_info">پین ناگەڕێتەوە، چونکە بەرنامەکە سێرڤەر و ئیمەیڵی نییە. تاکە ڕێگا ئەوەیە زانیارییەکانی بەرنامەکە لە ڕێکخستنەکانی مۆبایل بسڕیتەوە (ڕێکخستنەکانی مۆبایل ← بەرنامەکان ← دەفتەری حیساب ← کۆگا ← سڕینەوەی زانیاری). ئەمە هەموو کڕیار و فاکتۆرەکانیش دەسڕێتەوە.</string>
+    <string name="action_got_it">تێگەیشتم</string>
+    <string name="lock_choose_new">پینێکی ٤ ڕەقەمی هەڵبژێرە</string>
+    <string name="lock_confirm_new">پینەکە دووبارە بنووسە</string>
+    <string name="lock_mismatch">دوو پینەکە وەک یەک نەبوون. دووبارە پینێک هەڵبژێرە.</string>
+    <string name="lock_verify_change">سەرەتا پینی ئێستات بنووسە</string>
+    <string name="lock_verify_disable">بۆ کوژاندنەوەی قفڵ، پینی ئێستات بنووسە</string>
+    <string name="lock_pin_progress">%1$s لە %2$s ڕەقەم</string>
+    <string name="lock_key_delete">سڕینەوەی ڕەقەمێک</string>
+    <string name="check_lock">قفڵی بەرنامە (هاشکردنی پین)</string>
+
     <string-array name="jalali_months">
         <item>خاکەلێوە</item>
         <item>گوڵان</item>

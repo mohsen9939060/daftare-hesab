@@ -281,6 +281,37 @@
     <string name="report_top_empty">No customer owes you anything.</string>
     <string name="check_reports">Reports (sales and receipts totals)</string>
 
+    <!-- Stage 9: app lock -->
+    <string name="section_lock">App lock</string>
+    <string name="section_lock_hint">Protect customer and debt information with a 4-digit PIN. The PIN stays on this phone only and cannot be recovered; if you forget it, the app\'s data must be erased.</string>
+    <string name="lock_switch_label">Lock with PIN</string>
+    <string name="lock_biometric_label">Unlock with fingerprint</string>
+    <string name="lock_biometric_unavailable">To unlock with a fingerprint, first add one in your phone\'s settings.</string>
+    <string name="action_change_pin">Change PIN</string>
+    <string name="lock_delay_title">When to lock again</string>
+    <string name="lock_delay_hint">If you close the app or switch to another app, the PIN is asked again after this time. \"Immediately\" also asks after choosing a photo or a contact.</string>
+    <string name="lock_delay_immediately">Immediately</string>
+    <string name="lock_delay_1m">1 minute</string>
+    <string name="lock_delay_5m">5 minutes</string>
+    <string name="lock_enter_pin">Enter your PIN</string>
+    <string name="lock_wrong_pin">Wrong PIN.</string>
+    <string name="lock_wait">Too many wrong PINs. Try again in %1$s.</string>
+    <string name="lock_use_biometric">Use fingerprint</string>
+    <string name="lock_biometric_prompt_title">Unlock Daftar-e Hesab</string>
+    <string name="lock_biometric_enable_title">Turn on fingerprint unlock</string>
+    <string name="lock_biometric_use_pin">Use PIN</string>
+    <string name="lock_forgot">Forgot your PIN?</string>
+    <string name="lock_forgot_info">The PIN cannot be recovered because the app has no server or email. The only way is to erase the app\'s data in the phone settings (Settings → Apps → Daftar-e Hesab → Storage → Clear data). This also erases all customers and invoices.</string>
+    <string name="action_got_it">Got it</string>
+    <string name="lock_choose_new">Choose a 4-digit PIN</string>
+    <string name="lock_confirm_new">Enter the PIN again</string>
+    <string name="lock_mismatch">The two PINs did not match. Choose a PIN again.</string>
+    <string name="lock_verify_change">First enter your current PIN</string>
+    <string name="lock_verify_disable">Enter your current PIN to turn the lock off</string>
+    <string name="lock_pin_progress">%1$s of %2$s digits</string>
+    <string name="lock_key_delete">Delete one digit</string>
+    <string name="check_lock">App lock (PIN hashing)</string>
+
     <string-array name="jalali_months">
         <item>Farvardin</item>
         <item>Ordibehesht</item>

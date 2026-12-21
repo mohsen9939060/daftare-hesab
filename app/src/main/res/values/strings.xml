@@ -282,6 +282,37 @@
     <string name="report_top_empty">هیچ مشتری بدهکاری نداری.</string>
     <string name="check_reports">گزارش‌ها (جمع فروش و دریافتی)</string>
 
+    <!-- Stage 9: app lock -->
+    <string name="section_lock">قفل برنامه</string>
+    <string name="section_lock_hint">با یک پین ۴ رقمی از اطلاعات مشتری‌ها و بدهی‌ها محافظت کن. پین فقط روی همین گوشی می‌ماند و راهی برای بازیابی‌اش نیست؛ اگر فراموشش کنی باید اطلاعات برنامه پاک شود.</string>
+    <string name="lock_switch_label">قفل با پین</string>
+    <string name="lock_biometric_label">ورود با اثر انگشت</string>
+    <string name="lock_biometric_unavailable">برای ورود با اثر انگشت، اول در تنظیمات گوشی یک اثر انگشت تعریف کن.</string>
+    <string name="action_change_pin">تغییر پین</string>
+    <string name="lock_delay_title">چه زمانی دوباره قفل شود؟</string>
+    <string name="lock_delay_hint">اگر برنامه را ببندی یا به برنامه‌ی دیگری بروی، بعد از این مدت دوباره پین خواسته می‌شود. «بلافاصله» بعد از انتخاب عکس یا مخاطب هم پین می‌خواهد.</string>
+    <string name="lock_delay_immediately">بلافاصله</string>
+    <string name="lock_delay_1m">۱ دقیقه</string>
+    <string name="lock_delay_5m">۵ دقیقه</string>
+    <string name="lock_enter_pin">پین را بزن</string>
+    <string name="lock_wrong_pin">پین اشتباه است.</string>
+    <string name="lock_wait">چند بار پین اشتباه زده شد. %1$s دیگر دوباره تلاش کن.</string>
+    <string name="lock_use_biometric">ورود با اثر انگشت</string>
+    <string name="lock_biometric_prompt_title">ورود به دفتر حساب</string>
+    <string name="lock_biometric_enable_title">فعال‌سازی ورود با اثر انگشت</string>
+    <string name="lock_biometric_use_pin">استفاده از پین</string>
+    <string name="lock_forgot">پین را فراموش کرده‌ای؟</string>
+    <string name="lock_forgot_info">پین قابل بازیابی نیست، چون برنامه سرور و ایمیل ندارد. تنها راه این است که اطلاعات برنامه را از تنظیمات گوشی پاک کنی (تنظیمات گوشی ← برنامه‌ها ← دفتر حساب ← ذخیره‌سازی ← پاک کردن اطلاعات). این کار همه‌ی مشتری‌ها و فاکتورها را هم پاک می‌کند.</string>
+    <string name="action_got_it">فهمیدم</string>
+    <string name="lock_choose_new">یک پین ۴ رقمی انتخاب کن</string>
+    <string name="lock_confirm_new">پین را دوباره بزن</string>
+    <string name="lock_mismatch">دو پین یکی نبود. دوباره یک پین انتخاب کن.</string>
+    <string name="lock_verify_change">اول پین فعلی را بزن</string>
+    <string name="lock_verify_disable">برای خاموش کردن قفل، پین فعلی را بزن</string>
+    <string name="lock_pin_progress">%1$s رقم از %2$s</string>
+    <string name="lock_key_delete">پاک کردن یک رقم</string>
+    <string name="check_lock">قفل برنامه (هش کردن پین)</string>
+
     <string-array name="jalali_months">
         <item>فروردین</item>
         <item>اردیبهشت</item>

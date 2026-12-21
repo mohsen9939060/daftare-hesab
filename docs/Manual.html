@@ -264,7 +264,7 @@ footer.end{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);col
     <button type="button" data-theme-btn="graphite">گرافیت</button>
     <button type="button" data-theme-btn="contrast">کنتراست</button>
   </div>
-  <div class="sfoot">نسخه‌ی پروژه 0.8.0 · مستندات به‌روز با کد</div>
+  <div class="sfoot">نسخه‌ی پروژه 0.9.0 · مستندات به‌روز با کد</div>
 </aside>
 
 <main id="main"><div class="page">
@@ -281,35 +281,34 @@ footer.end{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);col
   <a class="cta" style="background:var(--surface-2);color:var(--text);border:1px solid var(--line);margin-inline-start:10px" href="#start">شروع سریع</a>
 </div>
 
-<section id="new" data-title="🆕 چه چیزی در این نسخه جدید است" data-group="جدید" data-k="new version 0.8.0 changelog جدید">
+<section id="new" data-title="🆕 چه چیزی در این نسخه جدید است" data-group="جدید" data-k="new version 0.9.0 changelog lock pin fingerprint قفل پین جدید">
 <h2>🆕 چه چیزی در این نسخه جدید است</h2>
-<p class="lead">نسخه‌ی 0.8.0 — گزارش‌ها: ببین چقدر فروختی، چقدر گرفتی و چه کسی چقدر بدهکار است.</p>
-<div class="badges" style="margin:0 0 14px"><span class="badge">نسخه 0.8.0</span><span class="badge">مرحله ۸ از ۱۲: گزارش‌ها</span><span class="badge">۲۵ آذر ۱۴۰۵</span></div>
+<p class="lead">نسخه‌ی 0.9.0 — قفل برنامه: با پین ۴ رقمی (و اثر انگشت) از اطلاعات مشتری‌ها محافظت کن.</p>
+<div class="badges" style="margin:0 0 14px"><span class="badge">نسخه 0.9.0</span><span class="badge">مرحله ۹ از ۱۲: قفل برنامه</span><span class="badge">۳۰ آذر ۱۴۰۵</span></div>
 <h3>چه ساخته شد؟</h3>
 <ul>
-  <li><b>صفحه‌ی گزارش‌ها</b> (دکمه‌ی «گزارش‌ها» بالای لیست مشتریان).</li>
-  <li><b>مجموع طلب‌ها:</b> جمع مانده‌ی همه‌ی مشتری‌های بدهکار، تعداد بدهکارها، و (اگر باشد) مجموع بستانکاران یعنی پولی که مشتری‌ها از تو طلب دارند.</li>
-  <li><b>گزارش بازه‌ای:</b> فروش و دریافتی <b>روزانه</b>، <b>هفتگی</b> (شنبه تا جمعه) و <b>ماهانه</b> (ماه شمسی) با دکمه‌های «قبلی / بعدی» و «امروز». دریافتی به تفکیک نقد، کارت و چک. و اینکه مجموع بدهی‌ها در آن بازه چقدر زیاد یا کم شد.</li>
-  <li><b>نمودار فروش ماهانه</b> برای ۱۲ ماه اخیر. هر ستون را لمس کنی ماه و مبلغش را می‌بینی.</li>
-  <li><b>۱۰ مشتری بدهکار اصلی</b> (با لمس، صفحه‌ی همان مشتری باز می‌شود).</li>
-  <li>همه‌ی عددها <b>بی‌درنگ</b> با ثبت یا ویرایش هر تراکنش به‌روز می‌شوند. ساختار پایگاه‌داده عوض نشده.</li>
+  <li><b>تنظیمات ← قفل برنامه:</b> روشن کردن با انتخاب و تکرار یک پین ۴ رقمی؛ تغییر پین؛ خاموش کردن (با پین فعلی).</li>
+  <li><b>صفحه‌ی قفل</b> با صفحه‌کلید بزرگ (ارقام همان زبان برنامه). تا پین درست نباشد هیچ‌چیز از مشتری‌ها ساخته یا خوانده نمی‌شود. بعد از باز شدن، به همان صفحه‌ای که بودی برمی‌گردی.</li>
+  <li><b>اثر انگشت:</b> اگر در گوشی اثر انگشت تعریف شده باشد، می‌توانی ورود با آن را روشن کنی (پین همیشه کار می‌کند).</li>
+  <li><b>قفل خودکار:</b> بلافاصله / ۱ دقیقه (پیش‌فرض) / ۵ دقیقه بعد از رفتن از برنامه. چرخش صفحه و تغییر زبان قفل نمی‌کنند.</li>
+  <li><b>پین اشتباه:</b> ۴ بار اشتباه آزاد است؛ بعد باید صبر کنی (۳۰ ثانیه، بعد ۱ دقیقه، ۵ دقیقه، ۱۵ دقیقه، تا یک ساعت). با خاموش و روشن کردن گوشی صبر کوتاه نمی‌شود.</li>
+  <li><b>پنهان‌سازی در برنامه‌های اخیر:</b> با قفل روشن، وقتی برنامه جلوی چشم نیست صفحه‌اش در لیست «برنامه‌های اخیر» خالی نشان داده می‌شود.</li>
 </ul>
-<div class="callout note"><span class="ic">i</span><div><p><b>«فروش» یعنی چه؟</b> جمع تراکنش‌های «خرید» ثبت‌شده در حساب مشتری‌ها. فاکتوری که «ثبت به‌عنوان بدهی» نداشته باشد در فروش حساب نمی‌شود؛ و «دریافتی» جمع «پرداخت»هاست.</p></div></div>
-<div class="callout warn"><span class="ic">!</span><div><p><b>صادقانه:</b> این نسخه هم کامپایل‌نشده تحویل می‌شود و ظاهر صفحه‌ی گزارش (به‌ویژه نمودار در راست‌به‌چپ) هنوز روی گوشی دیده نشده است. گزارش‌ها خروجی اکسل/PDF ندارند (اکسل در مرحله‌ی ۱۰).</p></div></div>
+<div class="callout warn"><span class="ic">!</span><div><p><b>پین قابل بازیابی نیست.</b> برنامه سرور و ایمیل ندارد. اگر فراموش کنی، تنها راه پاک کردن اطلاعات برنامه از تنظیمات گوشی است که همه‌ی مشتری‌ها را هم پاک می‌کند. (بکاپ در مرحله‌ی ۱۰ می‌آید؛ تا آن موقع پین را جایی امن یادداشت کن.)</p></div></div>
+<div class="callout note"><span class="ic">i</span><div><p><b>حد این قفل:</b> مانع باز کردن برنامه می‌شود، ولی پایگاه‌داده رمزنگاری نشده است. برای کسی که گوشی را روت کند یا فایل‌ها را بخواند کافی نیست. گزینه‌ی «بلافاصله» بعد از انتخاب عکس/مخاطب یا منوی اشتراک هم دوباره پین می‌خواهد.</p></div></div>
+<div class="callout warn"><span class="ic">!</span><div><p><b>صادقانه:</b> کد هنوز روی گوشی کامپایل و دیده نشده؛ فقط منطق پین/محدودیت/قفل خودکار با کامپایلر واقعی کاتلین آزموده شد. این نسخه یک وابستگی تازه دارد: androidx.biometric 1.1.0.</p></div></div>
 <h3>کارهایی که باید تو انجام دهی</h3>
-<div class="cl" data-cl="todo-0-8-0">
-  <div class="cl-head"><b>چک‌لیست نسخه‌ی 0.8.0</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset">پاک کردن</button></div>
-  <label class="chk"><input type="checkbox" data-id="c1"><span>ZIP را با بخش «گیت» اعمال و push کن (هر سه exclude)، بعد <code>adb install -r</code>. دیتابیس عوض نشده؛ داده‌ها می‌مانند.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c2"><span>تنظیمات ← بررسی داخلی ← اجرا: باید ۱۴ ردیف «موفق» باشد.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c3"><span>چند مشتری با خرید و پرداخت‌های مختلف (نقد، کارت، چک) در چند روز و چند ماه مختلف داشته باش (می‌توانی تاریخ‌ها را در فرم تراکنش عوض کنی).</span></label>
-  <label class="chk"><input type="checkbox" data-id="c4"><span>گزارش‌ها: «مجموع طلب‌ها» را با جمع مانده‌ی مشتری‌های بدهکار حساب خودت بسنج؛ و تعداد بدهکارها.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c5"><span>«روزانه» با امروز: فروش و دریافتی امروز درست است؟ «قبلی» را بزن و روز دیگر را ببین. «امروز» برمی‌گرداند.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c6"><span>«هفتگی»: بازه‌ی نشان‌داده‌شده شنبه تا جمعه است و جمع‌ها با تراکنش‌های آن هفته می‌خواند.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c7"><span>«ماهانه»: نام ماه و سال درست؛ جمع‌ها درست؛ ماه قبل و بعد را هم ببین. دریافتی به تفکیک نقد/کارت/چک را با تراکنش‌هایت تطبیق بده.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c8"><span>یک تراکنش تازه ثبت کن و برگرد به گزارش‌ها: عدد‌ها بدون باز و بسته‌کردن برنامه عوض شوند.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c9"><span>نمودار: ستون ماه جاری آخر است (سمت چپ در راست‌به‌چپ). ستون‌ها را لمس کن؛ ماه و مبلغ بالای نمودار با ستون‌های دیگر عوض شود.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c10"><span>«۱۰ مشتری بدهکار»: ترتیب از بیشترین بدهی است؛ لمس یک ردیف صفحه‌ی مشتری را باز می‌کند.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c11"><span>زبان را عوض کن و گزارش‌ها را در هر سه زبان ببین (جهت، ارقام، نام ماه). ترجمه‌ی کوردی را بخوان.</span></label>
+<div class="cl" data-cl="todo-0-9-0">
+  <div class="cl-head"><b>چک‌لیست نسخه‌ی 0.9.0</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset">پاک کردن</button></div>
+  <label class="chk"><input type="checkbox" data-id="c1"><span>ZIP را push کن؛ اگر ساخت خطا داد، لاگ را بفرست. اگر کلید امضا نداری برنامه را حذف و نصب کن (داده پاک می‌شود).</span></label>
+  <label class="chk"><input type="checkbox" data-id="c2"><span>تنظیمات ← بررسی داخلی ← اجرا: حالا ۱۵ ردیف «موفق» باید باشد (ردیف تازه: قفل برنامه).</span></label>
+  <label class="chk"><input type="checkbox" data-id="c3"><span>قفل را روشن کن (پین دوبار)؛ پین متفاوت در تکرار باید خطا بدهد.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c4"><span>برنامه را کامل ببند و باز کن: صفحه‌ی قفل. پین غلط ۵ بار: باید شمارش معکوس بیاید و کلیدها غیرفعال شوند.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c5"><span>یک فرم نیمه‌پر (مثلاً تراکنش) باز بگذار، به برنامه‌ی دیگر برو و بعد از بیش از ۱ دقیقه برگرد، پین بزن: به همان صفحه برمی‌گردی؟</span></label>
+  <label class="chk"><input type="checkbox" data-id="c6"><span>صفحه را بچرخان و زبان را عوض کن: نباید قفل شود.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c7"><span>اثر انگشت را روشن کن؛ برنامه را ببند و باز کن؛ اثر انگشت و «استفاده از پین» را امتحان کن.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c8"><span>«برنامه‌های اخیر» گوشی را باز کن: تصویر برنامه خالی است؟ و اسکرین‌شات داخل برنامه هنوز کار می‌کند؟</span></label>
+  <label class="chk"><input type="checkbox" data-id="c9"><span>تغییر پین و خاموش کردن قفل را امتحان کن. متن‌های کوردی قفل را بخوان.</span></label>
 </div>
 </section>
 
