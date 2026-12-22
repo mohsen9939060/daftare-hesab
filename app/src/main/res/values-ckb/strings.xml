@@ -359,6 +359,41 @@
     <string name="xl_yes">بەڵێ</string>
     <string name="xl_no">نەخێر</string>
 
+    <!-- Stage 11: license and free-version limits -->
+    <string name="license_title">وەشانی پرۆ</string>
+    <string name="license_summary_free">وەشانی تۆ: بێبەرامبەر</string>
+    <string name="license_summary_pro">وەشانی تۆ: پرۆ</string>
+    <string name="license_manage">بەڕێوەبردنی مۆڵەتنامە</string>
+    <string name="license_status_free">وەشانی بێبەرامبەر</string>
+    <string name="license_status_pro_lifetime">وەشانی پرۆ چالاکە (هەمیشەیی)</string>
+    <string name="license_status_pro_until">وەشانی پرۆ چالاکە تا %1$s</string>
+    <string name="license_free_limits">بێبەرامبەر: تا %1$s کڕیار، ڕاپۆرتی ئەمڕۆ و نیشانەیەکی بچووکی بەرنامە لەسەر فاکتۆر. پرۆ: کڕیاری بێسنوور، ڕاپۆرتی هەفتانە و مانگانە لەگەڵ هێڵکاری و جیاکردنەوەی جۆری پارەدان، پاشەکەوتکردنی پاڵپشت، دەرکردنی ئێکسڵ و فاکتۆر بێ نیشانە.</string>
+    <string name="license_device_title">کۆدی ئامێر</string>
+    <string name="license_device_hint">ئەم کۆدە بۆ فرۆشیار بنێرە تا کلیلێکی تایبەت بەم مۆبایلە دروست بکات.</string>
+    <string name="license_copy_code">کۆپیکردنی کۆدی ئامێر</string>
+    <string name="license_copied">کۆد کۆپی کرا.</string>
+    <string name="license_key_label">کلیلی مۆڵەتنامە</string>
+    <string name="license_paste">لکاندن</string>
+    <string name="license_activate">چالاککردن</string>
+    <string name="license_activated">مۆڵەتنامە تۆمار کرا. سوپاس!</string>
+    <string name="license_remove">سڕینەوەی مۆڵەتنامە</string>
+    <string name="license_remove_title">مۆڵەتنامە بسڕدرێتەوە؟</string>
+    <string name="license_remove_body">ئەم مۆبایلە دەگەڕێتەوە بۆ وەشانی بێبەرامبەر. زانیاری کڕیاران ناسڕدرێتەوە و ئەگەر هەمان کلیل دووبارە بنووسیتەوە پرۆ چالاک دەبێتەوە.</string>
+    <string name="license_not_configured">ئەم وەشانەی بەرنامە کلیلی پشکنینی مۆڵەتنامەی نییە، بۆیە ناتوانێت مۆڵەتنامە وەربگرێت.</string>
+    <string name="license_paste_empty">هیچ شتێک نییە بۆ لکاندن: کلیپبۆرد بەتاڵە.</string>
+    <string name="license_err_not_configured">ئەم وەشانەی بەرنامە کلیلی پشکنینی مۆڵەتنامەی نییە.</string>
+    <string name="license_err_malformed">ئەم نووسینە لە کلیلی مۆڵەتنامە ناچێت. کلیلەکە بە تەواوی و بێ گۆڕانکاری کۆپی بکە.</string>
+    <string name="license_err_signature">ئەم کلیلە دروست نییە؛ یان گۆڕدراوە یان بۆ ئەم بەرنامەیە دروست نەکراوە.</string>
+    <string name="license_err_product">ئەم کلیلە بۆ ئەم بەرنامەیە نییە.</string>
+    <string name="license_err_device">ئەم کلیلە بۆ مۆبایلێکی تر دروست کراوە. کۆدی ئامێری ئەم مۆبایلە بۆ فرۆشیار بنێرە.</string>
+    <string name="license_err_expired">ئەم مۆڵەتنامەیە تەواو بووە. بۆ نوێکردنەوە پەیوەندی بە فرۆشیارەوە بکە.</string>
+    <string name="upgrade_action">وەشانی پرۆ</string>
+    <string name="upgrade_customer_limit_title">گەیشتیتە سنووری وەشانی بێبەرامبەر</string>
+    <string name="upgrade_customer_limit_body">وەشانی بێبەرامبەر تا %1$s کڕیار دەهێڵێتەوە. کڕیارانی ئێستا وەک خۆیان دەمێننەوە و کار دەکەن؛ بۆ زیادکردنی کڕیاری نوێ وەشانی پرۆ پێویستە.</string>
+    <string name="upgrade_close">داخستن</string>
+    <string name="report_locked">ڕاپۆرتی هەفتانە و مانگانە، هێڵکاری ١٢ مانگ و جیاکردنەوەی جۆری پارەدان لە وەشانی پرۆدایە.</string>
+    <string name="backup_locked">پاشەکەوتکردنی پاڵپشت و دەرکردنی ئێکسڵ لە وەشانی پرۆدایە. گەڕاندنەوە لە پاڵپشت هەمیشە بێبەرامبەرە.</string>
+
     <string-array name="jalali_months">
         <item>خاکەلێوە</item>
         <item>گوڵان</item>

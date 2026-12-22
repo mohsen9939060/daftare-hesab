@@ -360,6 +360,41 @@
     <string name="xl_yes">بله</string>
     <string name="xl_no">خیر</string>
 
+    <!-- Stage 11: license and free-version limits -->
+    <string name="license_title">نسخه‌ی حرفه‌ای</string>
+    <string name="license_summary_free">نسخه‌ی شما: رایگان</string>
+    <string name="license_summary_pro">نسخه‌ی شما: حرفه‌ای</string>
+    <string name="license_manage">مدیریت لایسنس</string>
+    <string name="license_status_free">نسخه‌ی رایگان</string>
+    <string name="license_status_pro_lifetime">نسخه‌ی حرفه‌ای فعال است (دائمی)</string>
+    <string name="license_status_pro_until">نسخه‌ی حرفه‌ای فعال است تا %1$s</string>
+    <string name="license_free_limits">رایگان: تا %1$s مشتری، گزارش امروز و نشان کوچک برنامه روی فاکتور. حرفه‌ای: مشتری نامحدود، گزارش هفتگی و ماهانه با نمودار و تفکیک نوع پرداخت، ذخیره‌ی بکاپ، خروجی اکسل و فاکتور بدون نشان.</string>
+    <string name="license_device_title">کد دستگاه</string>
+    <string name="license_device_hint">این کد را برای فروشنده بفرست تا کلید مخصوص همین گوشی را بسازد.</string>
+    <string name="license_copy_code">کپی کد دستگاه</string>
+    <string name="license_copied">کد کپی شد.</string>
+    <string name="license_key_label">کلید لایسنس</string>
+    <string name="license_paste">چسباندن</string>
+    <string name="license_activate">فعال‌سازی</string>
+    <string name="license_activated">لایسنس ثبت شد. ممنون!</string>
+    <string name="license_remove">حذف لایسنس</string>
+    <string name="license_remove_title">لایسنس حذف شود؟</string>
+    <string name="license_remove_body">این گوشی به نسخه‌ی رایگان برمی‌گردد. اطلاعات مشتری‌ها پاک نمی‌شود و اگر دوباره همین کلید را بزنی فعال می‌شود.</string>
+    <string name="license_not_configured">این نسخه‌ی برنامه کلید بررسی لایسنس ندارد، برای همین نمی‌تواند لایسنس را بپذیرد.</string>
+    <string name="license_paste_empty">چیزی برای چسباندن در کلیپ‌بورد نیست.</string>
+    <string name="license_err_not_configured">این نسخه‌ی برنامه کلید بررسی لایسنس ندارد.</string>
+    <string name="license_err_malformed">این متن شبیه کلید لایسنس نیست. کلید را کامل و بدون تغییر کپی کن.</string>
+    <string name="license_err_signature">این کلید معتبر نیست؛ یا تغییر کرده یا برای این برنامه ساخته نشده.</string>
+    <string name="license_err_product">این کلید برای این برنامه نیست.</string>
+    <string name="license_err_device">این کلید برای گوشی دیگری ساخته شده. کد دستگاه این گوشی را برای فروشنده بفرست.</string>
+    <string name="license_err_expired">این لایسنس تمام شده است. برای تمدید با فروشنده تماس بگیر.</string>
+    <string name="upgrade_action">نسخه‌ی حرفه‌ای</string>
+    <string name="upgrade_customer_limit_title">به سقف نسخه‌ی رایگان رسیدی</string>
+    <string name="upgrade_customer_limit_body">نسخه‌ی رایگان تا %1$s مشتری را نگه می‌دارد. مشتری‌های فعلی سر جایشان هستند و کار می‌کنند؛ برای افزودن مشتری تازه نسخه‌ی حرفه‌ای لازم است.</string>
+    <string name="upgrade_close">بستن</string>
+    <string name="report_locked">گزارش هفتگی و ماهانه، نمودار ۱۲ ماه و تفکیک نوع پرداخت در نسخه‌ی حرفه‌ای است.</string>
+    <string name="backup_locked">ذخیره‌ی بکاپ و خروجی اکسل در نسخه‌ی حرفه‌ای است. بازیابی از بکاپ همیشه رایگان است.</string>
+
     <string-array name="jalali_months">
         <item>فروردین</item>
         <item>اردیبهشت</item>

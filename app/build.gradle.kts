@@ -11,6 +11,12 @@ val versionParts: List<Int> = appVersionName.split(".").map { it.toInt() }
 require(versionParts.size == 3) { "APP_VERSION_NAME must look like 1.2.3" }
 val appVersionCode: Int = versionParts[0] * 10_000 + versionParts[1] * 100 + versionParts[2]
 
+// ---- License public key (NOT a secret): comes from the CI variable DAFTAR_LICENSE_PUBLIC_KEY, never from a file in the repo.
+// Blank = this build cannot check license keys and behaves as the free version.
+val licensePublicKey: String = (System.getenv("DAFTAR_LICENSE_PUBLIC_KEY") ?: providers.gradleProperty("DAFTAR_LICENSE_PUBLIC_KEY").orNull ?: "")
+    .filter { !it.isWhitespace() }
+require(Regex("[A-Za-z0-9+/=]*").matches(licensePublicKey)) { "DAFTAR_LICENSE_PUBLIC_KEY must be the Base64 text printed by dh_license.py" }
+
 // ---- Release signing: only configured when the CI provides the keystore via environment variables.
 val keystorePath: String? = System.getenv("DAFTAR_KEYSTORE_PATH")
 val hasReleaseKey: Boolean = !keystorePath.isNullOrBlank() && file(keystorePath).exists()
@@ -25,6 +31,7 @@ android {
         targetSdk = 35
         versionCode = appVersionCode
         versionName = appVersionName
+        buildConfigField("String", "LICENSE_PUBLIC_KEY", "\"$licensePublicKey\"")
     }
 
     signingConfigs {

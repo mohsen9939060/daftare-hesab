@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ir.daftarehesab.app.R
 import ir.daftarehesab.app.core.locale.AppLanguage
+import ir.daftarehesab.app.core.license.LicenseState
 import ir.daftarehesab.app.core.security.LockStore
 import ir.daftarehesab.app.data.backup.BackupFiles
 import ir.daftarehesab.app.ui.components.BackButton
@@ -38,6 +39,8 @@ fun SettingsScreen(
     onLanguageSelected: (AppLanguage) -> Unit,
     lockStore: LockStore,
     backupFiles: BackupFiles,
+    license: LicenseState,
+    onOpenLicense: () -> Unit,
     onDataRestored: () -> Unit,
     versionName: String,
     reminderTemplate: String,
@@ -102,12 +105,16 @@ fun SettingsScreen(
                 LanguagePicker(selected = selectedLanguage, onSelect = onLanguageSelected)
             }
 
+            LicenseSummary(state = license, onOpenLicense = onOpenLicense)
+
             LockSettings(store = lockStore, digitStyle = selectedLanguage.digitStyle)
 
             BackupSettings(
                 files = backupFiles,
                 digitStyle = selectedLanguage.digitStyle,
                 rightToLeft = selectedLanguage.isRtl,
+                backupAllowed = license.entitlements.backupAndExcel,
+                onUpgrade = onOpenLicense,
                 onRestored = onDataRestored,
             )
 

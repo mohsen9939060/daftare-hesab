@@ -39,6 +39,9 @@ class LedgerRepository(
 
     suspend fun getCustomer(id: Long): CustomerEntity? = db.customerDao().getById(id)
 
+    /** How many customers exist (the free version stops adding new ones at its limit). */
+    suspend fun customerCount(): Int = db.customerDao().count()
+
     /** Changes name, phone and note of a customer; the creation time is kept. */
     suspend fun updateCustomer(id: Long, name: String, phone: String?, note: String?): Result<Unit> {
         LedgerValidator.validateCustomer(name, phone, note)?.let {

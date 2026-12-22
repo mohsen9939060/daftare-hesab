@@ -21,9 +21,23 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
 
+    env:
+      # Public part of your license key pair (see license/tools/dh_license.py). A repository VARIABLE, not a secret.
+      DAFTAR_LICENSE_PUBLIC_KEY: ${{ vars.DAFTAR_LICENSE_PUBLIC_KEY }}
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Check license public key
+        run: |
+          if [ -z "$DAFTAR_LICENSE_PUBLIC_KEY" ]; then
+            if [ "${{ vars.DAFTAR_REQUIRE_LICENSE_KEY }}" = "true" ]; then
+              echo "::error::Repository variable DAFTAR_LICENSE_PUBLIC_KEY is empty and DAFTAR_REQUIRE_LICENSE_KEY=true."
+              exit 1
+            fi
+            echo "::warning::DAFTAR_LICENSE_PUBLIC_KEY is not set: this build cannot accept license keys (free version only). Set the variable, then set DAFTAR_REQUIRE_LICENSE_KEY=true to make this an error."
+          fi
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4

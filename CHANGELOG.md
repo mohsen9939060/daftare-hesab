@@ -2,6 +2,18 @@
 
 Format: [SemVer](https://semver.org/). Newest first.
 
+## 0.11.0 - 2026-12-22
+### Added
+- Pro license, fully offline: a key is `PAYLOAD.SIGNATURE` (RSA-2048 / SHA-256) bound to a short device code shown in Settings > Pro version; optional end date for subscriptions. The app holds only the public key (CI variable `DAFTAR_LICENSE_PUBLIC_KEY`).
+- License screen: status, device code with copy button, paste/activate box, remove license.
+- Free-version limits (one place: `Entitlements`): 20 customers (existing ones stay usable), today's report only, small badge on invoices, no backup file and no Excel export. Restoring a backup is always free.
+- Seller tool `license/tools/dh_license.py` (genkey / issue / pubkey) with a step-by-step guide in `license/README.md`.
+- CI: warns when the public key variable is missing (fails if `DAFTAR_REQUIRE_LICENSE_KEY=true`).
+- Unit tests: key verification (Python-made keys), device codes, free/pro limits.
+### Notes
+- Without the public key a build behaves as the free version. Store billing (Bazaar/Myket) is not connected.
+- A rolled-back phone clock cannot revive an expired subscription.
+
 ## 0.10.0 - 2026-12-21
 ### Added
 - Backup: Settings > Backup saves everything (customers, transactions, invoices, saved items, business name/phone/country code, reminder texts, logo) to one JSON file the person picks (Drive, memory card...). No storage permission is needed.

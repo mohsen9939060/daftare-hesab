@@ -264,7 +264,7 @@ footer.end{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);col
     <button type="button" data-theme-btn="graphite">گرافیت</button>
     <button type="button" data-theme-btn="contrast">کنتراست</button>
   </div>
-  <div class="sfoot">نسخه‌ی پروژه 0.10.0 · مستندات به‌روز با کد</div>
+  <div class="sfoot">نسخه‌ی پروژه 0.11.0 · مستندات به‌روز با کد</div>
 </aside>
 
 <main id="main"><div class="page">
@@ -281,30 +281,32 @@ footer.end{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);col
   <a class="cta" style="background:var(--surface-2);color:var(--text);border:1px solid var(--line);margin-inline-start:10px" href="#start">شروع سریع</a>
 </div>
 
-<section id="new" data-title="🆕 چه چیزی در این نسخه جدید است" data-group="جدید" data-k="new version 0.10.0 changelog backup restore excel بکاپ بازیابی اکسل جدید">
+<section id="new" data-title="🆕 چه چیزی در این نسخه جدید است" data-group="جدید" data-k="new version 0.11.0 changelog license pro لایسنس حرفه‌ای رایگان محدودیت جدید">
 <h2>🆕 چه چیزی در این نسخه جدید است</h2>
-<p class="lead">نسخه‌ی 0.10.0 — پشتیبان‌گیری، بازیابی و خروجی اکسل.</p>
-<div class="badges" style="margin:0 0 14px"><span class="badge">نسخه 0.10.0</span><span class="badge">مرحله ۱۰ از ۱۲: بکاپ و اکسل</span><span class="badge">۳۰ آذر ۱۴۰۵</span></div>
+<p class="lead">نسخه‌ی 0.11.0 — لایسنس آفلاین و محدودیت‌های نسخه‌ی رایگان.</p>
+<div class="badges" style="margin:0 0 14px"><span class="badge">نسخه 0.11.0</span><span class="badge">مرحله ۱۱ از ۱۲: لایسنس</span><span class="badge">۱ دی ۱۴۰۵</span></div>
 <h3>چه ساخته شد؟</h3>
 <ul>
-  <li><b>تنظیمات ← پشتیبان‌گیری:</b> «ذخیره‌ی بکاپ» همه‌ی اطلاعات (مشتری‌ها، تراکنش‌ها، فاکتورها، کالاهای ذخیره‌شده، نام/تلفن فروشگاه، متن یادآوری، لوگو) را در یک فایل می‌ریزد. خودت انتخاب می‌کنی کجا ذخیره شود (مثلاً Google Drive یا کارت حافظه).</li>
-  <li><b>بازیابی:</b> فایل بکاپ را انتخاب می‌کنی؛ برنامه اول آن را کامل بررسی می‌کند و می‌گوید چند مشتری/تراکنش/فاکتور دارد. اگر تأیید کنی، همه‌ی اطلاعات فعلی پاک و با فایل عوض می‌شود. اگر فایل خراب باشد یا وسط کار خطایی پیش بیاید، اطلاعات گوشی دست‌نخورده می‌ماند.</li>
-  <li><b>خروجی اکسل:</b> یک فایل با سه برگه: مشتری‌ها (با مانده)، تراکنش‌ها و فاکتورها. برای فارسی و کوردی راست‌به‌چپ است.</li>
+  <li><b>تنظیمات ← نسخه‌ی حرفه‌ای:</b> وضعیت (رایگان / حرفه‌ای تا فلان تاریخ / دائمی)، <b>کد دستگاه</b> با دکمه‌ی کپی، و کادر چسباندن کلید با دکمه‌ی «فعال‌سازی».</li>
+  <li><b>نسخه‌ی رایگان:</b> تا ۲۰ مشتری (مشتری‌های فعلی می‌مانند، فقط افزودن تازه بسته می‌شود)، فقط گزارش «امروز»، نشان کوچک روی فاکتور، بدون ذخیره‌ی بکاپ و بدون اکسل. بازیابی بکاپ همیشه رایگان است.</li>
+  <li><b>نسخه‌ی حرفه‌ای:</b> همه‌ی این‌ها باز است. کلید می‌تواند دائمی باشد یا تاریخ پایان داشته باشد (اشتراک).</li>
+  <li><b>ابزار فروشنده</b> در پوشه‌ی <code>license/tools</code> (پایتون، روی کامپیوتر خودت). راهنمای قدم‌به‌قدم در <code>license/README.md</code>.</li>
 </ul>
-<div class="callout warn"><span class="ic">!</span><div><p><b>بکاپ را جایی امن نگه دار.</b> بکاپ رمزنگاری نشده و نام و بدهی مشتری‌ها در آن خوانا است؛ آن را برای کسی نفرست. قفل برنامه و تم/زبان در بکاپ نیستند.</p></div></div>
-<div class="callout note"><span class="ic">i</span><div><p>بعد از بازیابی، یادآوری‌های «قول پرداخت» از روی داده‌ی بازیابی‌شده دوباره بررسی می‌شوند، ولی ممکن است اعلانی که قبلاً داده شده بود دوباره بیاید.</p></div></div>
-<div class="callout warn"><span class="ic">!</span><div><p><b>صادقانه:</b> کد هنوز روی گوشی کامپایل و دیده نشده. منطق بکاپ و نویسنده‌ی اکسل با کامپایلر واقعی کاتلین آزموده شد و فایل اکسل ساخته‌شده در پایتون (openpyxl) باز و خوانده شد؛ ولی صفحه‌ها، انتخاب‌گر فایل و بازیابی روی پایگاه‌داده‌ی واقعی فقط بازبینی شده‌اند.</p></div></div>
+<div class="callout warn"><span class="ic">!</span><div><p><b>کلید خصوصی را هیچ‌جا نگذار</b> (نه ریپو، نه ZIP، نه چت). ابزار آن را در پوشه‌ی <code>~/.daftare-license</code> کامپیوتر خودت می‌سازد. یک نسخه‌ی پشتیبان آفلاین از آن بگیر؛ اگر گم شود دیگر برای برنامه‌های منتشرشده کلید نمی‌توانی بسازی.</p></div></div>
+<div class="callout note"><span class="ic">i</span><div><p>تا وقتی متغیر <code>DAFTAR_LICENSE_PUBLIC_KEY</code> را در GitHub نگذاشته‌ای، برنامه هیچ کلیدی را قبول نمی‌کند و مثل نسخه‌ی رایگان کار می‌کند؛ ساخت فقط هشدار می‌دهد، خطا نمی‌دهد.</p></div></div>
+<div class="callout warn"><span class="ic">!</span><div><p><b>صادقانه:</b> کد هنوز روی گوشی کامپایل و دیده نشده. تأییدکننده‌ی کلید با کلیدهای ساخته‌شده‌ی ابزار پایتون آزمایش شد و ۵۶ تست خالص گذشت؛ صفحه‌ها فقط بازبینی شده‌اند. کلید آفلاین قابل لغو نیست و پرداخت درون‌برنامه‌ای بازار/مایکت هنوز وصل نیست.</p></div></div>
 <h3>کارهایی که باید تو انجام دهی</h3>
-<div class="cl" data-cl="todo-0-10-0">
-  <div class="cl-head"><b>چک‌لیست نسخه‌ی 0.10.0</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset">پاک کردن</button></div>
-  <label class="chk"><input type="checkbox" data-id="c1"><span>ZIP را push کن؛ اگر ساخت خطا داد، لاگ را بفرست. (نسخه‌ی 0.9.0 و قفل را هم اگر هنوز امتحان نکرده‌ای، چک‌لیستش را انجام بده.)</span></label>
-  <label class="chk"><input type="checkbox" data-id="c2"><span>تنظیمات ← بررسی داخلی ← اجرا: حالا ۱۶ ردیف «موفق» باید باشد (ردیف تازه: بکاپ و اکسل).</span></label>
-  <label class="chk"><input type="checkbox" data-id="c3"><span>چند مشتری با تراکنش و یک فاکتور بساز؛ «ذخیره‌ی بکاپ» را بزن و جایی ذخیره کن. فایل را در گوشی پیدا و باز کن (متن JSON است).</span></label>
-  <label class="chk"><input type="checkbox" data-id="c4"><span>یک مشتری را پاک کن، بعد «بازیابی» کن: پیام تأیید با تعداد درست می‌آید؟ بعد از تأیید همه چیز برگشت (مشتری، مانده، فاکتور، قول پرداخت، لوگو، نام فروشگاه)؟</span></label>
-  <label class="chk"><input type="checkbox" data-id="c5"><span>یک فایل دلخواه (مثلاً عکس یا PDF) را به‌عنوان بکاپ انتخاب کن: باید «این فایل بکاپ نیست» بگوید و داده‌ها را دست نزند.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c6"><span>«خروجی اکسل» را بزن و فایل را در Excel، Google Sheets یا LibreOffice باز کن: سه برگه، راست‌به‌چپ، مبلغ‌ها عدد و جمع‌پذیر؟ تاریخ‌ها درست؟</span></label>
-  <label class="chk"><input type="checkbox" data-id="c7"><span>قفل را روشن کن، بکاپ بگیر و بازیابی کن: قفل نباید عوض یا خاموش شود.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c8"><span>متن‌های کوردی بخش پشتیبان‌گیری را بخوان و غلط‌هایش را بگو.</span></label>
+<div class="cl" data-cl="todo-0-11-0">
+  <div class="cl-head"><b>چک‌لیست نسخه‌ی 0.11.0</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset">پاک کردن</button></div>
+  <label class="chk"><input type="checkbox" data-id="c1"><span>ZIP را push کن؛ ساخت باید هشدار «DAFTAR_LICENSE_PUBLIC_KEY is not set» بدهد (خطا نه). اگر خطا داد، لاگ را بفرست.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c2"><span>روی کامپیوتر خودت: <code>pip install cryptography</code> و <code>python license/tools/dh_license.py genkey</code>. متن کلید عمومی را در GitHub ← Settings ← Secrets and variables ← Actions ← <b>Variables</b> با نام <code>DAFTAR_LICENSE_PUBLIC_KEY</code> بگذار. پوشه‌ی کلید خصوصی را پشتیبان بگیر.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c3"><span>دوباره push (یا Run workflow) کن و APK جدید را نصب کن. در تنظیمات ← نسخه‌ی حرفه‌ای، پیام «کلید بررسی ندارد» نباید باشد.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c4"><span>کد دستگاه را کپی کن و با <code>dh_license.py issue --device کد --id test --days 7</code> کلید بساز؛ در برنامه بچسبان و فعال کن. وضعیت «حرفه‌ای تا …» با تاریخ شمسی درست؟</span></label>
+  <label class="chk"><input type="checkbox" data-id="c5"><span>با نسخه‌ی رایگان (کلید را حذف کن) ۲۰ مشتری بساز؛ مشتری بیست‌ویکم باید پیام سقف بدهد و دکمه‌اش به صفحه‌ی لایسنس برود. مشتری‌های قبلی باید کار کنند.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c6"><span>رایگان: گزارش‌ها فقط «امروز»؛ هفتگی/ماهانه قفل (🔒) و نمودار با کادر ارتقا؛ فاکتور نشان دارد؛ ذخیره‌ی بکاپ و اکسل پیام «نسخه‌ی حرفه‌ای» می‌دهند؛ بازیابی بکاپ آزاد است.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c7"><span>حرفه‌ای: همه چیز باز؛ فاکتور بدون نشان.</span></label>
+  <label class="chk"><input type="checkbox" data-id="c8"><span>کلید را یک حرف دستکاری کن، یا کلیدی برای کد دیگر بساز: پیام خطای درست می‌آید؟ کلید با <code>--days 1</code> و بعد از تمام شدن چه می‌شود؟</span></label>
+  <label class="chk"><input type="checkbox" data-id="c9"><span>متن‌های کوردی صفحه‌ی لایسنس را بخوان.</span></label>
 </div>
 </section>
 

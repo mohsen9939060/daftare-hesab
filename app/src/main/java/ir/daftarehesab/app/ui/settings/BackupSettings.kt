@@ -53,6 +53,8 @@ fun BackupSettings(
     files: BackupFiles,
     digitStyle: DigitStyle,
     rightToLeft: Boolean,
+    backupAllowed: Boolean,
+    onUpgrade: () -> Unit,
     onRestored: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -62,6 +64,7 @@ fun BackupSettings(
     var notice by remember { mutableStateOf<Notice?>(null) }
     // A checked backup waiting for the person's confirmation. Never saved across rotation.
     var pending by remember { mutableStateOf<BackupData?>(null) }
+    var showUpgrade by remember { mutableStateOf(false) }
 
     val saveLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
         if (uri != null) run(scope, { busy = it }, { notice = it }, R.string.backup_saved, R.string.backup_failed) { files.saveBackup(uri) }
@@ -97,9 +100,15 @@ fun BackupSettings(
             title = stringResource(R.string.section_backup),
             hint = stringResource(R.string.section_backup_hint),
         )
-        BackupButton(R.string.backup_save, enabled = !busy) { notice = null; saveLauncher.launch(files.suggestedName("json")) }
+        BackupButton(R.string.backup_save, enabled = !busy) {
+            notice = null
+            if (backupAllowed) saveLauncher.launch(files.suggestedName("json")) else showUpgrade = true
+        }
         BackupButton(R.string.backup_restore, enabled = !busy) { notice = null; openLauncher.launch(arrayOf("*/*")) }
-        BackupButton(R.string.backup_excel, enabled = !busy) { notice = null; excelLauncher.launch(files.suggestedName("xlsx")) }
+        BackupButton(R.string.backup_excel, enabled = !busy) {
+            notice = null
+            if (backupAllowed) excelLauncher.launch(files.suggestedName("xlsx")) else showUpgrade = true
+        }
         notice?.let {
             Text(
                 text = stringResource(it.text),
@@ -107,6 +116,24 @@ fun BackupSettings(
                 color = if (it.isError) DaftarTheme.extra.debt else DaftarTheme.extra.credit,
             )
         }
+    }
+
+    if (showUpgrade) {
+        AlertDialog(
+            onDismissRequest = { showUpgrade = false },
+            title = { Text(stringResource(R.string.upgrade_action)) },
+            text = { Text(stringResource(R.string.backup_locked)) },
+            confirmButton = {
+                TextButton(onClick = { showUpgrade = false; onUpgrade() }, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(stringResource(R.string.upgrade_action))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showUpgrade = false }, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(stringResource(R.string.upgrade_close))
+                }
+            },
+        )
     }
 
     pending?.let { data ->

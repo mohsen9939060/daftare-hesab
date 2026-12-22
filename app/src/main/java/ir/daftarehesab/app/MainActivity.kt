@@ -15,6 +15,8 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import ir.daftarehesab.app.core.locale.AppLanguage
 import ir.daftarehesab.app.core.locale.layoutDirection
+import ir.daftarehesab.app.core.license.AppLicense
+import ir.daftarehesab.app.core.license.LicenseStore
 import ir.daftarehesab.app.core.security.AppLock
 import ir.daftarehesab.app.core.security.LockStore
 import ir.daftarehesab.app.core.settings.SettingsStore
@@ -37,6 +39,7 @@ import ir.daftarehesab.app.ui.theme.ThemeId
 class MainActivity : AppCompatActivity() {
 
     private lateinit var lockStore: LockStore
+    private lateinit var licenseStore: LicenseStore
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
@@ -44,6 +47,8 @@ class MainActivity : AppCompatActivity() {
 
         val settings = SettingsStore(this)
         lockStore = LockStore(this)
+        licenseStore = LicenseStore(this, BuildConfig.LICENSE_PUBLIC_KEY)
+        AppLicense.refresh(licenseStore)
         // A fresh process starts locked when the lock is on; rotating or switching language does not lock.
         AppLock.start(lockStore.isEnabled)
         val database = AppDatabase.get(this)
@@ -82,6 +87,8 @@ class MainActivity : AppCompatActivity() {
                             settings = settings,
                             lockStore = lockStore,
                             backupFiles = backupFiles,
+                            licenseStore = licenseStore,
+                            license = AppLicense.state,
                             initialCustomerId = openCustomerId,
                             selectedTheme = themeId,
                             onThemeSelected = { picked ->
@@ -103,6 +110,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+        AppLicense.refresh(licenseStore) // a subscription may have ended while the app was away
         AppLock.onReturned(lockStore.isEnabled, lockStore.autoLockDelay, SystemClock.elapsedRealtime())
     }
 

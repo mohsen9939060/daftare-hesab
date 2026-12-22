@@ -359,6 +359,41 @@
     <string name="xl_yes">Yes</string>
     <string name="xl_no">No</string>
 
+    <!-- Stage 11: license and free-version limits -->
+    <string name="license_title">Pro version</string>
+    <string name="license_summary_free">Your version: Free</string>
+    <string name="license_summary_pro">Your version: Pro</string>
+    <string name="license_manage">Manage license</string>
+    <string name="license_status_free">Free version</string>
+    <string name="license_status_pro_lifetime">Pro version is active (lifetime)</string>
+    <string name="license_status_pro_until">Pro version is active until %1$s</string>
+    <string name="license_free_limits">Free: up to %1$s customers, today\'s report and a small app badge on invoices. Pro: unlimited customers, weekly and monthly reports with a chart and payment-method split, saving backups, Excel export and invoices without the badge.</string>
+    <string name="license_device_title">Device code</string>
+    <string name="license_device_hint">Send this code to the seller so they can make a key for this phone.</string>
+    <string name="license_copy_code">Copy device code</string>
+    <string name="license_copied">Code copied.</string>
+    <string name="license_key_label">License key</string>
+    <string name="license_paste">Paste</string>
+    <string name="license_activate">Activate</string>
+    <string name="license_activated">License saved. Thank you!</string>
+    <string name="license_remove">Remove license</string>
+    <string name="license_remove_title">Remove the license?</string>
+    <string name="license_remove_body">This phone goes back to the free version. Customer data is not erased, and entering the same key again turns Pro back on.</string>
+    <string name="license_not_configured">This build of the app has no key for checking licenses, so it cannot accept one.</string>
+    <string name="license_paste_empty">Nothing to paste: the clipboard is empty.</string>
+    <string name="license_err_not_configured">This build of the app has no key for checking licenses.</string>
+    <string name="license_err_malformed">This text does not look like a license key. Copy the whole key without changes.</string>
+    <string name="license_err_signature">This key is not valid: it was altered or not made for this app.</string>
+    <string name="license_err_product">This key is not for this app.</string>
+    <string name="license_err_device">This key was made for another phone. Send this phone\'s device code to the seller.</string>
+    <string name="license_err_expired">This license has ended. Contact the seller to renew it.</string>
+    <string name="upgrade_action">Pro version</string>
+    <string name="upgrade_customer_limit_title">You reached the free limit</string>
+    <string name="upgrade_customer_limit_body">The free version keeps up to %1$s customers. Your current customers stay and keep working; adding a new one needs the Pro version.</string>
+    <string name="upgrade_close">Close</string>
+    <string name="report_locked">Weekly and monthly reports, the 12-month chart and the payment-method split are in the Pro version.</string>
+    <string name="backup_locked">Saving a backup and the Excel export are in the Pro version. Restoring from a backup is always free.</string>
+
     <string-array name="jalali_months">
         <item>Farvardin</item>
         <item>Ordibehesht</item>

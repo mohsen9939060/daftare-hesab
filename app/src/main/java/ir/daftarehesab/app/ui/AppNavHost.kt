@@ -1,16 +1,27 @@
 package ir.daftarehesab.app.ui
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import ir.daftarehesab.app.R
 import ir.daftarehesab.app.core.settings.SettingsStore
 import ir.daftarehesab.app.core.locale.AppLanguage
+import ir.daftarehesab.app.core.format.DigitMapper
+import ir.daftarehesab.app.core.license.Entitlements
+import ir.daftarehesab.app.core.license.LicenseState
+import ir.daftarehesab.app.core.license.LicenseStore
 import ir.daftarehesab.app.core.security.LockStore
 import ir.daftarehesab.app.data.backup.BackupFiles
 import ir.daftarehesab.app.data.InvoiceRepository
@@ -24,14 +35,16 @@ import ir.daftarehesab.app.ui.diagnostics.DiagnosticsScreen
 import ir.daftarehesab.app.ui.invoice.InvoiceFormScreen
 import ir.daftarehesab.app.ui.invoice.InvoicePreviewScreen
 import ir.daftarehesab.app.ui.invoice.SavedItemsScreen
+import ir.daftarehesab.app.ui.license.LicenseScreen
 import ir.daftarehesab.app.ui.reminder.ReminderScreen
 import ir.daftarehesab.app.ui.reports.ReportsScreen
 import ir.daftarehesab.app.ui.settings.SettingsScreen
 import ir.daftarehesab.app.ui.theme.ThemeId
 import ir.daftarehesab.app.ui.transactions.TransactionFormScreen
+import kotlinx.coroutines.launch
 
 /** The screens of the app. */
-private enum class Screen { CUSTOMERS, CUSTOMER_DETAIL, CUSTOMER_FORM, TRANSACTION_FORM, REMINDER, INVOICE_FORM, INVOICE_PREVIEW, SAVED_ITEMS, REPORTS, SETTINGS, DIAGNOSTICS }
+private enum class Screen { CUSTOMERS, CUSTOMER_DETAIL, CUSTOMER_FORM, TRANSACTION_FORM, REMINDER, INVOICE_FORM, INVOICE_PREVIEW, SAVED_ITEMS, REPORTS, SETTINGS, LICENSE, DIAGNOSTICS }
 
 /**
  * Decides which screen is visible and where "Back" goes:
@@ -45,6 +58,8 @@ fun AppNavHost(
     settings: SettingsStore,
     lockStore: LockStore,
     backupFiles: BackupFiles,
+    licenseStore: LicenseStore,
+    license: LicenseState,
     initialCustomerId: Long?,
     selectedTheme: ThemeId,
     onThemeSelected: (ThemeId) -> Unit,
@@ -61,6 +76,8 @@ fun AppNavHost(
     var newTransactionType by rememberSaveable { mutableStateOf(TransactionType.PURCHASE) }
     var query by rememberSaveable { mutableStateOf("") }
     var sortOrder by rememberSaveable { mutableStateOf(SortOrder.HIGHEST_DEBT) }
+    val scope = rememberCoroutineScope()
+    var showCustomerLimit by remember { mutableStateOf(false) }
 
     // Each language has its own reminder text. `edited` is null while the language's default text is used.
     // (Deliberately not rememberSaveable: after a language change the new language's text must be shown.)
@@ -81,8 +98,15 @@ fun AppNavHost(
             sortOrder = sortOrder,
             onSortChange = { sortOrder = it },
             onAddCustomer = {
-                editingCustomerId = null
-                screen = Screen.CUSTOMER_FORM
+                // The free version keeps up to 20 customers; existing ones always stay usable.
+                scope.launch {
+                    if (license.entitlements.canAddCustomer(repository.customerCount())) {
+                        editingCustomerId = null
+                        screen = Screen.CUSTOMER_FORM
+                    } else {
+                        showCustomerLimit = true
+                    }
+                }
             },
             onOpenCustomer = { id ->
                 selectedCustomerId = id
@@ -164,6 +188,7 @@ fun AppNavHost(
                     businessName = businessName,
                     businessPhone = businessPhone,
                     language = language,
+                    showBadge = !license.entitlements.removeInvoiceBadge,
                     onBack = { screen = Screen.CUSTOMER_DETAIL },
                 )
             }
@@ -172,6 +197,8 @@ fun AppNavHost(
         Screen.REPORTS -> ReportsScreen(
             repository = repository,
             digitStyle = language.digitStyle,
+            fullReports = license.entitlements.fullReports,
+            onUpgrade = { screen = Screen.LICENSE },
             onOpenCustomer = { id ->
                 selectedCustomerId = id
                 screen = Screen.CUSTOMER_DETAIL
@@ -234,6 +261,8 @@ fun AppNavHost(
             onLanguageSelected = onLanguageSelected,
             lockStore = lockStore,
             backupFiles = backupFiles,
+            license = license,
+            onOpenLicense = { screen = Screen.LICENSE },
             onDataRestored = {
                 // The restored file replaced every customer, so old ids and open forms are meaningless.
                 selectedCustomerId = null
@@ -276,9 +305,42 @@ fun AppNavHost(
             onBack = { screen = Screen.CUSTOMERS },
         )
 
+        Screen.LICENSE -> LicenseScreen(
+            store = licenseStore,
+            state = license,
+            digitStyle = language.digitStyle,
+            onBack = { screen = Screen.SETTINGS },
+        )
+
         Screen.DIAGNOSTICS -> DiagnosticsScreen(
             digitStyle = language.digitStyle,
             onBack = { screen = Screen.SETTINGS },
+        )
+    }
+
+    if (showCustomerLimit) {
+        AlertDialog(
+            onDismissRequest = { showCustomerLimit = false },
+            title = { Text(stringResource(R.string.upgrade_customer_limit_title)) },
+            text = {
+                Text(
+                    stringResource(
+                        R.string.upgrade_customer_limit_body,
+                        DigitMapper.localize(Entitlements.FREE_MAX_CUSTOMERS.toString(), language.digitStyle),
+                    ),
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = { showCustomerLimit = false; screen = Screen.LICENSE },
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) { Text(stringResource(R.string.upgrade_action)) }
+            },
+            dismissButton = {
+                TextButton(onClick = { showCustomerLimit = false }, modifier = Modifier.heightIn(min = 48.dp)) {
+                    Text(stringResource(R.string.upgrade_close))
+                }
+            },
         )
     }
 }

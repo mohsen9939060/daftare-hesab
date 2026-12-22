@@ -50,6 +50,7 @@ import ir.daftarehesab.app.domain.PaymentMethod
 import ir.daftarehesab.app.domain.PeriodKind
 import ir.daftarehesab.app.domain.ReportMath
 import ir.daftarehesab.app.domain.ReportPeriods
+import ir.daftarehesab.app.ui.license.UpgradeCard
 import ir.daftarehesab.app.ui.components.BackButton
 import ir.daftarehesab.app.ui.components.ChoiceChip
 import ir.daftarehesab.app.ui.components.SectionTitle
@@ -70,6 +71,8 @@ private const val TOP_DEBTORS = 10
 fun ReportsScreen(
     repository: LedgerRepository,
     digitStyle: DigitStyle,
+    fullReports: Boolean,
+    onUpgrade: () -> Unit,
     onOpenCustomer: (Long) -> Unit,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
@@ -78,7 +81,9 @@ fun ReportsScreen(
     val resources = LocalContext.current.resources
     val today = remember { JalaliDate.today() }
 
-    var kind by rememberSaveable { mutableStateOf(PeriodKind.DAY) }
+    var kindChoice by rememberSaveable { mutableStateOf(PeriodKind.DAY) }
+    // Free version: today's report only (even if a pro choice was saved before a license ended).
+    val kind = if (fullReports) kindChoice else PeriodKind.DAY
     var anchorDay by rememberSaveable { mutableStateOf(today.toEpochDay()) }
     var selectedBar by rememberSaveable { mutableStateOf(CHART_MONTHS - 1) }
 
@@ -151,9 +156,16 @@ fun ReportsScreen(
                     modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup(),
                     horizontalArrangement = spacedBy(8.dp),
                 ) {
-                    ChoiceChip(stringResource(R.string.report_period_day), kind == PeriodKind.DAY, { kind = PeriodKind.DAY })
-                    ChoiceChip(stringResource(R.string.report_period_week), kind == PeriodKind.WEEK, { kind = PeriodKind.WEEK })
-                    ChoiceChip(stringResource(R.string.report_period_month), kind == PeriodKind.MONTH, { kind = PeriodKind.MONTH })
+                    val lockMark = if (fullReports) "" else " " + stringResource(R.string.symbol_lock)
+                    ChoiceChip(stringResource(R.string.report_period_day), kind == PeriodKind.DAY, { kindChoice = PeriodKind.DAY })
+                    ChoiceChip(
+                        stringResource(R.string.report_period_week) + lockMark, kind == PeriodKind.WEEK,
+                        { if (fullReports) kindChoice = PeriodKind.WEEK else onUpgrade() },
+                    )
+                    ChoiceChip(
+                        stringResource(R.string.report_period_month) + lockMark, kind == PeriodKind.MONTH,
+                        { if (fullReports) kindChoice = PeriodKind.MONTH else onUpgrade() },
+                    )
                 }
 
                 val months = stringArrayResource(R.array.jalali_months)
@@ -194,13 +206,15 @@ fun ReportsScreen(
                     ) { Text(stringResource(R.string.date_today), style = MaterialTheme.typography.labelLarge) }
                 }
 
-                PeriodCards(totals, methods, digitStyle, ::money)
+                PeriodCards(totals, if (fullReports) methods else emptyList(), digitStyle, ::money)
             }
 
             // ---- chart ----
             Column(verticalArrangement = spacedBy(12.dp)) {
                 SectionTitle(title = stringResource(R.string.report_chart_title))
-                if (series.all { it.total == 0L }) {
+                if (!fullReports) {
+                    UpgradeCard(message = stringResource(R.string.report_locked), onUpgrade = onUpgrade)
+                } else if (series.all { it.total == 0L }) {
                     Text(stringResource(R.string.report_chart_empty), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 } else {
                     ReportCard(containerColor = MaterialTheme.colorScheme.surface, bordered = true) {

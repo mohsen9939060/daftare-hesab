@@ -67,6 +67,7 @@ fun InvoicePreviewScreen(
     businessName: String,
     businessPhone: String,
     language: AppLanguage,
+    showBadge: Boolean,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -89,7 +90,7 @@ fun InvoicePreviewScreen(
             val customerName = ledger.getCustomer(customerId)?.name.orEmpty()
             loaded = withContext(Dispatchers.Default) {
                 val logo = LogoStore.load(context)
-                val document = InvoiceDocumentBuilder.build(context, data, customerName, businessName, businessPhone, logo, language)
+                val document = InvoiceDocumentBuilder.build(context, data, customerName, businessName, businessPhone, logo, language, showBadge)
                 LoadedInvoice(data.invoice.number, document, InvoiceRenderer(context, document).renderPng(PREVIEW_SCALE))
             }
         } catch (e: CancellationException) {
