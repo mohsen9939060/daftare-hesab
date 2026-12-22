@@ -15,8 +15,8 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import ir.daftarehesab.app.core.locale.AppLanguage
 import ir.daftarehesab.app.core.locale.layoutDirection
-import ir.daftarehesab.app.core.license.AppLicense
-import ir.daftarehesab.app.core.license.LicenseStore
+import ir.daftarehesab.app.core.pro.AppLicense
+import ir.daftarehesab.app.core.pro.LicenseStore
 import ir.daftarehesab.app.core.security.AppLock
 import ir.daftarehesab.app.core.security.LockStore
 import ir.daftarehesab.app.core.settings.SettingsStore

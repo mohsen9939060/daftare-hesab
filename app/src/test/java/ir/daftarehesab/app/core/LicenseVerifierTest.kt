@@ -1,11 +1,11 @@
 package ir.daftarehesab.app.core
 
-import ir.daftarehesab.app.core.license.DeviceCode
-import ir.daftarehesab.app.core.license.Entitlements
-import ir.daftarehesab.app.core.license.LicenseCheck
-import ir.daftarehesab.app.core.license.LicenseProblem
-import ir.daftarehesab.app.core.license.LicenseTier
-import ir.daftarehesab.app.core.license.LicenseVerifier
+import ir.daftarehesab.app.core.pro.DeviceCode
+import ir.daftarehesab.app.core.pro.Entitlements
+import ir.daftarehesab.app.core.pro.LicenseCheck
+import ir.daftarehesab.app.core.pro.LicenseProblem
+import ir.daftarehesab.app.core.pro.LicenseTier
+import ir.daftarehesab.app.core.pro.LicenseVerifier
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

@@ -50,7 +50,7 @@ import ir.daftarehesab.app.domain.PaymentMethod
 import ir.daftarehesab.app.domain.PeriodKind
 import ir.daftarehesab.app.domain.ReportMath
 import ir.daftarehesab.app.domain.ReportPeriods
-import ir.daftarehesab.app.ui.license.UpgradeCard
+import ir.daftarehesab.app.ui.pro.UpgradeCard
 import ir.daftarehesab.app.ui.components.BackButton
 import ir.daftarehesab.app.ui.components.ChoiceChip
 import ir.daftarehesab.app.ui.components.SectionTitle

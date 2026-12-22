@@ -19,9 +19,9 @@ import ir.daftarehesab.app.R
 import ir.daftarehesab.app.core.settings.SettingsStore
 import ir.daftarehesab.app.core.locale.AppLanguage
 import ir.daftarehesab.app.core.format.DigitMapper
-import ir.daftarehesab.app.core.license.Entitlements
-import ir.daftarehesab.app.core.license.LicenseState
-import ir.daftarehesab.app.core.license.LicenseStore
+import ir.daftarehesab.app.core.pro.Entitlements
+import ir.daftarehesab.app.core.pro.LicenseState
+import ir.daftarehesab.app.core.pro.LicenseStore
 import ir.daftarehesab.app.core.security.LockStore
 import ir.daftarehesab.app.data.backup.BackupFiles
 import ir.daftarehesab.app.data.InvoiceRepository
@@ -35,7 +35,7 @@ import ir.daftarehesab.app.ui.diagnostics.DiagnosticsScreen
 import ir.daftarehesab.app.ui.invoice.InvoiceFormScreen
 import ir.daftarehesab.app.ui.invoice.InvoicePreviewScreen
 import ir.daftarehesab.app.ui.invoice.SavedItemsScreen
-import ir.daftarehesab.app.ui.license.LicenseScreen
+import ir.daftarehesab.app.ui.pro.LicenseScreen
 import ir.daftarehesab.app.ui.reminder.ReminderScreen
 import ir.daftarehesab.app.ui.reports.ReportsScreen
 import ir.daftarehesab.app.ui.settings.SettingsScreen

@@ -23,7 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ir.daftarehesab.app.R
 import ir.daftarehesab.app.core.locale.AppLanguage
-import ir.daftarehesab.app.core.license.LicenseState
+import ir.daftarehesab.app.core.pro.LicenseState
 import ir.daftarehesab.app.core.security.LockStore
 import ir.daftarehesab.app.data.backup.BackupFiles
 import ir.daftarehesab.app.ui.components.BackButton

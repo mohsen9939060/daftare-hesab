@@ -2,6 +2,10 @@
 
 Format: [SemVer](https://semver.org/). Newest first.
 
+## 0.11.1 - 2026-12-22
+### Fixed
+- Build failed with "Unresolved reference 'license'": the license code lived in source folders named `license`, which were missing from the repository after copying the ZIP (a copy rule that skips any folder called `license` is the likely cause). The code now lives in `core/pro` and `ui/pro` (package names changed; no behaviour change). The seller tool stays in the root `license/` folder, which the app build does not need.
+
 ## 0.11.0 - 2026-12-22
 ### Added
 - Pro license, fully offline: a key is `PAYLOAD.SIGNATURE` (RSA-2048 / SHA-256) bound to a short device code shown in Settings > Pro version; optional end date for subscriptions. The app holds only the public key (CI variable `DAFTAR_LICENSE_PUBLIC_KEY`).

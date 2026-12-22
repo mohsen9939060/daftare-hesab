@@ -12,7 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import ir.daftarehesab.app.R
-import ir.daftarehesab.app.core.license.LicenseState
+import ir.daftarehesab.app.core.pro.LicenseState
 import ir.daftarehesab.app.ui.components.SectionTitle
 
 /** One line in Settings: which version this is, and a button to the license screen. */
