@@ -1,5 +1,7 @@
 package ir.daftarehesab.app.ui.transactions
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -60,6 +62,7 @@ import ir.daftarehesab.app.ui.components.SectionTitle
 import ir.daftarehesab.app.ui.theme.DaftarTheme
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import ir.daftarehesab.app.ui.components.announced
 
 /**
  * Record or edit a purchase / payment of one customer: amount, Persian date, optional note and,
@@ -169,6 +172,7 @@ fun TransactionFormScreen(
                 ),
                 style = MaterialTheme.typography.headlineMedium,
                 color = if (type == TransactionType.PURCHASE) DaftarTheme.extra.debt else DaftarTheme.extra.credit,
+                modifier = Modifier.semantics { heading() },
             )
 
             if (!loaded) {
@@ -255,6 +259,7 @@ fun TransactionFormScreen(
                         stringResource(R.string.error_save_failed),
                         style = MaterialTheme.typography.bodyMedium,
                         color = DaftarTheme.extra.debt,
+                        modifier = Modifier.announced(),
                     )
                 }
 

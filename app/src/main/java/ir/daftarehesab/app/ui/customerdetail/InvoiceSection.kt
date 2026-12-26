@@ -30,6 +30,7 @@ import ir.daftarehesab.app.data.db.InvoiceSummary
 import ir.daftarehesab.app.ui.components.SectionTitle
 import ir.daftarehesab.app.ui.format.DateText
 import ir.daftarehesab.app.ui.theme.DaftarTheme
+import ir.daftarehesab.app.ui.components.isLargeFont
 
 /**
  * The invoices of one customer: a "new invoice" button and one row per invoice. Tapping a row edits the
@@ -57,6 +58,22 @@ fun InvoiceSection(
         invoices.forEach { invoice ->
             val date = runCatching { JalaliDate.fromEpochDay(invoice.dateEpochDay) }.getOrNull()
                 ?.let { DateText.numeric(it, digitStyle) }.orEmpty()
+            val large = isLargeFont()
+            val totals: @Composable () -> Unit = {
+                Text(
+                    stringResource(R.string.money_with_unit, MoneyFormatter.format(invoice.total, digitStyle)),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = colors.primary,
+                )
+                Text(
+                    stringResource(if (invoice.registeredAsDebt) R.string.invoice_registered else R.string.invoice_not_registered),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = if (invoice.registeredAsDebt) extra.debt else colors.onSurfaceVariant,
+                    modifier = Modifier
+                        .background(if (invoice.registeredAsDebt) extra.debtContainer else colors.surfaceVariant, RoundedCornerShape(8.dp))
+                        .padding(horizontal = 8.dp, vertical = 2.dp),
+                )
+            }
             Surface(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp),
@@ -80,22 +97,9 @@ fun InvoiceSection(
                                 color = colors.onBackground,
                             )
                             Text(date, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                            if (large) totals()
                         }
-                        Column(horizontalAlignment = Alignment.End) {
-                            Text(
-                                stringResource(R.string.money_with_unit, MoneyFormatter.format(invoice.total, digitStyle)),
-                                style = MaterialTheme.typography.titleMedium,
-                                color = colors.primary,
-                            )
-                            Text(
-                                stringResource(if (invoice.registeredAsDebt) R.string.invoice_registered else R.string.invoice_not_registered),
-                                style = MaterialTheme.typography.labelMedium,
-                                color = if (invoice.registeredAsDebt) extra.debt else colors.onSurfaceVariant,
-                                modifier = Modifier
-                                    .background(if (invoice.registeredAsDebt) extra.debtContainer else colors.surfaceVariant, RoundedCornerShape(8.dp))
-                                    .padding(horizontal = 8.dp, vertical = 2.dp),
-                            )
-                        }
+                        if (!large) Column(horizontalAlignment = Alignment.End) { totals() }
                     }
                     TextButton(
                         onClick = { onShareInvoice(invoice.id) },

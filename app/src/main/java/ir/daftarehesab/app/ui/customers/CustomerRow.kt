@@ -33,6 +33,8 @@ import ir.daftarehesab.app.domain.BalanceStatus
 import ir.daftarehesab.app.ui.format.DateText
 import ir.daftarehesab.app.ui.theme.DaftarTheme
 import kotlin.math.abs
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import ir.daftarehesab.app.ui.components.isLargeFont
 
 /**
  * One customer in the list: initial, name, last transaction date, and the balance in red (owes)
@@ -74,6 +76,28 @@ fun CustomerRow(
         ?.let { date -> stringResource(R.string.customer_last_transaction, DateText.numeric(date, digitStyle)) }
         ?: stringResource(R.string.customer_no_transactions)
 
+    val large = isLargeFont()
+    val balance: @Composable () -> Unit = {
+        if (status != BalanceStatus.SETTLED) {
+            Text(
+                text = stringResource(
+                    R.string.money_with_unit,
+                    MoneyFormatter.format(abs(customer.balance), digitStyle),
+                ),
+                style = MaterialTheme.typography.titleMedium,
+                color = amountColor,
+            )
+        }
+        Text(
+            text = statusLabel,
+            style = MaterialTheme.typography.labelMedium,
+            color = amountColor,
+            modifier = Modifier
+                .background(chipColor, RoundedCornerShape(8.dp))
+                .padding(horizontal = 8.dp, vertical = 2.dp),
+        )
+    }
+
     Surface(
         modifier = modifier
             .fillMaxWidth()
@@ -88,7 +112,8 @@ fun CustomerRow(
             horizontalArrangement = spacedBy(12.dp),
         ) {
             Box(
-                modifier = Modifier.size(44.dp).background(colors.primaryContainer, CircleShape),
+                // Decoration only: the full name is read right after it.
+                modifier = Modifier.size(44.dp).background(colors.primaryContainer, CircleShape).clearAndSetSemantics {},
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -109,30 +134,13 @@ fun CustomerRow(
                     text = lastText,
                     style = MaterialTheme.typography.bodySmall,
                     color = colors.onSurfaceVariant,
-                    maxLines = 1,
+                    maxLines = if (large) 3 else 1,
                     overflow = TextOverflow.Ellipsis,
                 )
+                // With a large system font the amount moves under the name instead of squeezing it.
+                if (large) balance()
             }
-            Column(horizontalAlignment = Alignment.End) {
-                if (status != BalanceStatus.SETTLED) {
-                    Text(
-                        text = stringResource(
-                            R.string.money_with_unit,
-                            MoneyFormatter.format(abs(customer.balance), digitStyle),
-                        ),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = amountColor,
-                    )
-                }
-                Text(
-                    text = statusLabel,
-                    style = MaterialTheme.typography.labelMedium,
-                    color = amountColor,
-                    modifier = Modifier
-                        .background(chipColor, RoundedCornerShape(8.dp))
-                        .padding(horizontal = 8.dp, vertical = 2.dp),
-                )
-            }
+            if (!large) Column(horizontalAlignment = Alignment.End) { balance() }
         }
     }
 }

@@ -31,6 +31,7 @@ import ir.daftarehesab.app.ui.format.DateText
 import ir.daftarehesab.app.ui.theme.DaftarTheme
 import ir.daftarehesab.app.ui.transactions.labelRes
 import kotlin.math.abs
+import ir.daftarehesab.app.ui.components.isLargeFont
 
 /** One line of the statement: type, date, note, amount and the running balance after it. */
 @Composable
@@ -79,7 +80,7 @@ fun TransactionRow(
             modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp).padding(14.dp),
             verticalArrangement = spacedBy(6.dp),
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = spacedBy(10.dp)) {
+            val typeChip: @Composable () -> Unit = {
                 Text(
                     text = typeLabel,
                     style = MaterialTheme.typography.labelMedium,
@@ -88,17 +89,32 @@ fun TransactionRow(
                         .background(accentContainer, RoundedCornerShape(8.dp))
                         .padding(horizontal = 10.dp, vertical = 2.dp),
                 )
+            }
+            val dateLabel: @Composable (Modifier) -> Unit = { textModifier ->
                 Text(
                     text = dateText,
                     style = MaterialTheme.typography.bodyMedium,
                     color = colors.onSurfaceVariant,
-                    modifier = Modifier.weight(1f),
+                    modifier = textModifier,
                 )
+            }
+            val amount: @Composable () -> Unit = {
                 Text(
                     text = stringResource(R.string.money_with_unit, MoneyFormatter.format(tx.amount, digitStyle)),
                     style = MaterialTheme.typography.titleMedium,
                     color = accent,
                 )
+            }
+            if (isLargeFont()) {
+                typeChip()
+                dateLabel(Modifier)
+                amount()
+            } else {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = spacedBy(10.dp)) {
+                    typeChip()
+                    dateLabel(Modifier.weight(1f))
+                    amount()
+                }
             }
             if (!tx.note.isNullOrBlank()) {
                 Text(text = tx.note, style = MaterialTheme.typography.bodyMedium, color = colors.onBackground)

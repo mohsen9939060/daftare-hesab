@@ -40,6 +40,7 @@ import ir.daftarehesab.app.core.format.DigitStyle
 import ir.daftarehesab.app.core.security.PinHasher
 import ir.daftarehesab.app.ui.theme.DaftarTheme
 import kotlinx.coroutines.delay
+import ir.daftarehesab.app.ui.components.announced
 
 /**
  * A PIN prompt: a title, four dots, a message line, and a large number pad.
@@ -88,6 +89,7 @@ fun PinEntry(
                     style = MaterialTheme.typography.bodyLarge,
                     color = DaftarTheme.extra.debt,
                     textAlign = TextAlign.Center,
+                    modifier = Modifier.announced(),
                 )
             }
         }

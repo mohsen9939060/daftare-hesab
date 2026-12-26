@@ -1,7 +1,6 @@
 package ir.daftarehesab.app.ui.reports
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement.spacedBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,6 +27,9 @@ import ir.daftarehesab.app.core.format.DigitStyle
 import ir.daftarehesab.app.core.format.MoneyFormatter
 import ir.daftarehesab.app.domain.ChartMath
 import ir.daftarehesab.app.domain.MonthPoint
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.clearAndSetSemantics
 
 /**
  * A simple bar chart of monthly sales: one column per month, oldest first (so in right-to-left
@@ -46,6 +48,8 @@ fun SalesBarChart(
     val months = stringArrayResource(R.array.jalali_months)
     val fractions = ChartMath.barFractions(points.map { it.total })
     val selected = points.getOrNull(selectedIndex)
+    // A size in dp turned into sp stays the same whatever the system font scale is.
+    val axisFontSize = with(LocalDensity.current) { 12.dp.toSp() }
 
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = spacedBy(8.dp)) {
         if (selected != null) {
@@ -72,7 +76,7 @@ fun SalesBarChart(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
-                        .clickable(role = Role.Button) { onSelect(index) }
+                        .selectable(selected = index == selectedIndex, role = Role.Button) { onSelect(index) }
                         .semantics { contentDescription = description },
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
@@ -89,9 +93,13 @@ fun SalesBarChart(
                     }
                     Text(
                         text = DigitMapper.localize(point.month.toString(), digitStyle),
-                        style = MaterialTheme.typography.labelMedium,
+                        // Twelve narrow columns: the axis number must not grow past its column.
+                        // The full month and amount are read aloud and shown above the chart.
+                        style = MaterialTheme.typography.labelMedium.copy(fontSize = axisFontSize),
                         color = if (index == selectedIndex) colors.primary else colors.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 4.dp),
+                        maxLines = 1,
+                        softWrap = false,
+                        modifier = Modifier.padding(top = 4.dp).clearAndSetSemantics {},
                     )
                 }
             }

@@ -58,6 +58,9 @@ import ir.daftarehesab.app.ui.format.DateText
 import ir.daftarehesab.app.ui.theme.DaftarTheme
 import ir.daftarehesab.app.ui.transactions.labelRes
 import kotlin.math.abs
+import ir.daftarehesab.app.ui.components.isLargeFont
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 
 private const val CHART_MONTHS = 12
 private const val TOP_DEBTORS = 10
@@ -123,6 +126,7 @@ fun ReportsScreen(
                 text = stringResource(R.string.reports_title),
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.semantics { heading() },
             )
 
             // ---- total receivables ----
@@ -247,8 +251,15 @@ fun ReportsScreen(
                                 style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
-                            Text(customer.name, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.weight(1f))
-                            Text(money(abs(customer.balance)), style = MaterialTheme.typography.titleMedium, color = DaftarTheme.extra.debt)
+                            val large = isLargeFont()
+                            val debt: @Composable () -> Unit = {
+                                Text(money(abs(customer.balance)), style = MaterialTheme.typography.titleMedium, color = DaftarTheme.extra.debt)
+                            }
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(customer.name, style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onBackground)
+                                if (large) debt()
+                            }
+                            if (!large) debt()
                         }
                     }
                 }

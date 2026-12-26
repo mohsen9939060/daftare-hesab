@@ -1,5 +1,7 @@
 package ir.daftarehesab.app.ui.customerdetail
 
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.heading
 import android.Manifest
 import android.os.Build
 import android.widget.Toast
@@ -260,7 +262,12 @@ private fun Header(
         BackButton(onClick = onBack)
 
         Column(verticalArrangement = spacedBy(2.dp)) {
-            Text(customer.name, style = MaterialTheme.typography.headlineMedium, color = colors.onBackground)
+            Text(
+                customer.name,
+                style = MaterialTheme.typography.headlineMedium,
+                color = colors.onBackground,
+                modifier = Modifier.semantics { heading() },
+            )
             if (!customer.phone.isNullOrBlank()) {
                 Text(customer.phone, style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant)
                 CallButton(customer.phone)

@@ -49,6 +49,8 @@ import ir.daftarehesab.app.ui.components.BackButton
 import ir.daftarehesab.app.ui.theme.DaftarTheme
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 
 /**
  * Add a customer ([customerId] == null) or edit one. Offers the contact picker when adding, and a
@@ -154,6 +156,7 @@ fun CustomerFormScreen(
                 text = stringResource(if (isEdit) R.string.form_title_edit else R.string.form_title_add),
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.semantics { heading() },
             )
 
             if (!loaded) {

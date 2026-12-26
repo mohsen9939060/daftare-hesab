@@ -29,6 +29,9 @@ import ir.daftarehesab.app.core.date.JalaliDate
 import ir.daftarehesab.app.core.date.JalaliDateStepper
 import ir.daftarehesab.app.core.format.DigitMapper
 import ir.daftarehesab.app.core.format.DigitStyle
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.semantics.clearAndSetSemantics
 
 /**
  * A Persian-calendar date chooser with large "+" and "-" buttons for day, month and year
@@ -48,7 +51,7 @@ fun JalaliDatePickerDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.date_picker_title)) },
         text = {
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+            val steppers: @Composable () -> Unit = {
                 Stepper(
                     label = stringResource(R.string.date_picker_day),
                     value = DigitMapper.localize(date.day.toString(), digitStyle),
@@ -67,6 +70,16 @@ fun JalaliDatePickerDialog(
                     onUp = { date = JalaliDateStepper.stepYear(date, 1) },
                     onDown = { date = JalaliDateStepper.stepYear(date, -1) },
                 )
+            }
+            // Three columns do not fit with a large font, so they are stacked and can scroll.
+            if (isLargeFont()) {
+                Column(
+                    modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) { steppers() }
+            } else {
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) { steppers() }
             }
         },
         confirmButton = {
@@ -92,12 +105,12 @@ private fun Stepper(label: String, value: String, onUp: () -> Unit, onDown: () -
             onClick = onUp,
             modifier = Modifier.widthIn(min = 64.dp).heightIn(min = 48.dp).semantics { contentDescription = increase },
             contentPadding = PaddingValues(0.dp),
-        ) { Text(stringResource(R.string.symbol_plus), style = MaterialTheme.typography.titleLarge) }
-        Text(value, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
+        ) { Text(stringResource(R.string.symbol_plus), style = MaterialTheme.typography.titleLarge, modifier = Modifier.clearAndSetSemantics {}) }
+        Text(value, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground, modifier = Modifier.announced())
         OutlinedButton(
             onClick = onDown,
             modifier = Modifier.widthIn(min = 64.dp).heightIn(min = 48.dp).semantics { contentDescription = decrease },
             contentPadding = PaddingValues(0.dp),
-        ) { Text(stringResource(R.string.symbol_minus), style = MaterialTheme.typography.titleLarge) }
+        ) { Text(stringResource(R.string.symbol_minus), style = MaterialTheme.typography.titleLarge, modifier = Modifier.clearAndSetSemantics {}) }
     }
 }

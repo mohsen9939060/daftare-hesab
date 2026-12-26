@@ -29,6 +29,8 @@ import ir.daftarehesab.app.data.backup.BackupFiles
 import ir.daftarehesab.app.ui.components.BackButton
 import ir.daftarehesab.app.ui.components.SectionTitle
 import ir.daftarehesab.app.ui.theme.ThemeId
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 
 /** Settings: appearance (theme), language, and the internal check page. More settings arrive in later stages. */
 @Composable
@@ -79,6 +81,7 @@ fun SettingsScreen(
                 text = stringResource(R.string.settings_title),
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.semantics { heading() },
             )
 
             Column(verticalArrangement = spacedBy(12.dp)) {

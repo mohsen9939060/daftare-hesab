@@ -51,6 +51,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 
 private class LoadedInvoice(val number: Int, val document: InvoiceDocument, val preview: Bitmap)
 
@@ -138,6 +140,7 @@ fun InvoicePreviewScreen(
                 text = stringResource(R.string.invoice_preview_title),
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.semantics { heading() },
             )
 
             val current = loaded

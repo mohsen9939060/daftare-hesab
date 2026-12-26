@@ -2,6 +2,12 @@
 
 Format: [SemVer](https://semver.org/). Newest first.
 
+## 0.13.0 - 2026-12-26
+### Improved (accessibility)
+- Large system font (1.3x and up): amounts move under names in customer, invoice and top-debtor rows; transaction rows and the date picker are stacked.
+- Screen readers: screen titles are headings; errors, activation results and date changes are announced; chart columns report their selected state; decorative letters and symbols are skipped.
+- The chart's axis numbers no longer grow past their narrow columns.
+
 ## 0.12.0 - 2026-12-26
 ### Added
 - Offline crash report: the last crash is stored in private app storage and can be shared or deleted in Settings > Support. Exception messages are left out so no customer data is included.

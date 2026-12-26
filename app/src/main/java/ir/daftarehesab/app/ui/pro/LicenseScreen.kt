@@ -53,6 +53,9 @@ import ir.daftarehesab.app.export.xlsx.ExcelExport
 import ir.daftarehesab.app.ui.components.BackButton
 import ir.daftarehesab.app.ui.components.SectionTitle
 import ir.daftarehesab.app.ui.theme.DaftarTheme
+import ir.daftarehesab.app.ui.components.announced
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 
 private data class Notice(@StringRes val text: Int, val isError: Boolean)
 
@@ -91,6 +94,7 @@ fun LicenseScreen(
                 text = stringResource(R.string.license_title),
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.semantics { heading() },
             )
 
             // ---- status ----
@@ -185,6 +189,7 @@ fun LicenseScreen(
                         text = stringResource(it.text),
                         style = MaterialTheme.typography.bodyLarge,
                         color = if (it.isError) DaftarTheme.extra.debt else DaftarTheme.extra.credit,
+                        modifier = Modifier.announced(),
                     )
                 }
             }

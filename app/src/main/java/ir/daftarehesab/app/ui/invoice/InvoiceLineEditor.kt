@@ -28,6 +28,7 @@ import ir.daftarehesab.app.core.format.MoneyParser
 import ir.daftarehesab.app.domain.InvoiceMath
 import ir.daftarehesab.app.domain.LineDraft
 import ir.daftarehesab.app.ui.theme.DaftarTheme
+import ir.daftarehesab.app.ui.components.announced
 
 /** One editable invoice row: name, quantity, unit price, its live total, "save to list" and "remove". */
 @Composable
@@ -93,7 +94,7 @@ fun InvoiceLineEditor(
                 )
             }
             if (errorText != null) {
-                Text(errorText, style = MaterialTheme.typography.bodyMedium, color = DaftarTheme.extra.debt)
+                Text(errorText, style = MaterialTheme.typography.bodyMedium, color = DaftarTheme.extra.debt, modifier = Modifier.announced())
             }
             Row(horizontalArrangement = spacedBy(8.dp)) {
                 OutlinedButton(onClick = onSaveToList, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {

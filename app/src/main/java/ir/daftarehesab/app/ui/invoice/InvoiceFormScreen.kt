@@ -66,6 +66,9 @@ import ir.daftarehesab.app.ui.components.SectionTitle
 import ir.daftarehesab.app.ui.theme.DaftarTheme
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import ir.daftarehesab.app.ui.components.announced
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 
 /**
  * Write or edit an invoice of one customer: items (typed or picked from the saved list), discount,
@@ -216,6 +219,7 @@ fun InvoiceFormScreen(
                 text = stringResource(if (isEdit) R.string.invoice_form_title_edit else R.string.invoice_form_title_new),
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.semantics { heading() },
             )
 
             if (!loaded) {
@@ -274,7 +278,7 @@ fun InvoiceFormScreen(
                 // --- general problems (not tied to a row) ---
                 val generalError = problem?.takeIf { it.lineIndex == null }
                 if (generalError != null && generalError.error != InvoiceError.DISCOUNT_INVALID) {
-                    Text(stringResource(generalError.error.messageRes()), style = MaterialTheme.typography.bodyMedium, color = DaftarTheme.extra.debt)
+                    Text(stringResource(generalError.error.messageRes()), style = MaterialTheme.typography.bodyMedium, color = DaftarTheme.extra.debt, modifier = Modifier.announced())
                 }
 
                 OutlinedTextField(
@@ -346,10 +350,10 @@ fun InvoiceFormScreen(
                 }
 
                 if (problem?.error == InvoiceError.TOTAL_NOT_POSITIVE_FOR_DEBT) {
-                    Text(stringResource(R.string.invoice_error_debt_total), style = MaterialTheme.typography.bodyMedium, color = DaftarTheme.extra.debt)
+                    Text(stringResource(R.string.invoice_error_debt_total), style = MaterialTheme.typography.bodyMedium, color = DaftarTheme.extra.debt, modifier = Modifier.announced())
                 }
                 if (validationError != null && validationError != ValidationError.NOTE_TOO_LONG || saveFailed) {
-                    Text(stringResource(R.string.error_save_failed), style = MaterialTheme.typography.bodyMedium, color = DaftarTheme.extra.debt)
+                    Text(stringResource(R.string.error_save_failed), style = MaterialTheme.typography.bodyMedium, color = DaftarTheme.extra.debt, modifier = Modifier.announced())
                 }
 
                 Button(

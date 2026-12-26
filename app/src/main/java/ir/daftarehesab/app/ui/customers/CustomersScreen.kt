@@ -44,6 +44,8 @@ import ir.daftarehesab.app.ui.theme.DaftarTheme
 import java.util.Locale
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 
 /** What the list screen is showing right now. */
 private sealed interface CustomersUiState {
@@ -93,6 +95,7 @@ fun CustomersScreen(
                 text = stringResource(R.string.customers_title),
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.semantics { heading() },
                 modifier = Modifier.padding(top = 16.dp),
             )
             Row(horizontalArrangement = spacedBy(8.dp)) {

@@ -41,6 +41,9 @@ import ir.daftarehesab.app.ui.components.BackButton
 import ir.daftarehesab.app.ui.components.SectionTitle
 import ir.daftarehesab.app.ui.theme.DaftarTheme
 import kotlin.math.abs
+import ir.daftarehesab.app.ui.components.announced
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 
 /**
  * Prepares the debt reminder for one customer: the message is filled from the saved template and
@@ -96,6 +99,7 @@ fun ReminderScreen(
                 text = stringResource(R.string.reminder_title),
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.semantics { heading() },
             )
 
             if (current == null || !prepared) {
@@ -155,6 +159,7 @@ fun ReminderScreen(
                         stringResource(R.string.reminder_send_failed),
                         style = MaterialTheme.typography.bodyMedium,
                         color = DaftarTheme.extra.debt,
+                        modifier = Modifier.announced(),
                     )
                 }
             }
