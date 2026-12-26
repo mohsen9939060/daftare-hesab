@@ -153,6 +153,8 @@ fun SettingsScreen(
                 )
             }
 
+            SupportSettings()
+
             Text(
                 text = stringResource(R.string.version_format, versionName),
                 style = MaterialTheme.typography.bodySmall,

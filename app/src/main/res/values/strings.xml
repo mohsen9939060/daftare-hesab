@@ -395,6 +395,14 @@
     <string name="report_locked">گزارش هفتگی و ماهانه، نمودار ۱۲ ماه و تفکیک نوع پرداخت در نسخه‌ی حرفه‌ای است.</string>
     <string name="backup_locked">ذخیره‌ی بکاپ و خروجی اکسل در نسخه‌ی حرفه‌ای است. بازیابی از بکاپ همیشه رایگان است.</string>
 
+    <string name="action_call">تماس تلفنی</string>
+    <string name="call_no_app">برنامه‌ای برای تماس روی این گوشی پیدا نشد.</string>
+    <string name="section_support">پشتیبانی</string>
+    <string name="support_no_crash">هیچ خطایی ثبت نشده است.</string>
+    <string name="support_has_crash">برنامه دفعه‌ای با خطا بسته شده. گزارش آن را برای پشتیبان بفرستید؛ نام و مبلغ مشتری‌ها داخلش نیست.</string>
+    <string name="action_share_crash">ارسال گزارش خطا</string>
+    <string name="action_delete_crash">پاک کردن گزارش خطا</string>
+
     <string-array name="jalali_months">
         <item>فروردین</item>
         <item>اردیبهشت</item>

@@ -264,7 +264,7 @@ footer.end{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);col
     <button type="button" data-theme-btn="graphite">گرافیت</button>
     <button type="button" data-theme-btn="contrast">کنتراست</button>
   </div>
-  <div class="sfoot">نسخه‌ی پروژه 0.11.1 · مستندات به‌روز با کد</div>
+  <div class="sfoot">نسخه‌ی پروژه 0.12.0 · مستندات به‌روز با کد</div>
 </aside>
 
 <main id="main"><div class="page">
@@ -281,33 +281,30 @@ footer.end{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);col
   <a class="cta" style="background:var(--surface-2);color:var(--text);border:1px solid var(--line);margin-inline-start:10px" href="#start">شروع سریع</a>
 </div>
 
-<section id="new" data-title="🆕 چه چیزی در این نسخه جدید است" data-group="جدید" data-k="new version 0.11.0 changelog license pro لایسنس حرفه‌ای رایگان محدودیت جدید">
+<section id="new" data-title="🆕 چه چیزی در این نسخه جدید است" data-group="جدید" data-k="new version 0.12.0 changelog crash support call خطا پشتیبانی تماس">
 <h2>🆕 چه چیزی در این نسخه جدید است</h2>
-<p class="lead">نسخه‌ی 0.11.1 — لایسنس آفلاین (با رفع خطای ساخت 0.11.0) و محدودیت‌های نسخه‌ی رایگان.</p>
-<div class="badges" style="margin:0 0 14px"><span class="badge">نسخه 0.11.1</span><span class="badge">مرحله ۱۱ از ۱۲: لایسنس</span><span class="badge">۱ دی ۱۴۰۵</span></div>
-<h3>چه ساخته شد؟</h3>
+<p class="lead">نسخه‌ی 0.12.0 (مرحله‌ی ۱۲، بخش ۱ از ۳): عیب‌یابی و تماس با مشتری.</p>
 <ul>
-  <li><b>تنظیمات ← نسخه‌ی حرفه‌ای:</b> وضعیت (رایگان / حرفه‌ای تا فلان تاریخ / دائمی)، <b>کد دستگاه</b> با دکمه‌ی کپی، و کادر چسباندن کلید با دکمه‌ی «فعال‌سازی».</li>
-  <li><b>نسخه‌ی رایگان:</b> تا ۲۰ مشتری (مشتری‌های فعلی می‌مانند، فقط افزودن تازه بسته می‌شود)، فقط گزارش «امروز»، نشان کوچک روی فاکتور، بدون ذخیره‌ی بکاپ و بدون اکسل. بازیابی بکاپ همیشه رایگان است.</li>
-  <li><b>نسخه‌ی حرفه‌ای:</b> همه‌ی این‌ها باز است. کلید می‌تواند دائمی باشد یا تاریخ پایان داشته باشد (اشتراک).</li>
-  <li><b>ابزار فروشنده</b> در پوشه‌ی <code>license/tools</code> (پایتون، روی کامپیوتر خودت). راهنمای قدم‌به‌قدم در <code>license/README.md</code>.</li>
+  <li><strong>گزارش خطا:</strong> اگر برنامه با خطا بسته شود، آخرین گزارش روی خود گوشی می‌ماند و از تنظیمات می‌توانی آن را بفرستی.</li>
+  <li><strong>تماس تلفنی:</strong> در صفحه‌ی مشتری، زیر شماره، دکمه‌ی تماس آمده است.</li>
+  <li>مجوز تازه‌ای لازم نیست و برنامه همچنان به اینترنت دسترسی ندارد.</li>
 </ul>
-<div class="callout warn"><span class="ic">!</span><div><p><b>کلید خصوصی را هیچ‌جا نگذار</b> (نه ریپو، نه ZIP، نه چت). ابزار آن را در پوشه‌ی <code>~/.daftare-license</code> کامپیوتر خودت می‌سازد. یک نسخه‌ی پشتیبان آفلاین از آن بگیر؛ اگر گم شود دیگر برای برنامه‌های منتشرشده کلید نمی‌توانی بسازی.</p></div></div>
-<div class="callout note"><span class="ic">i</span><div><p>تا وقتی متغیر <code>DAFTAR_LICENSE_PUBLIC_KEY</code> را در GitHub نگذاشته‌ای، برنامه هیچ کلیدی را قبول نمی‌کند و مثل نسخه‌ی رایگان کار می‌کند؛ ساخت فقط هشدار می‌دهد، خطا نمی‌دهد.</p></div></div>
-<div class="callout warn"><span class="ic">!</span><div><p><b>صادقانه:</b> کد هنوز روی گوشی کامپایل و دیده نشده. تأییدکننده‌ی کلید با کلیدهای ساخته‌شده‌ی ابزار پایتون آزمایش شد و ۵۶ تست خالص گذشت؛ صفحه‌ها فقط بازبینی شده‌اند. کلید آفلاین قابل لغو نیست و پرداخت درون‌برنامه‌ای بازار/مایکت هنوز وصل نیست.</p></div></div>
-<h3>کارهایی که باید تو انجام دهی</h3>
-<div class="cl" data-cl="todo-0-11-0">
-  <div class="cl-head"><b>چک‌لیست نسخه‌ی 0.11.0</b><div class="bar"><i></i></div><span class="cl-count"></span><button type="button" class="reset">پاک کردن</button></div>
-  <label class="chk"><input type="checkbox" data-id="c1"><span>ZIP را push کن؛ ساخت باید هشدار «DAFTAR_LICENSE_PUBLIC_KEY is not set» بدهد (خطا نه). اگر خطا داد، لاگ را بفرست.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c2"><span>روی کامپیوتر خودت: <code>pip install cryptography</code> و <code>python license/tools/dh_license.py genkey</code>. متن کلید عمومی را در GitHub ← Settings ← Secrets and variables ← Actions ← <b>Variables</b> با نام <code>DAFTAR_LICENSE_PUBLIC_KEY</code> بگذار. پوشه‌ی کلید خصوصی را پشتیبان بگیر.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c3"><span>دوباره push (یا Run workflow) کن و APK جدید را نصب کن. در تنظیمات ← نسخه‌ی حرفه‌ای، پیام «کلید بررسی ندارد» نباید باشد.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c4"><span>کد دستگاه را کپی کن و با <code>dh_license.py issue --device کد --id test --days 7</code> کلید بساز؛ در برنامه بچسبان و فعال کن. وضعیت «حرفه‌ای تا …» با تاریخ شمسی درست؟</span></label>
-  <label class="chk"><input type="checkbox" data-id="c5"><span>با نسخه‌ی رایگان (کلید را حذف کن) ۲۰ مشتری بساز؛ مشتری بیست‌ویکم باید پیام سقف بدهد و دکمه‌اش به صفحه‌ی لایسنس برود. مشتری‌های قبلی باید کار کنند.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c6"><span>رایگان: گزارش‌ها فقط «امروز»؛ هفتگی/ماهانه قفل (🔒) و نمودار با کادر ارتقا؛ فاکتور نشان دارد؛ ذخیره‌ی بکاپ و اکسل پیام «نسخه‌ی حرفه‌ای» می‌دهند؛ بازیابی بکاپ آزاد است.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c7"><span>حرفه‌ای: همه چیز باز؛ فاکتور بدون نشان.</span></label>
-  <label class="chk"><input type="checkbox" data-id="c8"><span>کلید را یک حرف دستکاری کن، یا کلیدی برای کد دیگر بساز: پیام خطای درست می‌آید؟ کلید با <code>--days 1</code> و بعد از تمام شدن چه می‌شود؟</span></label>
-  <label class="chk"><input type="checkbox" data-id="c9"><span>متن‌های کوردی صفحه‌ی لایسنس را بخوان.</span></label>
-</div>
+</section>
+
+<section id="support" data-title="گزارش خطا و پشتیبانی" data-group="تست و عیب‌یابی" data-k="crash report support mapping r8 خطا گزارش پشتیبانی بسته شدن">
+<h2>گزارش خطا و پشتیبانی</h2>
+<h3>از طرف کاربر</h3>
+<ol>
+  <li>برنامه را دوباره باز کن و به «تنظیمات» ← «پشتیبانی» برو.</li>
+  <li>«ارسال گزارش خطا» را بزن و برنامه‌ی پیام‌رسان را انتخاب کن.</li>
+  <li>بعد از ارسال، با «پاک کردن گزارش خطا» آن را حذف کن.</li>
+</ol>
+<p>گزارش شامل نسخه‌ی برنامه، نسخه‌ی اندروید، مدل گوشی، زمان و محل خطا در کد است. متن پیام خطا عمداً حذف می‌شود، چون ممکن است نام یا مبلغ مشتری در آن باشد.</p>
+<h3>خواندن گزارش (برای تو)</h3>
+<p>در نسخه‌ی release نام کلاس‌ها به‌خاطر R8 کوتاه شده‌اند. از تب Actions، فایل <code>mapping</code> <strong>همان ساختی</strong> را که کاربر نصب کرده دانلود کن و گزارش را با آن باز کن:</p>
+<div class="codewrap"><pre data-lang="bash"><code># retrace ships with the Android command-line tools
+retrace mapping.txt crash.txt</code></pre></div>
+<p>فایل mapping هر نسخه‌ای را که به کسی می‌دهی نگه دار؛ Artifact های GitHub بعد از مدتی پاک می‌شوند.</p>
 </section>
 
 <section id="start" data-title="شروع سریع" data-group="شروع" data-k="github apk actions push git ubuntu شروع">
@@ -412,12 +409,12 @@ git push -u origin main                              # ارسال به GitHub؛ 
 <div class="codewrap"><pre class="code" data-lang="bash"><code>cd ~/daftare-hesab                                        # رفتن به پوشه‌ی پروژه
 git pull                                                  # گرفتن آخرین تغییرات ریپو (اگر جای دیگری هم کار کرده‌ای)
 rm -rf /tmp/dh &amp;&amp; mkdir /tmp/dh                           # پوشه‌ی موقت تمیز
-unzip -q ~/Downloads/DaftareHesab-v0.2.0.zip -d /tmp/dh   # باز کردن zip جدید در پوشه‌ی موقت (نام فایل را عوض کن)
-rsync -an --delete --exclude='.git' --exclude='license/' --exclude='local.properties' /tmp/dh/daftare-hesab/ ./   # -n = فقط نمایش بده (چیزی کپی/حذف نمی‌شود)
-rsync -a  --delete --exclude='.git' --exclude='license/' --exclude='local.properties' /tmp/dh/daftare-hesab/ ./   # اجرای واقعی همگام‌سازی
+unzip -q ~/Downloads/DaftareHesab-v0_12_0.zip -d /tmp/dh   # باز کردن zip جدید در پوشه‌ی موقت (نام فایل را عوض کن)
+rsync -an --delete --exclude='.git' --exclude='/license/' --exclude='local.properties' /tmp/dh/daftare-hesab/ ./   # -n = فقط نمایش بده (چیزی کپی/حذف نمی‌شود)
+rsync -a  --delete --exclude='.git' --exclude='/license/' --exclude='local.properties' /tmp/dh/daftare-hesab/ ./   # اجرای واقعی همگام‌سازی
 git status                                                # ببین چه چیزهایی عوض شده؛ چیز عجیب یا محرمانه نباشد
 git add -A                                                # همه‌ی تغییرات (شامل حذف‌ها) برای ثبت
-git commit -m "v0.2.0: short description"                 # ثبت با شماره‌ی نسخه
+git commit -m "v0.12.0: crash report, support, call button"                 # ثبت با شماره‌ی نسخه
 git push                                                  # ارسال؛ ساخت خودکار شروع می‌شود</code></pre></div>
 <div class="callout bad"><span class="ic">!</span><div><p><b>پوشه‌ی <code>license/</code> را عمداً از همگام‌سازی کنار گذاشته‌ام</b> تا فایل‌های لایسنس خودت هیچ‌وقت با ZIP من بازنویسی یا حذف نشوند. (درس حادثه‌ی پروژه‌ی «پرواز»: <code>cp -a</code> مقدار دستی کاربر را بی‌صدا با فایل خالیِ ZIP عوض کرد.) اگر هر جای دیگری را دستی ویرایش می‌کنی، به من هم بگو تا در ZIP بعدی بماند.</p></div></div>
 <div class="callout warn"><span class="ic">!</span><div><p>اگر <code>.github/workflows/</code> در یک نسخه عوض شده باشد، در پیام تحویل هشدار می‌دهم. اگر <code>git push</code> رد شد (<code>non-fast-forward</code>) یعنی ریپو چیزی دارد که پیش تو نیست: <code>git pull --rebase</code> بزن و دوباره <code>git push</code>.</p></div></div>
@@ -729,6 +726,12 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 
 <section id="test" data-title="تست" data-group="تست و عیب‌یابی" data-k="unit test checklist تست">
 <h2>تست</h2>
+<h3>آزمایش دستی نسخه‌ی 0.12.0</h3>
+<ul>
+  <li>مشتریِ دارای شماره: دکمه‌ی «تماس تلفنی» شماره‌گیر را با همان شماره باز کند.</li>
+  <li>مشتریِ بدون شماره: دکمه دیده نشود.</li>
+  <li>تنظیمات ← پشتیبانی: روی نصب تازه «هیچ خطایی ثبت نشده» نوشته باشد.</li>
+</ul>
 <h3>تست‌های خودکار (در GitHub Actions)</h3>
 <div class="tw"><table>
 <tr><th>تست</th><th>چه چیزی را نگه می‌دارد</th></tr>
@@ -930,6 +933,8 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 
 <section id="changelog" data-title="تاریخچه‌ی نسخه‌ها" data-group="مرجع" data-k="changelog version history نسخه تغییرات">
 <h2>تاریخچه‌ی نسخه‌ها</h2>
+<h3>0.12.0</h3>
+<ul><li>گزارش خطای آفلاین، بخش «پشتیبانی» در تنظیمات و دکمه‌ی تماس در صفحه‌ی مشتری.</li></ul>
 <h3>0.8.0 — ۲۵ آذر ۱۴۰۵</h3>
 <ul>
   <li>گزارش‌ها: مجموع طلب‌ها، فروش و دریافتی روزانه/هفتگی/ماهانه، نمودار ماهانه، ۱۰ بدهکار اصلی.</li>

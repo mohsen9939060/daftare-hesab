@@ -394,6 +394,14 @@
     <string name="report_locked">ڕاپۆرتی هەفتانە و مانگانە، هێڵکاری ١٢ مانگ و جیاکردنەوەی جۆری پارەدان لە وەشانی پرۆدایە.</string>
     <string name="backup_locked">پاشەکەوتکردنی پاڵپشت و دەرکردنی ئێکسڵ لە وەشانی پرۆدایە. گەڕاندنەوە لە پاڵپشت هەمیشە بێبەرامبەرە.</string>
 
+    <string name="action_call">پەیوەندی تەلەفۆنی</string>
+    <string name="call_no_app">هیچ بەرنامەیەک بۆ پەیوەندیکردن لەم مۆبایلەدا نەدۆزرایەوە.</string>
+    <string name="section_support">پشتگیری</string>
+    <string name="support_no_crash">هیچ هەڵەیەک تۆمار نەکراوە.</string>
+    <string name="support_has_crash">بەرنامەکە جارێک بەهۆی هەڵەوە داخرا. ڕاپۆرتەکە بۆ پشتگیری بنێرە؛ ناو و بڕی پارەی کڕیارەکانی تێدا نییە.</string>
+    <string name="action_share_crash">ناردنی ڕاپۆرتی هەڵە</string>
+    <string name="action_delete_crash">سڕینەوەی ڕاپۆرتی هەڵە</string>
+
     <string-array name="jalali_months">
         <item>خاکەلێوە</item>
         <item>گوڵان</item>

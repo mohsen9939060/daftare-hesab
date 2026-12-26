@@ -2,6 +2,12 @@
 
 Format: [SemVer](https://semver.org/). Newest first.
 
+## 0.12.0 - 2026-12-26
+### Added
+- Offline crash report: the last crash is stored in private app storage and can be shared or deleted in Settings > Support. Exception messages are left out so no customer data is included.
+- Call button on the customer page (opens the dialer; no permission).
+- Unit tests for the report builder and its storage.
+
 ## 0.11.1 - 2026-12-22
 ### Fixed
 - Build failed with "Unresolved reference 'license'": the license code lived in source folders named `license`, which were missing from the repository after copying the ZIP (a copy rule that skips any folder called `license` is the likely cause). The code now lives in `core/pro` and `ui/pro` (package names changed; no behaviour change). The seller tool stays in the root `license/` folder, which the app build does not need.

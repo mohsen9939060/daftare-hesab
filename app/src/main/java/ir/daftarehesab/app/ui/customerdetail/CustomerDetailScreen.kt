@@ -2,6 +2,7 @@ package ir.daftarehesab.app.ui.customerdetail
 
 import android.Manifest
 import android.os.Build
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -56,6 +57,7 @@ import ir.daftarehesab.app.domain.ValidationError
 import ir.daftarehesab.app.domain.ValidationException
 import ir.daftarehesab.app.reminder.PromiseScheduler
 import ir.daftarehesab.app.ui.components.BackButton
+import ir.daftarehesab.app.ui.reminder.ReminderSender
 import ir.daftarehesab.app.ui.theme.DaftarTheme
 import kotlin.math.abs
 import kotlinx.coroutines.flow.catch
@@ -261,6 +263,7 @@ private fun Header(
             Text(customer.name, style = MaterialTheme.typography.headlineMedium, color = colors.onBackground)
             if (!customer.phone.isNullOrBlank()) {
                 Text(customer.phone, style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant)
+                CallButton(customer.phone)
             }
             if (!customer.note.isNullOrBlank()) {
                 Text(customer.note, style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant)
@@ -341,5 +344,20 @@ private fun Header(
         ) {
             Text(stringResource(R.string.action_edit_customer), style = MaterialTheme.typography.labelLarge)
         }
+    }
+}
+
+/** Opens the dialer for the customer's number. Phones without a dialer (some tablets) get a short notice. */
+@Composable
+private fun CallButton(phone: String) {
+    val context = LocalContext.current
+    val noApp = stringResource(R.string.call_no_app)
+    OutlinedButton(
+        onClick = {
+            if (!ReminderSender.dial(context, phone)) Toast.makeText(context, noApp, Toast.LENGTH_SHORT).show()
+        },
+        modifier = Modifier.heightIn(min = 48.dp),
+    ) {
+        Text(stringResource(R.string.action_call), style = MaterialTheme.typography.labelLarge)
     }
 }

@@ -394,6 +394,14 @@
     <string name="report_locked">Weekly and monthly reports, the 12-month chart and the payment-method split are in the Pro version.</string>
     <string name="backup_locked">Saving a backup and the Excel export are in the Pro version. Restoring from a backup is always free.</string>
 
+    <string name="action_call">Call</string>
+    <string name="call_no_app">No app on this phone can make calls.</string>
+    <string name="section_support">Support</string>
+    <string name="support_no_crash">No crash has been recorded.</string>
+    <string name="support_has_crash">The app once closed because of an error. Send the report to support; it holds no customer names or amounts.</string>
+    <string name="action_share_crash">Send crash report</string>
+    <string name="action_delete_crash">Delete crash report</string>
+
     <string-array name="jalali_months">
         <item>Farvardin</item>
         <item>Ordibehesht</item>

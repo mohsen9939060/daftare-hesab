@@ -26,6 +26,10 @@ object ReminderSender {
         return start(context, Intent(Intent.ACTION_VIEW, Uri.parse(link)))
     }
 
+    /** Opens the phone's dialer with the number typed in; the person presses call, so no permission is needed. */
+    fun dial(context: Context, phone: String): Boolean =
+        start(context, Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", phone, null)))
+
     /** Lets the person pick any app (Telegram, email, ...) to send the text. */
     fun share(context: Context, text: String): Boolean {
         val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
