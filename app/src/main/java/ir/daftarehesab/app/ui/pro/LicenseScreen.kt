@@ -1,5 +1,8 @@
 package ir.daftarehesab.app.ui.pro
 
+import ir.daftarehesab.app.ui.reminder.ReminderSender
+import ir.daftarehesab.app.core.pro.SellerContact
+import androidx.compose.ui.platform.LocalContext
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
@@ -145,6 +148,12 @@ fun LicenseScreen(
                 ) { Text(stringResource(R.string.license_copy_code), style = MaterialTheme.typography.labelLarge) }
             }
 
+            // ---- ask the seller for a key ----
+            ContactSeller(
+                deviceCode = store.deviceCode,
+                onBeforeOpen = { clipboard.setText(AnnotatedString(store.deviceCode)) },
+            )
+
             // ---- key ----
             Column(verticalArrangement = spacedBy(12.dp)) {
                 SectionTitle(title = stringResource(R.string.license_key_label))
@@ -247,3 +256,41 @@ private fun problemText(problem: LicenseProblem): Int = when (problem) {
     LicenseProblem.WRONG_DEVICE -> R.string.license_err_device
     LicenseProblem.EXPIRED -> R.string.license_err_expired
 }
+
+/** Opens a Telegram chat with the seller; the message already holds this phone's device code. */
+@Composable
+private fun ContactSeller(deviceCode: String, onBeforeOpen: () -> Unit) {
+    val context = LocalContext.current
+    val message = stringResource(R.string.license_telegram_message, deviceCode)
+    var failed by remember { mutableStateOf(false) }
+
+    Column(verticalArrangement = spacedBy(8.dp)) {
+        SectionTitle(
+            title = stringResource(R.string.license_contact_title),
+            hint = stringResource(R.string.license_contact_hint),
+        )
+        Button(
+            onClick = {
+                // The code is also copied, for Telegram versions that drop the pre-filled text.
+                onBeforeOpen()
+                failed = !ReminderSender.openLink(context, SellerContact.telegramLink(message))
+            },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp),
+        ) { Text(stringResource(R.string.license_contact_telegram), style = MaterialTheme.typography.labelLarge) }
+        // Shown as text too, so the seller can be searched for when the link does not open.
+        Text(
+            text = "@" + SellerContact.TELEGRAM_USER,
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        if (failed) {
+            Text(
+                text = stringResource(R.string.license_contact_failed),
+                style = MaterialTheme.typography.bodyMedium,
+                color = DaftarTheme.extra.debt,
+                modifier = Modifier.announced(),
+            )
+        }
+    }
+}
+

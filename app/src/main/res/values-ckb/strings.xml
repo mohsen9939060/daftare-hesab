@@ -402,6 +402,12 @@
     <string name="action_share_crash">ناردنی ڕاپۆرتی هەڵە</string>
     <string name="action_delete_crash">سڕینەوەی ڕاپۆرتی هەڵە</string>
 
+    <string name="license_contact_title">وەرگرتنی کلیلی چالاککردن</string>
+    <string name="license_contact_hint">بۆ وەرگرتنی کلیل لە تێلێگرام نامە بنێرە. کۆدی ئامێرەکەت دەخرێتە ناو نامەکە.</string>
+    <string name="license_contact_telegram">نامە لە تێلێگرام</string>
+    <string name="license_telegram_message">سڵاو، کلیلی چالاککردنی دەفتەری حسابم دەوێت. کۆدی ئامێر: %1$s</string>
+    <string name="license_contact_failed">تێلێگرام نەکرایەوە. کۆدی ئامێر کۆپی کرا؛ ناوی خوارەوە لە تێلێگرام بگەڕێ.</string>
+
     <string-array name="jalali_months">
         <item>خاکەلێوە</item>
         <item>گوڵان</item>

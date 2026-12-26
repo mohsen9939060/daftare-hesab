@@ -95,8 +95,7 @@ fun CustomersScreen(
                 text = stringResource(R.string.customers_title),
                 style = MaterialTheme.typography.headlineMedium,
                 color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.semantics { heading() },
-                modifier = Modifier.padding(top = 16.dp),
+                modifier = Modifier.padding(top = 16.dp).semantics { heading() },
             )
             Row(horizontalArrangement = spacedBy(8.dp)) {
                 OutlinedButton(onClick = onOpenReports, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {

@@ -264,7 +264,7 @@ footer.end{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);col
     <button type="button" data-theme-btn="graphite">گرافیت</button>
     <button type="button" data-theme-btn="contrast">کنتراست</button>
   </div>
-  <div class="sfoot">نسخه‌ی پروژه 0.13.0 · مستندات به‌روز با کد</div>
+  <div class="sfoot">نسخه‌ی پروژه 0.14.0 · مستندات به‌روز با کد</div>
 </aside>
 
 <main id="main"><div class="page">
@@ -283,6 +283,7 @@ footer.end{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);col
 
 <section id="new" data-title="🆕 چه چیزی در این نسخه جدید است" data-group="جدید" data-k="new version 0.13.0 accessibility talkback font دسترس‌پذیری فونت صفحه‌خوان">
 <h2>🆕 چه چیزی در این نسخه جدید است</h2>
+<p><strong>0.14.0:</strong> در «نسخه‌ی حرفه‌ای» دکمه‌ی «پیام در تلگرام» اضافه شد. کد دستگاه در پیام قرار می‌گیرد و کپی هم می‌شود. برای تغییر آیدی، فقط <code>core/pro/SellerContact.kt</code> (و تست آن) را عوض کن.</p>
 <p class="lead">نسخه‌ی 0.13.0 (مرحله‌ی ۱۲، بخش ۲ از ۳): دسترس‌پذیری.</p>
 <ul>
   <li><strong>فونت بزرگ گوشی:</strong> ردیف‌ها و انتخابگر تاریخ زیر هم چیده می‌شوند.</li>
@@ -409,12 +410,12 @@ git push -u origin main                              # ارسال به GitHub؛ 
 <div class="codewrap"><pre class="code" data-lang="bash"><code>cd ~/daftare-hesab                                        # رفتن به پوشه‌ی پروژه
 git pull                                                  # گرفتن آخرین تغییرات ریپو (اگر جای دیگری هم کار کرده‌ای)
 rm -rf /tmp/dh &amp;&amp; mkdir /tmp/dh                           # پوشه‌ی موقت تمیز
-unzip -q ~/Downloads/DaftareHesab-v0_13_0.zip -d /tmp/dh   # باز کردن zip جدید در پوشه‌ی موقت (نام فایل را عوض کن)
+unzip -q ~/Downloads/DaftareHesab-v0_14_0.zip -d /tmp/dh   # باز کردن zip جدید در پوشه‌ی موقت (نام فایل را عوض کن)
 rsync -an --delete --exclude='.git' --exclude='/license/' --exclude='local.properties' /tmp/dh/daftare-hesab/ ./   # -n = فقط نمایش بده (چیزی کپی/حذف نمی‌شود)
 rsync -a  --delete --exclude='.git' --exclude='/license/' --exclude='local.properties' /tmp/dh/daftare-hesab/ ./   # اجرای واقعی همگام‌سازی
 git status                                                # ببین چه چیزهایی عوض شده؛ چیز عجیب یا محرمانه نباشد
 git add -A                                                # همه‌ی تغییرات (شامل حذف‌ها) برای ثبت
-git commit -m "v0.13.0: accessibility"                 # ثبت با شماره‌ی نسخه
+git commit -m "v0.14.0: telegram contact"                 # ثبت با شماره‌ی نسخه
 git push                                                  # ارسال؛ ساخت خودکار شروع می‌شود</code></pre></div>
 <div class="callout bad"><span class="ic">!</span><div><p><b>پوشه‌ی <code>license/</code> را عمداً از همگام‌سازی کنار گذاشته‌ام</b> تا فایل‌های لایسنس خودت هیچ‌وقت با ZIP من بازنویسی یا حذف نشوند. (درس حادثه‌ی پروژه‌ی «پرواز»: <code>cp -a</code> مقدار دستی کاربر را بی‌صدا با فایل خالیِ ZIP عوض کرد.) اگر هر جای دیگری را دستی ویرایش می‌کنی، به من هم بگو تا در ZIP بعدی بماند.</p></div></div>
 <div class="callout warn"><span class="ic">!</span><div><p>اگر <code>.github/workflows/</code> در یک نسخه عوض شده باشد، در پیام تحویل هشدار می‌دهم. اگر <code>git push</code> رد شد (<code>non-fast-forward</code>) یعنی ریپو چیزی دارد که پیش تو نیست: <code>git pull --rebase</code> بزن و دوباره <code>git push</code>.</p></div></div>
@@ -939,6 +940,8 @@ adb uninstall ir.daftarehesab.app                # حذف کامل (لازم و�
 
 <section id="changelog" data-title="تاریخچه‌ی نسخه‌ها" data-group="مرجع" data-k="changelog version history نسخه تغییرات">
 <h2>تاریخچه‌ی نسخه‌ها</h2>
+<h3>0.14.0</h3>
+<ul><li>دکمه‌ی تلگرام برای درخواست کلید فعال‌سازی.</li></ul>
 <h3>0.13.0</h3>
 <ul><li>دسترس‌پذیری: فونت بزرگ و صفحه‌خوان.</li></ul>
 <h3>0.12.0</h3>

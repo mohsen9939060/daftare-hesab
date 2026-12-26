@@ -403,6 +403,12 @@
     <string name="action_share_crash">ارسال گزارش خطا</string>
     <string name="action_delete_crash">پاک کردن گزارش خطا</string>
 
+    <string name="license_contact_title">دریافت کلید فعال‌سازی</string>
+    <string name="license_contact_hint">برای گرفتن کلید در تلگرام پیام بدهید. کد دستگاه در پیام گذاشته می‌شود.</string>
+    <string name="license_contact_telegram">پیام در تلگرام</string>
+    <string name="license_telegram_message">سلام، کلید فعال‌سازی دفتر حساب می‌خواهم. کد دستگاه: %1$s</string>
+    <string name="license_contact_failed">تلگرام باز نشد. کد دستگاه کپی شده است؛ نام کاربری زیر را در تلگرام جستجو کنید.</string>
+
     <string-array name="jalali_months">
         <item>فروردین</item>
         <item>اردیبهشت</item>

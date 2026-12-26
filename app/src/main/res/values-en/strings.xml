@@ -402,6 +402,12 @@
     <string name="action_share_crash">Send crash report</string>
     <string name="action_delete_crash">Delete crash report</string>
 
+    <string name="license_contact_title">Get an activation key</string>
+    <string name="license_contact_hint">Message us on Telegram to get a key. Your device code is added to the message.</string>
+    <string name="license_contact_telegram">Message on Telegram</string>
+    <string name="license_telegram_message">Hello, I would like a Daftare Hesab activation key. Device code: %1$s</string>
+    <string name="license_contact_failed">Telegram did not open. The device code is copied; search for the user name below in Telegram.</string>
+
     <string-array name="jalali_months">
         <item>Farvardin</item>
         <item>Ordibehesht</item>

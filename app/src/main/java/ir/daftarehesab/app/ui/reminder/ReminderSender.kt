@@ -30,6 +30,10 @@ object ReminderSender {
     fun dial(context: Context, phone: String): Boolean =
         start(context, Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", phone, null)))
 
+    /** Opens a web link in the app that handles it (Telegram for t.me links) or in the browser. */
+    fun openLink(context: Context, link: String): Boolean =
+        start(context, Intent(Intent.ACTION_VIEW, Uri.parse(link)))
+
     /** Lets the person pick any app (Telegram, email, ...) to send the text. */
     fun share(context: Context, text: String): Boolean {
         val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)

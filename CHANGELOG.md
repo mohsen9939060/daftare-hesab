@@ -2,6 +2,12 @@
 
 Format: [SemVer](https://semver.org/). Newest first.
 
+## 0.14.0 - 2026-12-26
+### Fixed
+- The 0.13.0 build failed: the customer list title got the `modifier` argument twice.
+### Added
+- Pro screen: "Get an activation key" opens the seller's Telegram chat (`SellerContact`) with the device code pre-filled and copied.
+
 ## 0.13.0 - 2026-12-26
 ### Improved (accessibility)
 - Large system font (1.3x and up): amounts move under names in customer, invoice and top-debtor rows; transaction rows and the date picker are stacked.
